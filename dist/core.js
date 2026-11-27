@@ -45,6 +45,8 @@
   const problemNames = node => [node.id,node.label,...node.aliases,...(node.parameter?.values||[]).map(value=>node.parameter.template.replace('{parameter}',value))];
   for(const node of problemNodes)for(const name of problemNames(node))problemAliases.set(normalize(name),node);
   function resolveProblem(value){return problemAliases.get(normalize(value))||null;}
+  const catalogProblemIds=new Set(reductionResults.map(result=>problemScope(result)?.node).filter(Boolean));
+  const catalogProblemNodes=problemNodes.filter(node=>catalogProblemIds.has(node.id));
   const publicationsByProblem=new Map(problemNodes.map(node=>[node.id,new Set()])),publications=new Set();
   for(const result of reductionResults){
     const source=result.verification==='derived'?resultIndex.get(result.sourceResultId):result;
@@ -331,7 +333,7 @@
     const thesis=paper.type==='phdthesis';
     return '@'+(thesis?'phdthesis':'misc')+'{'+paper.id+',\n  title = {{'+escape(paper.title)+'}},\n  author = {'+authors+'},\n  year = {'+paper.year+'},\n  '+(thesis?'school = {'+escape(paper.school):'howpublished = {'+escape(paper.venue))+'},\n  url = {'+paper.url+'}'+(paper.doi?',\n  doi = {'+paper.doi+'}':'')+'\n}';
   }
-  const api = {roundLabels,roundOrder,compareText,compareProblems,problemPublicationCount,publicationDate,comparePublicationDates,normalize,searchMatches,graphNetwork,graphNodes,resolveClass,inclusionPath,graphScope,graphTags,problemNetwork,problemNodes,resolveProblem,problemPath,problemScope,problemMatch,reductions,filteredReductions,reductionApplications,searchContext,classMatch,graphMatch,matchedScopeTransfer,effectiveApproximation,effectiveRounds,sotaContext,sotaApplies,tightBounds,tightContext,tightApplies,matches,filtered,csv,bibtex};
+  const api = {roundLabels,roundOrder,compareText,compareProblems,problemPublicationCount,publicationDate,comparePublicationDates,normalize,searchMatches,graphNetwork,graphNodes,resolveClass,inclusionPath,graphScope,graphTags,problemNetwork,problemNodes,catalogProblemNodes,resolveProblem,problemPath,problemScope,problemMatch,reductions,filteredReductions,reductionApplications,searchContext,classMatch,graphMatch,matchedScopeTransfer,effectiveApproximation,effectiveRounds,sotaContext,sotaApplies,tightBounds,tightContext,tightApplies,matches,filtered,csv,bibtex};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.AtlasCore = api;
 })(typeof window !== 'undefined' ? window : globalThis);

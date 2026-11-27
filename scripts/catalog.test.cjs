@@ -534,6 +534,39 @@ test('problem prominence counts original publications supplying source or derive
     assert.deepEqual(expected.map(n=>core.problemPublicationCount(n.id)),before,'publication prominence is independent of active filters');
   }
 });
+test('catalog problem choices include source and derived bounds but omit globally empty network nodes',()=>{
+  const catalog=require('../dist/data/catalog.json'),papers=Object.fromEntries(catalog.papers.map(p=>[p.id,p]));
+  const covered=new Set(catalog.results.map(result=>core.problemScope(result)?.node).filter(Boolean));
+  assert.deepEqual(new Set(core.catalogProblemNodes.map(node=>node.id)),covered);
+  assert.equal(core.catalogProblemNodes.length,25);
+  assert.equal(core.problemNodes.length,28,'the complete inclusion network is preserved');
+  for(const id of ['fractional-set-cover','integral-covering','integral-packing']){
+    assert.ok(core.resolveProblem(id),'empty classes remain valid network and query targets');
+    assert.equal(covered.has(id),false);
+    assert.equal(core.filtered(catalog.results,papers,{problem:id}).length,0,'an empty direct query remains an honest empty result');
+  }
+  assert.ok(covered.has('fractional-vertex-cover'),'a problem supplied only by a computed reduction remains listed');
+  assert.ok(!catalog.sourceResults.some(result=>result.problemScope.node==='fractional-vertex-cover'));
+  const before=core.catalogProblemNodes.map(node=>node.id);
+  for(const state of [{model:'CONGEST'},{round:'constant'},{sota:true},{problemTransfer:false}]){
+    core.filtered(catalog.results,papers,state);
+    assert.deepEqual(core.catalogProblemNodes.map(node=>node.id),before,'coverage choices stay stable under active filters');
+  }
+});
+test('a future folklore-only bound makes its problem available even with zero counted publications',()=>{
+  const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+  const catalog=JSON.parse(JSON.stringify(require('../dist/data/catalog.json')));
+  const base=catalog.sourceResults.find(result=>result.attribution==='folklore');
+  catalog.results.push({...base,id:'future-folklore-only-set-cover',problem:'Fractional set cover',problemScope:{node:'fractional-set-cover'}});
+  const context={window:{ATLAS_DATA:catalog}};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../dist/core.js'),'utf8'),context);
+  const fresh=context.window.AtlasCore;
+  assert.equal(fresh.problemPublicationCount('fractional-set-cover'),0,'folklore does not acquire discovery credit');
+  assert.ok(fresh.catalogProblemNodes.some(node=>node.id==='fractional-set-cover'),'coverage follows actual bounds, rather than publication counts');
+  assert.equal(fresh.catalogProblemNodes.length,26);
+  assert.equal(fresh.problemNodes.length,28);
+});
+
 test('every catalog sort is independent of source-file insertion order, including filtered views',()=>{
   const {results,papers}=require('../dist/data/catalog.json');
   const paperMap=Object.fromEntries(papers.map(p=>[p.id,p]));

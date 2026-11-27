@@ -269,7 +269,7 @@
   }
 
   function initFilters() {
-    const problems = core.problemNodes.map(n=>n.label).sort(core.compareProblems);
+    const problems = core.catalogProblemNodes.map(n=>n.label).sort(core.compareProblems);
     $('#problem-filters').innerHTML=['',...problems].map(p=>'<button type="button" data-problem="'+esc(p)+'" aria-pressed="false">'+esc(p||'All problems')+'<span>'+core.problemPublicationCount(p)+'</span></button>').join('');
     const tags=core.graphNodes.map(n=>n.label).sort(core.compareText);
     for(const selector of ['#graph','#class-focus'])$(selector).insertAdjacentHTML('beforeend',tags.map(t=>'<option>'+esc(t)+'</option>').join(''));
@@ -543,7 +543,7 @@
   function renderExplorer() {
     $('#explorer-bound').value=state.explorerBound;
     const bound=state.explorerBound;
-    const problems=core.problemNodes.map(n=>n.label).sort(core.compareProblems);
+    const problems=core.catalogProblemNodes.map(n=>n.label).sort(core.compareProblems);
     const counts=problems.map(p=>{const subset=core.filtered(results,paperMap,{problem:p,bound,problemTransfer:true});return core.roundOrder.map(round=>subset.filter(r=>r.roundClass===round).length);});
     const max=Math.max(1,...counts.flat());
     $('#matrix').innerHTML='<table class="matrix"><caption class="sr-only">Number of results by problem and round regime</caption><thead><tr><th>Problem</th>'+core.roundOrder.map(key=>'<th>'+roundLabel(key)+'</th>').join('')+'</tr></thead><tbody>'+problems.map((p,i)=>'<tr><th scope="row">'+esc(p)+'</th>'+counts[i].map((count,j)=>'<td>'+(count?'<button data-matrix-problem="'+esc(p)+'" data-matrix-round="'+core.roundOrder[j]+'" style="--heat:'+(6+Math.round(count/max*21))+'%;--heat-alpha:'+((6+Math.round(count/max*21))/100)+'" aria-label="'+count+' '+esc(p)+' results, '+core.roundLabels[core.roundOrder[j]]+'">'+count+'</button>':'<span class="zero" role="img" aria-label="No cataloged results">—</span>')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';

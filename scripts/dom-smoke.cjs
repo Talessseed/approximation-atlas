@@ -82,6 +82,16 @@ function assertProblemRegions(state={},label='problem regions'){
 
 (async()=>{
   assert.equal(rows().length,data.results.length,'all bounds render');
+  const coveredProblems=Array.from(w.AtlasCore.catalogProblemNodes);
+  assert.equal(coveredProblems.length,25);
+  assert.equal($$('#problem-filters [data-problem]').length,coveredProblems.length+1,'sidebar lists covered problems and All');
+  assert.equal($('#problem-focus').options.length,w.AtlasCore.problemNodes.length,'network focus keeps all problem classes');
+  for(const id of ['fractional-set-cover','integral-covering','integral-packing']){
+    const node=w.AtlasCore.resolveProblem(id);
+    assert.equal($$('#problem-filters [data-problem]').some(button=>button.dataset.problem===node.label),false,'empty problem omitted from catalog choices: '+id);
+    assert.ok(Array.from($('#problem-focus').options).some(option=>option.value===node.label),'empty class remains browsable in the network: '+id);
+  }
+  assert.ok($('#catalog-stats').textContent.includes('25 problems'),'coverage reports the covered problem total');
   for(const result of data.results.filter(r=>r.roundParameters)){
     const bound=$('.problem-button[data-result="'+result.id+'"]').closest('tr').querySelector('.round-bound');
     assert.equal(bound.getAttribute('aria-label'),result.roundsDisplay,'symbol-only function labels match the compiled expression: '+result.id);
@@ -399,6 +409,7 @@ function assertProblemRegions(state={},label='problem regions'){
   assert.equal($('#compare-bar').hidden,true);
   $('[data-view="explorer"]').click();
   assert.equal($('#explorer-view').hidden,false);
+  assert.equal($$('#matrix tbody tr').length,coveredProblems.length,'Explorer matrix lists only covered problems');
   const cell=$('[data-matrix-problem]'), count=Number(cell.textContent);
   cell.click();
   assert.equal($('#catalog-view').hidden,false);
