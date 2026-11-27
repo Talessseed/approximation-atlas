@@ -7,17 +7,18 @@
   <meta name="theme-color" content="#141e2d">
   <title>Atlas of Distributed Approximation</title>
   <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261117-lower-round-labels">
-  <link rel="stylesheet" href="math-select.css?v=20261117-lower-round-labels">
-  <script src="data/catalog.js?v=20261117-lower-round-labels" defer></script>
-  <script src="core.js?v=20261117-lower-round-labels" defer></script>
-  <script src="math.js?v=20261117-lower-round-labels" defer></script>
-  <script src="math-select.js?v=20261117-lower-round-labels" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261127-polished">
+  <link rel="stylesheet" href="math-select.css?v=20261127-polished">
+  <link rel="stylesheet" href="refinement.css?v=20261127-polished">
+  <script src="data/catalog.js?v=20261127-polished" defer></script>
+  <script src="core.js?v=20261127-polished" defer></script>
+  <script src="math.js?v=20261127-polished" defer></script>
+  <script src="math-select.js?v=20261127-polished" defer></script>
   <script src="vendor/mathjax/tex-svg.js" defer></script>
-  <script src="reductions.js?v=20261117-lower-round-labels" defer></script>
-  <script src="network-layout.js?v=20261117-lower-round-labels" defer></script>
-  <script src="network.js?v=20261117-lower-round-labels" defer></script>
-  <script src="app.js?v=20261117-lower-round-labels" defer></script>
+  <script src="reductions.js?v=20261127-polished" defer></script>
+  <script src="network-layout.js?v=20261127-polished" defer></script>
+  <script src="network.js?v=20261127-polished" defer></script>
+  <script src="app.js?v=20261127-polished" defer></script>
 </head>
 <body data-current-view="catalog">
   <a class="skip-link" href="#main">Skip to results</a>
@@ -97,17 +98,17 @@
         <dt><span class="model-badge congest"><img src="assets/model-congest.svg" width="26" height="26" alt="">CONGEST</span></dt>
         <dd>As in LOCAL, with messages limited to <span data-tex="O(\log n)">O(log n)</span> bits per edge and per direction in each round.</dd>
         <dt><span class="model-badge anonymous"><img src="assets/model-anonymous.svg" width="26" height="26" alt="">Anonymous</span></dt>
-        <dd>Vertices have no unique identifiers. When port numbering is available, a vertex distinguishes its neighbors by locally numbering its incident edges. <a href="https://timothepicavet.fr/others/thesis.pdf#page=234" target="_blank" rel="noopener">Picavet, §X.1 ↗</a></dd>
+        <dd>Vertices have no unique identifiers. When port numbering is available, a vertex distinguishes its neighbors by locally numbering its incident edges.</dd>
         <dt><span class="model-badge supported"><img src="assets/model-supported.svg" width="26" height="26" alt="">SUPPORTED</span></dt>
         <dd>Vertices may preprocess a fixed communication graph and store information before the input is known. The round complexity counts only the rounds needed to solve each new input. <a href="https://arxiv.org/html/2212.14542#S1.SS2" target="_blank" rel="noopener">Agrawal et al., §1.2 ↗</a></dd>
       </dl>
-      <p>Initial information matters. The result details specify assumptions about identifiers, port numbering, known parameters, colorings or orientations. They also state whether messages are broadcast and how large they may be.</p>
+      <p>Any changes to these models, or specific information given to the vertices initially, are stated in the result details.</p>
 
       <h3>Round complexity and fixed parameters</h3>
       <p>The label <em>Constant</em> means a universal constant, independent of <span data-tex="n">n</span> and of the stated structural and accuracy parameters. We use <span data-tex="\Delta">Δ</span> for the maximum degree, <span data-tex="g">g</span> for the Euler genus and <span data-tex="\varepsilon">ε</span> for the accuracy parameter.</p>
-      <p>For instance, a round complexity of <span data-tex="f(g,\varepsilon)">f(g, ε)</span> is independent of <span data-tex="n">n</span> when <span data-tex="g">g</span> and <span data-tex="\varepsilon">ε</span> are fixed. Such bounds appear under <em>Parameter-dependent rounds</em>, with their parameter dependence written explicitly. The function <span data-tex="f">f</span> may grow quickly with these parameters. The notation does not imply polynomial dependence. We use a capital <span data-tex="F">F</span> when <span data-tex="f">f</span> already denotes the source’s expansion function.</p>
-      <p>Explicit bounds keep their dependence on all parameters. Constants hidden in <span data-tex="O(\log^* n)">O(log* n)</span> may also depend on fixed parameters. Exact bounds such as one round, <span data-tex="k">k</span> rounds and <span data-tex="3k">3k</span> rounds are kept separate. Hover over a parameter to read its definition, or focus it with the keyboard or tap it. The definitions depend on the result.</p>
-      <p>Open a result to see the most explicit round complexity extracted from its source. Details distinguish stated formulas from upper bounds obtained by counting communication phases. A <em>Partial expansion</em> still contains a function or quantity whose dependence has not been made explicit. If a finer expression is unavailable, the details say so.</p>
+      <p>For instance, a round complexity of <span data-tex="f(g,\varepsilon)">f(g, ε)</span> is independent of <span data-tex="n">n</span> when <span data-tex="g">g</span> and <span data-tex="\varepsilon">ε</span> are fixed. Such bounds appear under <em>Parameter-dependent rounds</em>, with their parameter dependence written explicitly. The function <span data-tex="f">f</span> may grow quickly with these parameters. The notation does not imply polynomial dependence. We use a capital <span data-tex="F">F</span> when <span data-tex="f">f</span> already denotes the expansion function of the input class.</p>
+      <p>Explicit bounds keep their dependence on all parameters. Constants hidden in <span data-tex="O(\log^* n)">O(log* n)</span> may also depend on fixed parameters. Exact bounds such as one round, <span data-tex="k">k</span> rounds and <span data-tex="3k">3k</span> rounds are kept separate. Hover over a parameter to read its definition, or focus it with the keyboard or tap it.</p>
+      <p>Open a result to see the most explicit round complexity extracted from its source. The details show whether the round complexity is stated in the paper or obtained by counting the algorithm’s communication rounds. If a bound is marked <em>Partial expansion</em>, some dependence on the parameters is still implicit. If a more precise expression is unavailable, the details say so.</p>
 
       <h3>Approximation ratio</h3>
       <p><span data-tex="\mathrm{OPT}">OPT</span> denotes the value of an optimal solution. For a minimization problem, a <span data-tex="2">2</span>-approximation returns a solution of cost at most <span data-tex="2\,\mathrm{OPT}">2 OPT</span>. For a maximization problem, the ratio <span data-tex="2">2</span> means a value of at least <span data-tex="\mathrm{OPT}/2">OPT / 2</span>. A guarantee written as <span data-tex="1-\varepsilon">1 − ε</span> of OPT means a value of at least <span data-tex="(1-\varepsilon)\mathrm{OPT}">(1 − ε) OPT</span>.</p>
@@ -115,7 +116,7 @@
       <p>Some problems have several versions. Open a result to check what the algorithm computes and which optimal value is used in the approximation ratio.</p>
       <p>The approximation ratio and round complexity are recorded separately, with the parameter dependence of each. A factor depending on genus or expansion is written as a function of those parameters. The label <em>Constant</em> is reserved for a universal approximation factor.</p>
       <p><em>Constant ratio</em> shows guarantees with a fixed approximation factor. Ratios such as <span data-tex="7+\varepsilon">7 + ε</span> and <span data-tex="2t-1">2t − 1</span> depend on parameters and are excluded.</p>
-      <p>For constant-round algorithms, a numerical count is given when it can be checked. The sign <span data-tex="\le">≤</span> marks a conservative upper bound obtained by counting the communication phases. Open the result for the schedule and source. <em>Constant</em> remains when no total count could be established.</p>
+      <p>For constant-round algorithms, a numerical count is given when it can be checked. The sign <span data-tex="\le">≤</span> marks a conservative upper bound obtained by counting the communication phases. The result details explain the round complexity and link to the source. If the total number of rounds could not be determined, the table shows <em>Constant</em>.</p>
       <p>A lower bound gives a limitation on the approximation ratio or the number of rounds. For example, an <span data-tex="\Omega(\log^* n)">Ω(log* n)</span> lower bound rules out an <span data-tex="o(\log^* n)">o(log* n)</span>-round algorithm under the stated assumptions.</p>
       <p>For a lower bound on the approximation ratio, <span data-tex="&gt;\alpha">&gt; α</span> rules out an <span data-tex="\alpha">α</span>-approximation, while <span data-tex="\ge\alpha">≥ α</span> rules out every strictly smaller factor. In entries labeled <em>rounds ruled out</em>, this restriction applies to algorithms whose round complexity depends only on the listed parameters.</p>
 
@@ -132,20 +133,20 @@
       <p><em>SOTA</em> means <em>state of the art</em>. It marks best known results for the stated problem, graph class and model. The comparison takes into account the approximation ratio, round complexity, weights, randomness and input assumptions.</p>
       <p><em>Tight · ratio</em> and <em>Tight · rounds</em> identify matching approximation ratios and round complexities. <em>Tight · up to constants</em> means that the upper and lower bounds differ by at most a constant factor. The label and result details specify the graph class, model, parameter restrictions and matching sources. Tightness is recorded separately from the best-known comparison.</p>
       <p>The <em>Tight</em> filter shows results with matching upper and lower bounds for the selected setting. It can be combined with <em>SOTA</em>, <em>Constant ratio</em> and the other filters.</p>
-      <p>These comparisons retain the dependence on all parameters. In particular, a bound <span data-tex="f(g)">f(g)</span> retains its dependence on <span data-tex="g">g</span> when comparing results on graphs of bounded genus.</p>
+      <p>Bounds are compared using their full parameter dependence. For example, when comparing results on graphs of bounded genus, the dependence on <span data-tex="g">g</span> is kept.</p>
       <p>A better approximation ratio may require more rounds, so both results can be relevant. Being best known for a class does not imply being best known for every subclass. These comparisons use the literature, including results hidden by the current filters. The result details explain each SOTA label and give references. An unmarked result may not yet have been compared with all relevant work.</p>
 
       <h3>References</h3>
       <p>The atlas gives a selection of results. Each entry links to the cited theorem or section; consult the paper for the full statement and proof. Conference, journal and preprint versions can appear separately. Where a later paper reports a problem with a proof, the entry links to that discussion.</p>
       <p>For entries marked <em>Folklore</em>, the details give an algorithm and a short proof. The reference indicates where the argument is recorded.</p>
-      <p>The terminology follows the introductions of <a href="https://arxiv.org/html/2504.01091v2" target="_blank" rel="noopener">Local Constant Approximation for Dominating Set on Graphs Excluding Large Minors</a> and <a href="https://jukkasuomela.fi/doc/cuttable-distributed-problems.pdf" target="_blank" rel="noopener">Meta-Theorems for Cuttable Distributed Problems</a>. The literature search also uses <a href="https://arxiv.org/abs/2001.08510" target="_blank" rel="noopener">Feuilloley’s bibliography</a>.</p>
+      <p>The literature search also uses <a href="https://arxiv.org/abs/2001.08510" target="_blank" rel="noopener">Feuilloley’s bibliography</a>.</p>
 
       <h3>Using the table</h3>
       <p>Use the filters to select a problem, graph class or model. Brackets join adjacent rows for the same problem. Select an arrow to read the assumptions and reference, or select up to four rows to compare them. The Explorer shows the relationships between graph classes and problems; the Bibliography lists the papers.</p>
       <p>The <em>BibTeX</em> button copies a citation. <em>Export CSV</em> downloads the filtered rows, and <em>Export BibTeX</em> downloads their references, once per paper. The <a href="data/catalog.json" download="distributed-approximation-catalog.json">full data</a> are also available. A result’s <em>Download correction template</em> button prepares a file in which to describe a correction and its reference.</p>
 
       <h3>Acknowledgments</h3>
-      <p>The organization is inspired by Florian Schager’s <a href="https://github.com/florian-schager/atlas" target="_blank" rel="noopener">Atlas of Distributed Algorithms</a>. The colors and graph drawings are inspired by <a href="https://github.com/Talessseed/talessseed.github.io" target="_blank" rel="noopener">Timothé Picavet’s homepage</a>.</p>
+      <p>The organization is inspired by Florian Schager’s <a href="https://github.com/florian-schager/atlas" target="_blank" rel="noopener">Atlas of Distributed Algorithms</a>.</p>
     </section>
   </main>
   <footer class="site-footer"><p><span class="status-dot"></span> Distributed approximation atlas <span class="footer-divider">/</span> Literature checked 15 November 2026 <span class="footer-divider" aria-hidden="true">/</span> <span>made with the help of AI</span></p><a href="data/catalog.json" download>Open data ↓</a><a href="#about">Coverage and conventions</a><a href="https://talessseed.github.io/" target="_blank" rel="noopener">Timothé's homepage ↗</a></footer>

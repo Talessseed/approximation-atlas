@@ -1,0 +1,402 @@
+{
+  "checked": "2026-11-27",
+  "method": "Count unique originating papers supplying a source or compiled derived bound for the target problem. Folklore is excluded using the original source attribution. Counts are global and independent of active filters.",
+  "problems": [
+    {
+      "problem": "Dominating set",
+      "id": "dominating-set",
+      "sourcePublicationCount": 35,
+      "applicablePublicationCount": 38,
+      "bounds": 74,
+      "paperIds": [
+        "alipour-futuhi-2020",
+        "alipour-jafari-2020",
+        "amiri-beyond-2017",
+        "amiri-distance-2017",
+        "amiri-genus-2016",
+        "bonamy-outerplanar-2021",
+        "czygrinow-minor-2018",
+        "czygrinow-minor-almost-2006",
+        "czygrinow-planar-fast-2008",
+        "czygrinow-unitdisk-2006",
+        "czygrinow-weighted-minor-2007",
+        "czygrinow-weighted-sparse-2006",
+        "dory-arboricity-2022",
+        "gen-af26",
+        "gen-aprsu10",
+        "gen-as10",
+        "gen-as26",
+        "gen-asw26",
+        "gen-bdgpsw26",
+        "gen-jpp26",
+        "gen-kmw16",
+        "gen-p26",
+        "gen-w25",
+        "gen-w26-planar",
+        "gen-w26-transfer",
+        "heydt-planar-2021",
+        "heydt-sparse-2022",
+        "hilke-planar-lower-2014",
+        "kublenz-expansion-2020",
+        "kuhn-local-schemes-2005",
+        "lenzen-restricted-2013",
+        "morgan-arboricity-2021",
+        "pic-bgpw-large-2025",
+        "pic-bgpw-nice-2025",
+        "pic-chww-broadcast-2019",
+        "pic-thesis-2026",
+        "wawrzyniak-52-2014",
+        "wawrzyniak-anonymous-2015"
+      ]
+    },
+    {
+      "problem": "Total dominating set",
+      "id": "total-dominating-set",
+      "sourcePublicationCount": 2,
+      "applicablePublicationCount": 2,
+      "bounds": 4,
+      "paperIds": [
+        "alipour-futuhi-2020",
+        "gen-asw26"
+      ]
+    },
+    {
+      "problem": "Client dominating set",
+      "id": "client-dominating-set",
+      "sourcePublicationCount": 1,
+      "applicablePublicationCount": 2,
+      "bounds": 3,
+      "paperIds": [
+        "agrawal-supported-2022",
+        "gen-asw26"
+      ]
+    },
+    {
+      "problem": "Distance-k dominating set",
+      "id": "distance-dominating-set",
+      "sourcePublicationCount": 6,
+      "applicablePublicationCount": 6,
+      "bounds": 13,
+      "paperIds": [
+        "amiri-distance-2017",
+        "pic-aw-covering-2022",
+        "pic-aw-girth-2019",
+        "pic-chw-distance-2022",
+        "pic-lw-girth-2024",
+        "pic-thesis-2026"
+      ]
+    },
+    {
+      "problem": "Connected dominating set",
+      "id": "connected-dominating-set",
+      "sourcePublicationCount": 4,
+      "applicablePublicationCount": 31,
+      "bounds": 58,
+      "paperIds": [
+        "alipour-futuhi-2020",
+        "alipour-jafari-2020",
+        "amiri-beyond-2017",
+        "amiri-distance-2017",
+        "amiri-genus-2016",
+        "bonamy-outerplanar-2021",
+        "czygrinow-minor-2018",
+        "czygrinow-minor-almost-2006",
+        "czygrinow-planar-fast-2008",
+        "czygrinow-unitdisk-2006",
+        "gen-af26",
+        "gen-aprsu10",
+        "gen-as26",
+        "gen-asw26",
+        "gen-bdgpsw26",
+        "gen-p26",
+        "gen-w25",
+        "gen-w26-planar",
+        "gen-w26-transfer",
+        "heydt-planar-2021",
+        "heydt-sparse-2022",
+        "kublenz-expansion-2020",
+        "kuhn-local-schemes-2005",
+        "lenzen-restricted-2013",
+        "morgan-arboricity-2021",
+        "pic-bgpw-large-2025",
+        "pic-bgpw-nice-2025",
+        "pic-chww-broadcast-2019",
+        "pic-thesis-2026",
+        "wawrzyniak-52-2014",
+        "wawrzyniak-anonymous-2015"
+      ]
+    },
+    {
+      "problem": "Connected distance-r dominating set",
+      "id": "connected-distance-dominating-set",
+      "sourcePublicationCount": 2,
+      "applicablePublicationCount": 2,
+      "bounds": 2,
+      "paperIds": [
+        "amiri-distance-2017",
+        "pic-aw-covering-2022"
+      ]
+    },
+    {
+      "problem": "k-domination (outside the solution)",
+      "id": "outside-k-domination",
+      "sourcePublicationCount": 5,
+      "applicablePublicationCount": 5,
+      "bounds": 12,
+      "paperIds": [
+        "czygrinow-k-tuple-2014",
+        "czygrinow-two-dom-2017",
+        "gen-bdgpsw26",
+        "gen-w26-transfer",
+        "pic-chww-kdom-2017"
+      ]
+    },
+    {
+      "problem": "Vertex cover",
+      "id": "vertex-cover",
+      "sourcePublicationCount": 10,
+      "applicablePublicationCount": 12,
+      "bounds": 20,
+      "paperIds": [
+        "gen-as10",
+        "gen-asw26",
+        "gen-bcs16",
+        "gen-beks18",
+        "gen-beks19",
+        "gen-dp26",
+        "gen-ffk21",
+        "gen-kmw16",
+        "gen-low24",
+        "gen-ps09",
+        "pic-bgpw-large-2025",
+        "pic-thesis-2026"
+      ]
+    },
+    {
+      "problem": "Distance-r vertex cover",
+      "id": "distance-vertex-cover",
+      "sourcePublicationCount": 1,
+      "applicablePublicationCount": 1,
+      "bounds": 1,
+      "paperIds": [
+        "pic-aw-covering-2022"
+      ]
+    },
+    {
+      "problem": "Distance-r connected vertex cover",
+      "id": "connected-distance-vertex-cover",
+      "sourcePublicationCount": 1,
+      "applicablePublicationCount": 1,
+      "bounds": 1,
+      "paperIds": [
+        "pic-aw-covering-2022"
+      ]
+    },
+    {
+      "problem": "Set cover",
+      "id": "set-cover",
+      "sourcePublicationCount": 2,
+      "applicablePublicationCount": 2,
+      "bounds": 2,
+      "paperIds": [
+        "gen-as10",
+        "gen-asw26"
+      ]
+    },
+    {
+      "problem": "Integral local covering",
+      "id": "local-covering",
+      "sourcePublicationCount": 1,
+      "applicablePublicationCount": 8,
+      "bounds": 11,
+      "paperIds": [
+        "bonamy-outerplanar-2021",
+        "dory-arboricity-2022",
+        "gen-as26",
+        "gen-asw26",
+        "gen-kmw16",
+        "hilke-planar-lower-2014",
+        "lenzen-restricted-2013",
+        "pic-thesis-2026"
+      ]
+    },
+    {
+      "problem": "Covering integer program",
+      "id": "integral-covering",
+      "sourcePublicationCount": 0,
+      "applicablePublicationCount": 0,
+      "bounds": 0,
+      "paperIds": []
+    },
+    {
+      "problem": "Fractional local covering",
+      "id": "fractional-local-covering",
+      "sourcePublicationCount": 1,
+      "applicablePublicationCount": 1,
+      "bounds": 1,
+      "paperIds": [
+        "gen-asw26"
+      ]
+    },
+    {
+      "problem": "Fractional covering LP",
+      "id": "covering-lp",
+      "sourcePublicationCount": 1,
+      "applicablePublicationCount": 1,
+      "bounds": 1,
+      "paperIds": [
+        "gen-low24"
+      ]
+    },
+    {
+      "problem": "Fractional dominating set",
+      "id": "fractional-dominating-set",
+      "sourcePublicationCount": 1,
+      "applicablePublicationCount": 3,
+      "bounds": 3,
+      "paperIds": [
+        "gen-asw26",
+        "gen-low24",
+        "kuhn-locality-growth-2005"
+      ]
+    },
+    {
+      "problem": "Fractional vertex cover",
+      "id": "fractional-vertex-cover",
+      "sourcePublicationCount": 0,
+      "applicablePublicationCount": 1,
+      "bounds": 1,
+      "paperIds": [
+        "gen-low24"
+      ]
+    },
+    {
+      "problem": "Fractional set cover",
+      "id": "fractional-set-cover",
+      "sourcePublicationCount": 0,
+      "applicablePublicationCount": 0,
+      "bounds": 0,
+      "paperIds": []
+    },
+    {
+      "problem": "Maximum matching",
+      "id": "maximum-matching",
+      "sourcePublicationCount": 14,
+      "applicablePublicationCount": 15,
+      "bounds": 21,
+      "paperIds": [
+        "chang-su-2022",
+        "czygrinow-arboricity-matching-2009",
+        "czygrinow-matching-2003",
+        "czygrinow-planar-2006",
+        "czygrinow-planar-fast-2008",
+        "czygrinow-unitdisk-2006",
+        "gen-ako18",
+        "gen-aprsu10",
+        "gen-bcgs17",
+        "gen-dp26",
+        "gen-emr14",
+        "gen-ffk21",
+        "gen-hs22",
+        "gen-iky25",
+        "pic-chw-capacitated-2021"
+      ]
+    },
+    {
+      "problem": "Fractional matching",
+      "id": "fractional-matching",
+      "sourcePublicationCount": 1,
+      "applicablePublicationCount": 2,
+      "bounds": 2,
+      "paperIds": [
+        "gen-ako18",
+        "gen-low24"
+      ]
+    },
+    {
+      "problem": "Maximum f-matching",
+      "id": "f-matching",
+      "sourcePublicationCount": 1,
+      "applicablePublicationCount": 1,
+      "bounds": 1,
+      "paperIds": [
+        "pic-chw-capacitated-2021"
+      ]
+    },
+    {
+      "problem": "Maximum b-matching",
+      "id": "b-matching",
+      "sourcePublicationCount": 1,
+      "applicablePublicationCount": 1,
+      "bounds": 1,
+      "paperIds": [
+        "pic-chw-capacitated-2021"
+      ]
+    },
+    {
+      "problem": "Packing integer program",
+      "id": "integral-packing",
+      "sourcePublicationCount": 0,
+      "applicablePublicationCount": 0,
+      "bounds": 0,
+      "paperIds": []
+    },
+    {
+      "problem": "Fractional packing LP",
+      "id": "packing-lp",
+      "sourcePublicationCount": 1,
+      "applicablePublicationCount": 1,
+      "bounds": 1,
+      "paperIds": [
+        "gen-low24"
+      ]
+    },
+    {
+      "problem": "Independent set",
+      "id": "independent-set",
+      "sourcePublicationCount": 7,
+      "applicablePublicationCount": 7,
+      "bounds": 10,
+      "paperIds": [
+        "chang-minor-2023",
+        "chang-su-2022",
+        "czygrinow-planar-fast-2008",
+        "czygrinow-weighted-sparse-2006",
+        "gen-bcgs17",
+        "gen-fk25",
+        "kuhn-local-schemes-2005"
+      ]
+    },
+    {
+      "problem": "Vertex-disjoint H-packing",
+      "id": "other-packing",
+      "sourcePublicationCount": 1,
+      "applicablePublicationCount": 1,
+      "bounds": 1,
+      "paperIds": [
+        "czygrinow-packing-planar-2008"
+      ]
+    },
+    {
+      "problem": "Edge dominating set",
+      "id": "edge-dominating-set",
+      "sourcePublicationCount": 1,
+      "applicablePublicationCount": 2,
+      "bounds": 3,
+      "paperIds": [
+        "gen-as10",
+        "gen-ghs12"
+      ]
+    },
+    {
+      "problem": "Local density",
+      "id": "local-density",
+      "sourcePublicationCount": 1,
+      "applicablePublicationCount": 1,
+      "bounds": 2,
+      "paperIds": [
+        "gen-chr24"
+      ]
+    }
+  ]
+}

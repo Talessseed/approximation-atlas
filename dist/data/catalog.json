@@ -9,7 +9,15 @@
       "venue": "arXiv 2022; European Journal of Combinatorics 2025",
       "url": "https://arxiv.org/abs/2207.02669",
       "surveySection": 1,
-      "doi": "10.1016/j.ejc.2023.103773"
+      "doi": "10.1016/j.ejc.2023.103773",
+      "firstPublished": {
+        "date": "2022-07-06",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2207.02669",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "chang-minor-2023",
@@ -19,7 +27,15 @@
       "venue": "PODC 2023",
       "url": "https://arxiv.org/abs/2304.04699",
       "surveySection": 2,
-      "doi": "10.1145/3583668.3594604"
+      "doi": "10.1145/3583668.3594604",
+      "firstPublished": {
+        "date": "2023-04-10",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2304.04699",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "agrawal-supported-2022",
@@ -29,7 +45,15 @@
       "venue": "arXiv 2022; OPODIS 2023",
       "url": "https://arxiv.org/abs/2212.14542",
       "surveySection": 3,
-      "notes": "The later conference title is Local Recurrent Problems in the SUPPORTED Model."
+      "notes": "The later conference title is Local Recurrent Problems in the SUPPORTED Model.",
+      "firstPublished": {
+        "date": "2022-12-30",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2212.14542",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "dory-arboricity-2022",
@@ -39,7 +63,15 @@
       "venue": "PODC 2022; Distributed Computing 2024",
       "url": "https://arxiv.org/abs/2206.05174",
       "surveySection": 4,
-      "doi": "10.1007/s00446-023-00447-z"
+      "doi": "10.1007/s00446-023-00447-z",
+      "firstPublished": {
+        "date": "2022-06-10",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2206.05174",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "chang-su-2022",
@@ -49,7 +81,15 @@
       "venue": "PODC 2022",
       "url": "https://arxiv.org/abs/2205.08093",
       "surveySection": 5,
-      "doi": "10.1145/3519270.3538423"
+      "doi": "10.1145/3519270.3538423",
+      "firstPublished": {
+        "date": "2022-05-17",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2205.08093",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "heydt-planar-2021",
@@ -60,7 +100,15 @@
       "url": "https://arxiv.org/abs/2111.14506v1",
       "surveySection": 6,
       "notes": "Historical 20-approximation from the preprint; later work gives 11 + ε.",
-      "doi": "10.1007/978-3-031-09993-9_9"
+      "doi": "10.1007/978-3-031-09993-9_9",
+      "firstPublished": {
+        "date": "2021-11-29",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2111.14506",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "morgan-arboricity-2021",
@@ -70,7 +118,15 @@
       "venue": "DISC 2021",
       "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.DISC.2021.33",
       "surveySection": 7,
-      "doi": "10.4230/LIPIcs.DISC.2021.33"
+      "doi": "10.4230/LIPIcs.DISC.2021.33",
+      "firstPublished": {
+        "date": "2021-02-19",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2102.10077",
+        "evidence": "Official arXiv Atom published field (first version submission); title and authors match the catalog work.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "bonamy-outerplanar-2021",
@@ -80,7 +136,15 @@
       "venue": "DISC 2021",
       "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.DISC.2021.13",
       "surveySection": 8,
-      "doi": "10.4230/LIPIcs.DISC.2021.13"
+      "doi": "10.4230/LIPIcs.DISC.2021.13",
+      "firstPublished": {
+        "date": "2021-08-05",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2108.02697",
+        "evidence": "Official arXiv Atom published field (first version submission); title and authors match the catalog work.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "kublenz-expansion-2020",
@@ -90,7 +154,15 @@
       "venue": "arXiv 2020; SIROCCO 2021",
       "url": "https://arxiv.org/abs/2012.02701",
       "surveySection": 9,
-      "doi": "10.1007/978-3-030-79527-6_19"
+      "doi": "10.1007/978-3-030-79527-6_19",
+      "firstPublished": {
+        "date": "2020-12-04",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2012.02701",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "alipour-futuhi-2020",
@@ -100,7 +172,15 @@
       "venue": "arXiv",
       "url": "https://arxiv.org/abs/2012.04883",
       "surveySection": 10,
-      "notes": "Theorem 2.1 checked in arXiv v2. Ratios 32 and 16 apply to m = 0, with no isolated vertices; the presented algorithm uses random tie-breaking."
+      "notes": "Theorem 2.1 checked in arXiv v2. Ratios 32 and 16 apply to m = 0, with no isolated vertices; the presented algorithm uses random tie-breaking.",
+      "firstPublished": {
+        "date": "2020-12-09",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2012.04883",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "alipour-jafari-2020",
@@ -111,7 +191,15 @@
       "url": "https://doi.org/10.1145/3350755.3400217",
       "surveySection": 11,
       "notes": "Primary SPAA author-talk abstract specifies planar graphs without 4-cycles and a randomized algorithm. This is more precise than the survey summary.",
-      "doi": "10.1145/3350755.3400217"
+      "doi": "10.1145/3350755.3400217",
+      "firstPublished": {
+        "date": "2020-07-06",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1145%2F3350755.3400217",
+        "evidence": "Publisher publication metadata: published-print.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "amiri-beyond-2017",
@@ -121,7 +209,15 @@
       "venue": "arXiv 2017; ACM TALG 2019",
       "url": "https://arxiv.org/abs/1705.09617",
       "surveySection": 12,
-      "doi": "10.1145/3326170"
+      "doi": "10.1145/3326170",
+      "firstPublished": {
+        "date": "2017-05-25",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/1705.09617",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "czygrinow-minor-2018",
@@ -131,7 +227,15 @@
       "venue": "ISAAC 2018",
       "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ISAAC.2018.22",
       "surveySection": 13,
-      "doi": "10.4230/LIPIcs.ISAAC.2018.22"
+      "doi": "10.4230/LIPIcs.ISAAC.2018.22",
+      "firstPublished": {
+        "date": "2018-12-06",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.datacite.org/dois/10.4230%2FLIPIcs.ISAAC.2018.22",
+        "evidence": "Publisher publication metadata: dates.Available.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "amiri-distance-2017",
@@ -141,7 +245,15 @@
       "venue": "arXiv 2017; SPAA 2018",
       "url": "https://arxiv.org/abs/1702.02848",
       "surveySection": 14,
-      "doi": "10.1145/3210377.3210383"
+      "doi": "10.1145/3210377.3210383",
+      "firstPublished": {
+        "date": "2017-02-09",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/1702.02848",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "bansal-umboh-2017",
@@ -152,7 +264,15 @@
       "url": "https://doi.org/10.1016/j.ipl.2017.01.011",
       "surveySection": 15,
       "notes": "Centralized LP rounding result. The distributed consequence needs an additional distributed LP algorithm; not indexed as a standalone distributed algorithm.",
-      "doi": "10.1016/j.ipl.2017.01.011"
+      "doi": "10.1016/j.ipl.2017.01.011",
+      "firstPublished": {
+        "date": "2017-06",
+        "precision": "month",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1016%2Fj.ipl.2017.01.011",
+        "evidence": "Publisher publication metadata: published-print.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "czygrinow-two-dom-2017",
@@ -162,7 +282,15 @@
       "venue": "Theoretical Computer Science",
       "url": "https://www.sciencedirect.com/science/article/pii/S0304397516307071",
       "surveySection": 16,
-      "doi": "10.1016/j.tcs.2016.12.001"
+      "doi": "10.1016/j.tcs.2016.12.001",
+      "firstPublished": {
+        "date": "2017-02-01",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.elsevier.com/content/article/PII:S0304397516307071?httpAccept=text/xml",
+        "evidence": "Publisher publication metadata: prism:coverDate with explicit-day prism:coverDisplayDate 1 February 2017. Exact issue publication date, not an inferred first-online date. Month-only coverDisplayDate in the other Elsevier records is deliberately not converted into its synthetic coverDate day.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "amiri-genus-2016",
@@ -172,7 +300,15 @@
       "venue": "PODC 2016",
       "url": "https://schmiste.github.io/podc16.pdf",
       "surveySection": 17,
-      "doi": "10.1145/2933057.2933084"
+      "doi": "10.1145/2933057.2933084",
+      "firstPublished": {
+        "date": "2016-02-09",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/1602.02991",
+        "evidence": "Official arXiv Atom published field (first version submission); title and authors match the catalog work. The preprint expands MDS to minimum dominating set in its title; authors and bounded-genus theorem match the PODC 2016 paper.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "wawrzyniak-anonymous-2015",
@@ -183,7 +319,15 @@
       "url": "https://link.springer.com/article/10.1007/s00446-015-0247-6",
       "surveySection": 18,
       "notes": "Journal guarantee is 694. Some earlier citations quote 636 from the preliminary version.",
-      "doi": "10.1007/s00446-015-0247-6"
+      "doi": "10.1007/s00446-015-0247-6",
+      "firstPublished": {
+        "date": "2013-07-22",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1145%2F2484239.2484281",
+        "evidence": "The journal publisher explicitly identifies the PODC 2013 paper as the preliminary version of this work (https://link.springer.com/article/10.1007/s00446-015-0247-6, Additional information). Its DOI publication metadata establishes 2013-07-22.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "wawrzyniak-52-2014",
@@ -193,7 +337,15 @@
       "venue": "Information Processing Letters",
       "url": "https://www.sciencedirect.com/science/article/abs/pii/S0020019013002767",
       "surveySection": 19,
-      "doi": "10.1016/j.ipl.2013.11.008"
+      "doi": "10.1016/j.ipl.2013.11.008",
+      "firstPublished": {
+        "date": "2014-03",
+        "precision": "month",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1016%2Fj.ipl.2013.11.008",
+        "evidence": "Publisher publication metadata: published-print.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "czygrinow-k-tuple-2014",
@@ -204,7 +356,15 @@
       "url": "https://link.springer.com/chapter/10.1007/978-3-319-14472-6_4",
       "surveySection": 20,
       "notes": "The paper’s definition requires k neighbors in D only for vertices outside D.",
-      "doi": "10.1007/978-3-319-14472-6_4"
+      "doi": "10.1007/978-3-319-14472-6_4",
+      "firstPublished": {
+        "date": "2014-12-09",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://link.springer.com/book/10.1007/978-3-319-14472-6",
+        "evidence": "Publisher publication metadata: eBook ISBN 978-3-319-14472-6 Published. Publisher bibliographic information for the proceedings containing the cited chapter.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "hilke-planar-lower-2014",
@@ -214,7 +374,15 @@
       "venue": "PODC 2014 (brief announcement)",
       "url": "https://arxiv.org/abs/1402.2549",
       "surveySection": 21,
-      "doi": "10.1145/2611462.2611504"
+      "doi": "10.1145/2611462.2611504",
+      "firstPublished": {
+        "date": "2014-02-11",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/1402.2549",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "wawrzyniak-anonymous-2013",
@@ -225,7 +393,15 @@
       "url": "https://doi.org/10.1145/2484239.2484281",
       "surveySection": 22,
       "notes": "Represented by the 2015 journal result; do not merge the differing numerical guarantees.",
-      "doi": "10.1145/2484239.2484281"
+      "doi": "10.1145/2484239.2484281",
+      "firstPublished": {
+        "date": "2013-07-22",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1145%2F2484239.2484281",
+        "evidence": "Publisher publication metadata: published-online.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "lenzen-restricted-2013",
@@ -236,7 +412,15 @@
       "url": "https://people.csail.mit.edu/clenzen/pubs/LPW12distributed.pdf",
       "surveySection": 23,
       "notes": "Consolidates SPAA 2008 and DISC 2010 results.",
-      "doi": "10.1007/s00446-013-0186-z"
+      "doi": "10.1007/s00446-013-0186-z",
+      "firstPublished": {
+        "date": "2013-03-27",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1007%2Fs00446-013-0186-z",
+        "evidence": "Publisher publication metadata: published-online.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "lenzen-wattenhofer-2010",
@@ -247,7 +431,15 @@
       "url": "https://doi.org/10.1007/978-3-642-15763-9_48",
       "surveySection": 24,
       "notes": "Results are indexed under the 2013 consolidated journal paper.",
-      "doi": "10.1007/978-3-642-15763-9_48"
+      "doi": "10.1007/978-3-642-15763-9_48",
+      "firstPublished": {
+        "date": "2010-08-24",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://link.springer.com/book/10.1007/978-3-642-15763-9",
+        "evidence": "Publisher publication metadata: eBook ISBN 978-3-642-15763-9 Published. Publisher bibliographic information for the proceedings containing the cited chapter.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "barenboim-elkin-2010",
@@ -258,7 +450,15 @@
       "url": "https://doi.org/10.1007/s00446-009-0088-2",
       "surveySection": 25,
       "notes": "Supporting exact symmetry-breaking result; maximal independent set is not maximum independent set.",
-      "doi": "10.1007/s00446-009-0088-2"
+      "doi": "10.1007/s00446-009-0088-2",
+      "firstPublished": {
+        "date": "2009-09-03",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1007%2Fs00446-009-0088-2",
+        "evidence": "Publisher publication metadata: published-online.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "schneider-wattenhofer-2010",
@@ -269,7 +469,15 @@
       "url": "https://doi.org/10.1007/s00446-010-0097-1",
       "surveySection": 26,
       "notes": "Supporting MIS subroutine; not indexed as a maximum-independent-set approximation.",
-      "doi": "10.1007/s00446-010-0097-1"
+      "doi": "10.1007/s00446-010-0097-1",
+      "firstPublished": {
+        "date": "2010-03-10",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1007%2Fs00446-010-0097-1",
+        "evidence": "Publisher publication metadata: published-online.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "czygrinow-arboricity-matching-2009",
@@ -279,7 +487,15 @@
       "venue": "ISAAC 2009",
       "url": "https://link.springer.com/chapter/10.1007/978-3-642-10631-6_68",
       "surveySection": 27,
-      "doi": "10.1007/978-3-642-10631-6_68"
+      "doi": "10.1007/978-3-642-10631-6_68",
+      "firstPublished": {
+        "date": "2009-11-24",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://link.springer.com/book/10.1007/978-3-642-10631-6",
+        "evidence": "Publisher publication metadata: Softcover ISBN 978-3-642-10630-9 Published. Publisher bibliographic information for the proceedings containing the cited chapter.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "lenzen-oswald-2008",
@@ -290,7 +506,15 @@
       "url": "https://doi.org/10.1145/1378533.1378540",
       "surveySection": 28,
       "notes": "Use the corrected 2013 journal analysis for numerical guarantees.",
-      "doi": "10.1145/1378533.1378540"
+      "doi": "10.1145/1378533.1378540",
+      "firstPublished": {
+        "date": "2008-06-14",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1145%2F1378533.1378540",
+        "evidence": "Publisher publication metadata: published-online.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "schneider-wattenhofer-2008",
@@ -301,7 +525,15 @@
       "url": "https://doi.org/10.1145/1400751.1400758",
       "surveySection": 29,
       "notes": "Supporting exact MIS subroutine; journal version is listed separately.",
-      "doi": "10.1145/1400751.1400758"
+      "doi": "10.1145/1400751.1400758",
+      "firstPublished": {
+        "date": "2008-08-18",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1145%2F1400751.1400758",
+        "evidence": "Publisher publication metadata: published-online.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "czygrinow-planar-fast-2008",
@@ -311,7 +543,15 @@
       "venue": "DISC 2008",
       "url": "https://link.springer.com/chapter/10.1007/978-3-540-87779-0_6",
       "surveySection": 30,
-      "doi": "10.1007/978-3-540-87779-0_6"
+      "doi": "10.1007/978-3-540-87779-0_6",
+      "firstPublished": {
+        "date": "2008-09-24",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://link.springer.com/book/10.1007/978-3-540-87779-0",
+        "evidence": "Publisher publication metadata: eBook ISBN 978-3-540-87779-0 Published. Publisher bibliographic information for the proceedings containing the cited chapter.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "czygrinow-packing-planar-2008",
@@ -321,7 +561,15 @@
       "venue": "SPAA 2008",
       "url": "https://doi.org/10.1145/1378533.1378541",
       "surveySection": 31,
-      "doi": "10.1145/1378533.1378541"
+      "doi": "10.1145/1378533.1378541",
+      "firstPublished": {
+        "date": "2008-06-14",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1145%2F1378533.1378541",
+        "evidence": "Publisher publication metadata: published-online.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gfeller-vicari-2007",
@@ -332,7 +580,15 @@
       "url": "https://doi.org/10.1145/1281100.1281111",
       "surveySection": 32,
       "notes": "Supporting exact MIS subroutine, not an approximation entry.",
-      "doi": "10.1145/1281100.1281111"
+      "doi": "10.1145/1281100.1281111",
+      "firstPublished": {
+        "date": "2007-08-12",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1145%2F1281100.1281111",
+        "evidence": "Publisher publication metadata: published-online.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "czygrinow-weighted-minor-2007",
@@ -343,7 +599,15 @@
       "url": "https://link.springer.com/chapter/10.1007/978-3-540-73545-8_50",
       "surveySection": 33,
       "notes": "Weighted domination checked in Theorem 5. Weighted matching and the quantitative connected-domination lower bound remain to be extracted.",
-      "doi": "10.1007/978-3-540-73545-8_50"
+      "doi": "10.1007/978-3-540-73545-8_50",
+      "firstPublished": {
+        "date": "2007-06-29",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://link.springer.com/book/10.1007/978-3-540-73545-8",
+        "evidence": "Publisher publication metadata: Softcover ISBN 978-3-540-73544-1 Published. Publisher bibliographic information for the proceedings containing the cited chapter.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "czygrinow-packing-disk-2007",
@@ -354,7 +618,15 @@
       "url": "https://link.springer.com/chapter/10.1007/978-3-540-75142-7_14",
       "surveySection": 34,
       "notes": "Packing algorithm verified at abstract level; precise ratio omitted pending theorem audit.",
-      "doi": "10.1007/978-3-540-75142-7_14"
+      "doi": "10.1007/978-3-540-75142-7_14",
+      "firstPublished": {
+        "date": "2007-09-06",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://link.springer.com/book/10.1007/978-3-540-75142-7",
+        "evidence": "Publisher publication metadata: eBook ISBN 978-3-540-75142-7 Published. Publisher bibliographic information for the proceedings containing the cited chapter.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "czygrinow-minor-almost-2006",
@@ -364,7 +636,15 @@
       "venue": "ESA 2006",
       "url": "https://link.springer.com/chapter/10.1007/11841036_24",
       "surveySection": 35,
-      "doi": "10.1007/11841036_24"
+      "doi": "10.1007/11841036_24",
+      "firstPublished": {
+        "date": "2006-08-31",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://link.springer.com/book/10.1007/11841036",
+        "evidence": "Publisher publication metadata: Softcover ISBN 978-3-540-38875-3 Published. Publisher bibliographic information for the proceedings containing the cited chapter.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "czygrinow-planar-2006",
@@ -375,7 +655,15 @@
       "url": "https://link.springer.com/chapter/10.1007/11758471_29",
       "surveySection": 36,
       "notes": "The matching bound is indexed. The dominating-set variant has additional restrictions requiring theorem-level checking.",
-      "doi": "10.1007/11758471_29"
+      "doi": "10.1007/11758471_29",
+      "firstPublished": {
+        "date": "2006-05-16",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://link.springer.com/book/10.1007/11758471",
+        "evidence": "Publisher publication metadata: Softcover ISBN 978-3-540-34375-2 Published. Publisher bibliographic information for the proceedings containing the cited chapter.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "czygrinow-weighted-sparse-2006",
@@ -386,7 +674,15 @@
       "url": "https://www.sciencedirect.com/science/article/pii/S1570866705000523",
       "surveySection": 37,
       "notes": "Theorems 2.10 and 3.6 checked in the author manuscript. The tree weighted-matching theorem remains to be extracted.",
-      "doi": "10.1016/j.jda.2005.07.006"
+      "doi": "10.1016/j.jda.2005.07.006",
+      "firstPublished": {
+        "date": "2006-12",
+        "precision": "month",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1016%2Fj.jda.2005.07.006",
+        "evidence": "Publisher publication metadata: published-print.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "czygrinow-unitdisk-2006",
@@ -397,7 +693,15 @@
       "url": "https://doi.org/10.1007/11864219_27",
       "surveySection": 38,
       "notes": "Matching and connected domination guarantees checked in the primary manuscript abstract.",
-      "doi": "10.1007/11864219_27"
+      "doi": "10.1007/11864219_27",
+      "firstPublished": {
+        "date": "2006-09-18",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://link.springer.com/book/10.1007/11864219",
+        "evidence": "Publisher publication metadata: Softcover ISBN 978-3-540-44624-8 Published. Publisher bibliographic information for the proceedings containing the cited chapter.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "kuhn-mis-growth-2005",
@@ -408,7 +712,15 @@
       "url": "https://doi.org/10.1007/11561927_21",
       "surveySection": 39,
       "notes": "Supporting exact maximal independent set algorithm.",
-      "doi": "10.1007/11561927_21"
+      "doi": "10.1007/11561927_21",
+      "firstPublished": {
+        "date": "2005-09-16",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://link.springer.com/book/10.1007/11561927",
+        "evidence": "Publisher publication metadata: Softcover ISBN 978-3-540-29163-3 Published. Publisher bibliographic information for the proceedings containing the cited chapter.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "kuhn-local-schemes-2005",
@@ -418,7 +730,15 @@
       "venue": "DIALM-POMC 2005",
       "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2017/01/DIALM2005a.pdf",
       "surveySection": 40,
-      "doi": "10.1145/1080810.1080827"
+      "doi": "10.1145/1080810.1080827",
+      "firstPublished": {
+        "date": "2005-09-02",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1145%2F1080810.1080827",
+        "evidence": "Publisher publication metadata: published-online.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "kuhn-locality-growth-2005",
@@ -429,7 +749,15 @@
       "url": "https://doi.org/10.1145/1073814.1073826",
       "surveySection": 41,
       "notes": "Theorem 4.3 fractional domination is indexed with its geometric-distance assumption. General covering/packing LPs and decomposition corollaries are not fully extracted.",
-      "doi": "10.1145/1073814.1073826"
+      "doi": "10.1145/1073814.1073826",
+      "firstPublished": {
+        "date": "2005-07-17",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1145%2F1073814.1073826",
+        "evidence": "Publisher publication metadata: published-online.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "czygrinow-matching-2003",
@@ -439,7 +767,15 @@
       "venue": "COCOON 2003",
       "url": "https://link.springer.com/chapter/10.1007/3-540-45071-8_26",
       "surveySection": 42,
-      "doi": "10.1007/3-540-45071-8_26"
+      "doi": "10.1007/3-540-45071-8_26",
+      "firstPublished": {
+        "date": "2003-06-24",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1007%2F3-540-45071-8_26",
+        "evidence": "Publisher publication metadata: published-online.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-ps09",
@@ -448,7 +784,15 @@
       "year": 2009,
       "venue": "Information Processing Letters",
       "url": "https://doi.org/10.1016/j.ipl.2009.02.017",
-      "doi": "10.1016/j.ipl.2009.02.017"
+      "doi": "10.1016/j.ipl.2009.02.017",
+      "firstPublished": {
+        "date": "2008-10-13",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/0810.2175",
+        "evidence": "Official arXiv Atom published field (first version submission); title and authors match the catalog work. The Atom DOI exactly matches the catalog DOI 10.1016/j.ipl.2009.02.017.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-as10",
@@ -457,7 +801,15 @@
       "year": 2010,
       "venue": "SPAA 2010",
       "url": "https://jukkasuomela.fi/doc/vc-sc.pdf",
-      "doi": "10.1145/1810479.1810533"
+      "doi": "10.1145/1810479.1810533",
+      "firstPublished": {
+        "date": "2010-06-13",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1145%2F1810479.1810533",
+        "evidence": "Publisher publication metadata: published-online.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-bcs16",
@@ -465,7 +817,15 @@
       "authors": "Reuven Bar-Yehuda; Keren Censor-Hillel; Gregory Schwartzman",
       "year": 2016,
       "venue": "arXiv 2016; ACM Transactions on Parallel Computing 2017",
-      "url": "https://arxiv.org/abs/1602.03713"
+      "url": "https://arxiv.org/abs/1602.03713",
+      "firstPublished": {
+        "date": "2016-02-11",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/1602.03713",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-beks18",
@@ -473,7 +833,15 @@
       "authors": "Ran Ben-Basat; Guy Even; Ken-ichi Kawarabayashi; Gregory Schwartzman",
       "year": 2018,
       "venue": "SIROCCO 2018",
-      "url": "https://arxiv.org/abs/1804.01308"
+      "url": "https://arxiv.org/abs/1804.01308",
+      "firstPublished": {
+        "date": "2018-04-04",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/1804.01308",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-emr14",
@@ -481,7 +849,15 @@
       "authors": "Guy Even; Moti Medina; Dana Ron",
       "year": 2014,
       "venue": "arXiv 2014",
-      "url": "https://arxiv.org/abs/1407.7882"
+      "url": "https://arxiv.org/abs/1407.7882",
+      "firstPublished": {
+        "date": "2014-07-29",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/1407.7882",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-bcgs17",
@@ -490,7 +866,15 @@
       "year": 2017,
       "venue": "PODC 2017",
       "url": "https://arxiv.org/abs/1708.00276",
-      "doi": "10.1145/3087801.3087806"
+      "doi": "10.1145/3087801.3087806",
+      "firstPublished": {
+        "date": "2017-07-25",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1145%2F3087801.3087806",
+        "evidence": "Publisher publication metadata: published-online.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-ako18",
@@ -500,7 +884,15 @@
       "venue": "DISC 2018",
       "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.DISC.2018.6",
       "doi": "10.4230/LIPIcs.DISC.2018.6",
-      "notes": "Published bounds retained with source caveats: Li–Ouyang–Wang (2024), Remark 1.2, reports a flaw in the weighted fractional matching proof."
+      "notes": "Published bounds retained with source caveats: Li–Ouyang–Wang (2024), Remark 1.2, reports a flaw in the weighted fractional matching proof.",
+      "firstPublished": {
+        "date": "2018-10-04",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.datacite.org/dois/10.4230%2FLIPIcs.DISC.2018.6",
+        "evidence": "Publisher publication metadata: dates.Available.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-ffk21",
@@ -510,7 +902,15 @@
       "venue": "OPODIS 2021",
       "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.OPODIS.2021.17",
       "doi": "10.4230/LIPIcs.OPODIS.2021.17",
-      "notes": "Matching upper bounds invoke AKO18, whose weighted fractional primitive has a reported proof issue; see result caveats. The vertex-cover algorithm instead reduces to unweighted fractional matching."
+      "notes": "Matching upper bounds invoke AKO18, whose weighted fractional primitive has a reported proof issue; see result caveats. The vertex-cover algorithm instead reduces to unweighted fractional matching.",
+      "firstPublished": {
+        "date": "2021-11-20",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2111.10577",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-hs22",
@@ -518,7 +918,15 @@
       "authors": "Shang-En Huang; Hsin-Hao Su",
       "year": 2022,
       "venue": "arXiv 2022; PODC 2023",
-      "url": "https://arxiv.org/abs/2212.14425"
+      "url": "https://arxiv.org/abs/2212.14425",
+      "firstPublished": {
+        "date": "2022-12-29",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2212.14425",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-aprsu10",
@@ -526,7 +934,15 @@
       "authors": "Matti Åstrand; Valentin Polishchuk; Joel Rybicki; Jukka Suomela; Jara Uitto",
       "year": 2010,
       "venue": "arXiv 2010",
-      "url": "https://arxiv.org/abs/1002.0125"
+      "url": "https://arxiv.org/abs/1002.0125",
+      "firstPublished": {
+        "date": "2010-01-31",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/1002.0125",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-ghs12",
@@ -534,7 +950,15 @@
       "authors": "Mika Göös; Juho Hirvonen; Jukka Suomela",
       "year": 2012,
       "venue": "PODC 2012; journal version",
-      "url": "https://arxiv.org/abs/1201.6675"
+      "url": "https://arxiv.org/abs/1201.6675",
+      "firstPublished": {
+        "date": "2012-01-31",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/1201.6675",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-w25",
@@ -543,7 +967,15 @@
       "year": 2025,
       "venue": "Algorithms 18(5), 280",
       "url": "https://www.mdpi.com/1999-4893/18/5/280",
-      "doi": "10.3390/a18050280"
+      "doi": "10.3390/a18050280",
+      "firstPublished": {
+        "date": "2025-05-10",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.3390%2Fa18050280",
+        "evidence": "Publisher publication metadata: published-online.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-bdgpsw26",
@@ -552,7 +984,15 @@
       "year": 2026,
       "venue": "arXiv preprint",
       "url": "https://arxiv.org/abs/2605.19157",
-      "notes": "Preprint; checked 15 November 2026."
+      "notes": "Preprint; checked 15 November 2026.",
+      "firstPublished": {
+        "date": "2026-05-18",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2605.19157",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-af26",
@@ -561,7 +1001,15 @@
       "year": 2026,
       "venue": "SPAA 2026",
       "url": "https://arxiv.org/abs/2606.15411",
-      "doi": "10.1145/3816782.3819190"
+      "doi": "10.1145/3816782.3819190",
+      "firstPublished": {
+        "date": "2026-06-13",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2606.15411",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-w26-planar",
@@ -570,7 +1018,15 @@
       "year": 2026,
       "venue": "arXiv preprint",
       "url": "https://arxiv.org/abs/2609.32736",
-      "notes": "Preprint; checked 15 November 2026."
+      "notes": "Preprint; checked 15 November 2026.",
+      "firstPublished": {
+        "date": "2026-09-26",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2609.32736",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-as26",
@@ -579,7 +1035,15 @@
       "year": 2026,
       "venue": "arXiv preprint",
       "url": "https://arxiv.org/abs/2610.09618",
-      "notes": "Preprint; checked 15 November 2026."
+      "notes": "Preprint; checked 15 November 2026.",
+      "firstPublished": {
+        "date": "2026-10-07",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2610.09618",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-w26-transfer",
@@ -588,7 +1052,15 @@
       "year": 2026,
       "venue": "arXiv preprint",
       "url": "https://arxiv.org/abs/2610.15596",
-      "notes": "Preprint; checked 15 November 2026."
+      "notes": "Preprint; checked 15 November 2026.",
+      "firstPublished": {
+        "date": "2026-10-11",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2610.15596",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-p26",
@@ -597,7 +1069,15 @@
       "year": 2026,
       "venue": "arXiv preprint",
       "url": "https://arxiv.org/abs/2610.31203",
-      "notes": "Preprint; checked 15 November 2026."
+      "notes": "Preprint; checked 15 November 2026.",
+      "firstPublished": {
+        "date": "2026-10-22",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2610.31203",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-asw26",
@@ -606,7 +1086,15 @@
       "year": 2026,
       "venue": "arXiv preprint",
       "url": "https://arxiv.org/abs/2611.02057",
-      "notes": "November 2026 preprint. CONGEST results use the broadcast restriction. Fractional and integral benchmarks differ between graph classes."
+      "notes": "November 2026 preprint. CONGEST results use the broadcast restriction. Fractional and integral benchmarks differ between graph classes.",
+      "firstPublished": {
+        "date": "2026-11-01",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2611.02057",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-fk25",
@@ -614,7 +1102,15 @@
       "authors": "Salwa Faour; Fabian Kuhn",
       "year": 2025,
       "venue": "arXiv preprint",
-      "url": "https://arxiv.org/abs/2506.10845"
+      "url": "https://arxiv.org/abs/2506.10845",
+      "firstPublished": {
+        "date": "2025-06-12",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2506.10845",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-low24",
@@ -623,7 +1119,15 @@
       "year": 2024,
       "venue": "ISAAC 2024",
       "url": "https://arxiv.org/abs/2409.16168",
-      "notes": "Remark 1.2 reports a proof issue in the weighted fractional matching bound of Ahmadi–Kuhn–Oshman (2018)."
+      "notes": "Remark 1.2 reports a proof issue in the weighted fractional matching bound of Ahmadi–Kuhn–Oshman (2018).",
+      "firstPublished": {
+        "date": "2024-09-24",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2409.16168",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-dp26",
@@ -631,7 +1135,15 @@
       "authors": "Peter Davies-Peck",
       "year": 2026,
       "venue": "arXiv preprint",
-      "url": "https://arxiv.org/abs/2605.13264"
+      "url": "https://arxiv.org/abs/2605.13264",
+      "firstPublished": {
+        "date": "2026-05-13",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2605.13264",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-iky25",
@@ -639,7 +1151,15 @@
       "authors": "Taisuke Izumi; Naoki Kitamura; Yutaro Yamaguchi",
       "year": 2025,
       "venue": "arXiv preprint",
-      "url": "https://arxiv.org/abs/2511.08210"
+      "url": "https://arxiv.org/abs/2511.08210",
+      "firstPublished": {
+        "date": "2025-11-11",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2511.08210",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-chr24",
@@ -649,7 +1169,15 @@
       "venue": "STACS 2025",
       "url": "https://arxiv.org/abs/2411.12694",
       "doi": "10.4230/LIPIcs.STACS.2025.25",
-      "notes": "First preprint 2024; proceedings 2025. Local-density estimation is distinct from outputting a densest subgraph."
+      "notes": "First preprint 2024; proceedings 2025. Local-density estimation is distinct from outputting a densest subgraph.",
+      "firstPublished": {
+        "date": "2024-11-19",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2411.12694",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-jpp26",
@@ -659,7 +1187,15 @@
       "venue": "DISC 2026",
       "url": "https://arxiv.org/abs/2608.19096",
       "doi": "10.4230/LIPIcs.DISC.2026.53",
-      "notes": "Sleeping CONGEST; records distinguish total elapsed rounds from awake rounds."
+      "notes": "Sleeping CONGEST; records distinguish total elapsed rounds from awake rounds.",
+      "firstPublished": {
+        "date": "2026-08-19",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2608.19096",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-beks19",
@@ -669,7 +1205,15 @@
       "venue": "DISC 2019",
       "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.DISC.2019.5",
       "doi": "10.4230/LIPIcs.DISC.2019.5",
-      "notes": "Bounds checked in arXiv v2, Theorem 4.9 and Corollary 4.10. The graph-vertex-cover entries instantiate rank f=2; the incidence protocol has a constant-overhead simulation on the original graph."
+      "notes": "Bounds checked in arXiv v2, Theorem 4.9 and Corollary 4.10. The graph-vertex-cover entries instantiate rank f=2; the incidence protocol has a constant-overhead simulation on the original graph.",
+      "firstPublished": {
+        "date": "2019-02-25",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/1902.09377",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "gen-kmw16",
@@ -679,7 +1223,15 @@
       "venue": "Journal of the ACM 63(2), Article 17, pp. 1–44",
       "url": "https://arxiv.org/abs/1011.5470v2",
       "doi": "10.1145/2742012",
-      "notes": "Checked against arXiv v2 (31 March 2016); the primary preprint has 48 PDF pages. Lower bounds allow randomized algorithms and apply to expected approximation for a fixed round budget. References in Picavet thesis, Chapters I and IV."
+      "notes": "Checked against arXiv v2 (31 March 2016); the primary preprint has 48 PDF pages. Lower bounds allow randomized algorithms and apply to expected approximation for a fixed round budget. References in Picavet thesis, Chapters I and IV.",
+      "firstPublished": {
+        "date": "2010-11-24",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/1011.5470",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "pic-bgpw-large-2025",
@@ -689,7 +1241,15 @@
       "venue": "PODC 2025",
       "url": "https://arxiv.org/abs/2504.01091v2",
       "doi": "10.1145/3732772.3733531",
-      "notes": "Bounds checked in arXiv v2. Theorem 4.4 says 2t−1, despite a 2t+1 introductory bullet."
+      "notes": "Bounds checked in arXiv v2. Theorem 4.4 says 2t−1, despite a 2t+1 introductory bullet.",
+      "firstPublished": {
+        "date": "2025-04-01",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2504.01091",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "pic-bgpw-nice-2025",
@@ -698,7 +1258,15 @@
       "year": 2025,
       "venue": "arXiv preprint",
       "url": "https://arxiv.org/abs/2507.04960v1",
-      "notes": "Historical v1. Its bounded-genus 34+ε result is represented by the later cuttable-problems paper; additional distinct statements appear here."
+      "notes": "Historical v1. Its bounded-genus 34+ε result is represented by the later cuttable-problems paper; additional distinct statements appear here.",
+      "firstPublished": {
+        "date": "2025-07-07",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2507.04960",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "pic-chww-kdom-2017",
@@ -708,7 +1276,15 @@
       "venue": "ICTCS 2017; extended TCS 2020",
       "url": "https://ceur-ws.org/Vol-1949/ICTCSpaper05.pdf",
       "doi": "10.1016/j.tcs.2019.12.027",
-      "notes": "Theorem locators and result years use the accessible ICTCS 2017 version. Journal version: TCS 809 (2020), 327–338."
+      "notes": "Theorem locators and result years use the accessible ICTCS 2017 version. Journal version: TCS 809 (2020), 327–338.",
+      "firstPublished": {
+        "date": "2017-10-07",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://ceur-ws.org/Vol-1949/",
+        "evidence": "Publisher publication metadata: Volume publication footer. The ICTCS2017 conference paper is explicitly listed in this volume; this is earlier than the extended journal DOI in2020. Submission2017-10-03 is not used aspublicationdate.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "pic-chww-broadcast-2019",
@@ -718,7 +1294,15 @@
       "venue": "Theoretical Computer Science 757",
       "url": "https://www.sciencedirect.com/science/article/pii/S0304397518304894",
       "doi": "10.1016/j.tcs.2018.07.008",
-      "notes": "Cited by the 2025 locally-nice and 2026 cuttable papers. Primary publisher abstract and Lemma 10 inspected; explicit ratio left unspecified."
+      "notes": "Cited by the 2025 locally-nice and 2026 cuttable papers. Primary publisher abstract and Lemma 10 inspected; explicit ratio left unspecified.",
+      "firstPublished": {
+        "date": "2019-01-24",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.elsevier.com/content/article/PII:S0304397518304894?httpAccept=text/xml",
+        "evidence": "Publisher publication metadata: prism:coverDate with explicit-day prism:coverDisplayDate 24 January 2019. Exact issue publication date, not an inferred first-online date. Month-only coverDisplayDate in the other Elsevier records is deliberately not converted into its synthetic coverDate day.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "pic-aw-girth-2019",
@@ -727,7 +1311,15 @@
       "year": 2019,
       "venue": "arXiv preprint",
       "url": "https://arxiv.org/abs/1910.02794v1",
-      "notes": "Original preprint; the later journal covers further problems and relaxes the girth condition. Kept separately to preserve version-specific statements."
+      "notes": "Original preprint; the later journal covers further problems and relaxes the girth condition. Kept separately to preserve version-specific statements.",
+      "firstPublished": {
+        "date": "2019-10-07",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/1910.02794",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "pic-aw-covering-2022",
@@ -737,7 +1329,15 @@
       "venue": "Theoretical Computer Science 906",
       "url": "https://www.sciencedirect.com/science/article/pii/S0304397522000081",
       "doi": "10.1016/j.tcs.2022.01.001",
-      "notes": "Journal extension of the 2019 preprint. These rows record the publisher abstract; exact ratios and randomization not inferred from that abstract."
+      "notes": "Journal extension of the 2019 preprint. These rows record the publisher abstract; exact ratios and randomization not inferred from that abstract.",
+      "firstPublished": {
+        "date": "2021-05-04",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://link.springer.com/chapter/10.1007/978-3-030-75242-2_3",
+        "evidence": "Publisher publication metadata: First Online. Same full title, authors, all four covering problems and girth threshold as the2022journal record. This conference version predates journal availability. Do not substitute the2019arxivancestor, which covers onlydomination and has different girth assumptions.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "pic-chw-distance-2022",
@@ -746,7 +1346,15 @@
       "year": 2022,
       "venue": "Theoretical Computer Science 916",
       "url": "https://arxiv.org/abs/2203.03229",
-      "doi": "10.1016/j.tcs.2022.03.001"
+      "doi": "10.1016/j.tcs.2022.03.001",
+      "firstPublished": {
+        "date": "2022-03-07",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2203.03229",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "pic-lw-girth-2024",
@@ -756,7 +1364,15 @@
       "venue": "SSS 2024; proceedings published 2025",
       "url": "https://arxiv.org/abs/2408.12998v1",
       "doi": "10.1007/978-3-031-74498-3_20",
-      "notes": "Results checked against the August 2024 preprint. Anonymous upper bounds use port numbering; deterministic LOCAL lower bounds allow identifiers."
+      "notes": "Results checked against the August 2024 preprint. Anonymous upper bounds use port numbering; deterministic LOCAL lower bounds allow identifiers.",
+      "firstPublished": {
+        "date": "2024-08-23",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2408.12998",
+        "evidence": "Official arXiv Atom published field (first version submission); updated field is not used.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "pic-chw-capacitated-2021",
@@ -765,7 +1381,15 @@
       "year": 2021,
       "venue": "ISAAC 2021",
       "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ISAAC.2021.59",
-      "doi": "10.4230/LIPIcs.ISAAC.2021.59"
+      "doi": "10.4230/LIPIcs.ISAAC.2021.59",
+      "firstPublished": {
+        "date": "2021-11-30",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.datacite.org/dois/10.4230%2FLIPIcs.ISAAC.2021.59",
+        "evidence": "Publisher publication metadata: dates.Available.",
+        "checked": "2026-11-27"
+      }
     },
     {
       "id": "pic-thesis-2026",
@@ -776,7 +1400,15 @@
       "year": 2026,
       "venue": "PhD thesis, Université de Bordeaux; defended 23 June 2026",
       "url": "https://timothepicavet.fr/others/thesis.pdf",
-      "notes": "Chapter V credits joint work with Marthe Bonamy, Cyril Gavoille, Tim Planken and Alexandra Wesolek. Indexed thesis results include the excluded-minor pathwidth lower bounds, the pathwidth-two excluded-minor factor-50 algorithm, bounded-degeneracy vertex cover, and distance-k domination on planar and Euler-genus-bounded graphs. References use verified PDF pages; contents-page offsets differ. Chapter III bounds also published at PODC 2026 are indexed once under that paper."
+      "notes": "Chapter V credits joint work with Marthe Bonamy, Cyril Gavoille, Tim Planken and Alexandra Wesolek. Indexed thesis results include the excluded-minor pathwidth lower bounds, the pathwidth-two excluded-minor factor-50 algorithm, bounded-degeneracy vertex cover, and distance-k domination on planar and Euler-genus-bounded graphs. References use verified PDF pages; contents-page offsets differ. Chapter III bounds also published at PODC 2026 are indexed once under that paper.",
+      "firstPublished": {
+        "date": "2026",
+        "precision": "year",
+        "kind": "publication",
+        "url": "https://timothepicavet.fr/",
+        "evidence": "Publisher publication metadata: Author thesis/defense year. Onlyyearprecision is justified; thefirst-online day was not found.",
+        "checked": "2026-11-27"
+      }
     }
   ],
   "sourceResults": [

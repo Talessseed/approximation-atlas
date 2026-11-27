@@ -30,9 +30,8 @@
   const reductions = reductionsData.entries;
   const reductionResults = typeof module !== 'undefined' && module.exports
     ? require('./data/catalog.json').results : root.ATLAS_DATA?.results || [];
-  const publicationSources = (typeof module !== 'undefined' && module.exports
-    ? require('./data/catalog.json').sourceResults : root.ATLAS_DATA?.sourceResults)
-    || reductionResults.filter(r=>r.verification!=='derived');
+  const publicationPapers = new Map((typeof module !== 'undefined' && module.exports
+    ? require('./data/catalog.json').papers : root.ATLAS_DATA?.papers || []).map(p=>[p.id,p]));
   const resultIndex = new Map(reductionResults.map(r=>[r.id,r]));
   const frontierData = (typeof module !== 'undefined' && module.exports
     ? require('./data/catalog.json').sotaFrontier : root.ATLAS_DATA?.sotaFrontier) || {};
@@ -47,10 +46,11 @@
   for(const node of problemNodes)for(const name of problemNames(node))problemAliases.set(normalize(name),node);
   function resolveProblem(value){return problemAliases.get(normalize(value))||null;}
   const publicationsByProblem=new Map(problemNodes.map(node=>[node.id,new Set()])),publications=new Set();
-  for(const result of publicationSources){
-    if(result.verification==='derived'||result.attribution==='folklore'||!result.paperId)continue;
+  for(const result of reductionResults){
+    const source=result.verification==='derived'?resultIndex.get(result.sourceResultId):result;
+    if(!source||source.attribution==='folklore'||!source.paperId)continue;
     const group=publicationsByProblem.get(problemScope(result)?.node);
-    if(group){group.add(result.paperId);publications.add(result.paperId);}
+    if(group){group.add(source.paperId);publications.add(source.paperId);}
   }
   function problemPublicationCount(value){
     if(value==null||value==='')return publications.size;
@@ -58,6 +58,16 @@
   }
   function compareProblems(a,b){
     return problemPublicationCount(b)-problemPublicationCount(a)||compareText(a,b);
+  }
+  function publicationDate(record,papers={}){
+    const paper=record?.paperId?(papers[record.paperId]||publicationPapers.get(record.paperId)):record;
+    return paper?.firstPublished?.date||String(paper?.year??record?.year??'');
+  }
+  function comparePublicationDates(a,b,papers={}){
+    // ISO dates sort chronologically without time zones or invented days for
+    // sources that establish only a month or year. Equal dates use stable ties.
+    const left=publicationDate(a,papers),right=publicationDate(b,papers);
+    return left<right?-1:left>right?1:0;
   }
   const problemPaths=new Map();
   function problemPath(special,general,mode='upper'){
@@ -296,10 +306,11 @@
       String(a.id).localeCompare(String(b.id),'en');
     return list.sort((a,b) => {
       const problem = compareProblems(a.problem,b.problem);
-      if (state.sort === 'newest') return b.year-a.year || regime(a,b) || problem || setting(a,b) || ties(a,b);
-      if (state.sort === 'oldest') return a.year-b.year || regime(a,b) || problem || setting(a,b) || ties(a,b);
-      if (state.sort === 'problem') return problem || b.year-a.year || regime(a,b) || setting(a,b) || ties(a,b);
-      return regime(a,b) || problem || b.year-a.year || setting(a,b) || ties(a,b);
+      const date=comparePublicationDates(a,b,papers);
+      if (state.sort === 'newest') return -date || regime(a,b) || problem || setting(a,b) || ties(a,b);
+      if (state.sort === 'oldest') return date || regime(a,b) || problem || setting(a,b) || ties(a,b);
+      if (state.sort === 'problem') return problem || -date || regime(a,b) || setting(a,b) || ties(a,b);
+      return regime(a,b) || problem || -date || setting(a,b) || ties(a,b);
     });
   }
   function csv(rows) {
@@ -320,7 +331,7 @@
     const thesis=paper.type==='phdthesis';
     return '@'+(thesis?'phdthesis':'misc')+'{'+paper.id+',\n  title = {{'+escape(paper.title)+'}},\n  author = {'+authors+'},\n  year = {'+paper.year+'},\n  '+(thesis?'school = {'+escape(paper.school):'howpublished = {'+escape(paper.venue))+'},\n  url = {'+paper.url+'}'+(paper.doi?',\n  doi = {'+paper.doi+'}':'')+'\n}';
   }
-  const api = {roundLabels,roundOrder,compareText,compareProblems,problemPublicationCount,normalize,searchMatches,graphNetwork,graphNodes,resolveClass,inclusionPath,graphScope,graphTags,problemNetwork,problemNodes,resolveProblem,problemPath,problemScope,problemMatch,reductions,filteredReductions,reductionApplications,searchContext,classMatch,graphMatch,matchedScopeTransfer,effectiveApproximation,effectiveRounds,sotaContext,sotaApplies,tightBounds,tightContext,tightApplies,matches,filtered,csv,bibtex};
+  const api = {roundLabels,roundOrder,compareText,compareProblems,problemPublicationCount,publicationDate,comparePublicationDates,normalize,searchMatches,graphNetwork,graphNodes,resolveClass,inclusionPath,graphScope,graphTags,problemNetwork,problemNodes,resolveProblem,problemPath,problemScope,problemMatch,reductions,filteredReductions,reductionApplications,searchContext,classMatch,graphMatch,matchedScopeTransfer,effectiveApproximation,effectiveRounds,sotaContext,sotaApplies,tightBounds,tightContext,tightApplies,matches,filtered,csv,bibtex};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.AtlasCore = api;
 })(typeof window !== 'undefined' ? window : globalThis);

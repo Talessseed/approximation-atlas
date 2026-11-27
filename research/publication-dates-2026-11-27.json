@@ -1,0 +1,509 @@
+{
+  "checked": "2026-11-27",
+  "method": "Official arXiv Atom published timestamps plus publisher-deposited Crossref/DataCite metadata and primary proceedings publication pages; earliest verified public date is selected.",
+  "coverage": [
+    {
+      "paperId": "heydt-sparse-2022",
+      "date": "2022-07-06",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "chang-minor-2023",
+      "date": "2023-04-10",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "agrawal-supported-2022",
+      "date": "2022-12-30",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "dory-arboricity-2022",
+      "date": "2022-06-10",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "chang-su-2022",
+      "date": "2022-05-17",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "heydt-planar-2021",
+      "date": "2021-11-29",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "morgan-arboricity-2021",
+      "date": "2021-02-19",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "bonamy-outerplanar-2021",
+      "date": "2021-08-05",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "kublenz-expansion-2020",
+      "date": "2020-12-04",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "alipour-futuhi-2020",
+      "date": "2020-12-09",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "alipour-jafari-2020",
+      "date": "2020-07-06",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "amiri-beyond-2017",
+      "date": "2017-05-25",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "czygrinow-minor-2018",
+      "date": "2018-12-06",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "amiri-distance-2017",
+      "date": "2017-02-09",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "bansal-umboh-2017",
+      "date": "2017-06",
+      "precision": "month",
+      "kind": "publication"
+    },
+    {
+      "paperId": "czygrinow-two-dom-2017",
+      "date": "2017-02-01",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "amiri-genus-2016",
+      "date": "2016-02-09",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "wawrzyniak-anonymous-2015",
+      "date": "2013-07-22",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "wawrzyniak-52-2014",
+      "date": "2014-03",
+      "precision": "month",
+      "kind": "publication"
+    },
+    {
+      "paperId": "czygrinow-k-tuple-2014",
+      "date": "2014-12-09",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "hilke-planar-lower-2014",
+      "date": "2014-02-11",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "wawrzyniak-anonymous-2013",
+      "date": "2013-07-22",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "lenzen-restricted-2013",
+      "date": "2013-03-27",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "lenzen-wattenhofer-2010",
+      "date": "2010-08-24",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "barenboim-elkin-2010",
+      "date": "2009-09-03",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "schneider-wattenhofer-2010",
+      "date": "2010-03-10",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "czygrinow-arboricity-matching-2009",
+      "date": "2009-11-24",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "lenzen-oswald-2008",
+      "date": "2008-06-14",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "schneider-wattenhofer-2008",
+      "date": "2008-08-18",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "czygrinow-planar-fast-2008",
+      "date": "2008-09-24",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "czygrinow-packing-planar-2008",
+      "date": "2008-06-14",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "gfeller-vicari-2007",
+      "date": "2007-08-12",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "czygrinow-weighted-minor-2007",
+      "date": "2007-06-29",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "czygrinow-packing-disk-2007",
+      "date": "2007-09-06",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "czygrinow-minor-almost-2006",
+      "date": "2006-08-31",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "czygrinow-planar-2006",
+      "date": "2006-05-16",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "czygrinow-weighted-sparse-2006",
+      "date": "2006-12",
+      "precision": "month",
+      "kind": "publication"
+    },
+    {
+      "paperId": "czygrinow-unitdisk-2006",
+      "date": "2006-09-18",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "kuhn-mis-growth-2005",
+      "date": "2005-09-16",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "kuhn-local-schemes-2005",
+      "date": "2005-09-02",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "kuhn-locality-growth-2005",
+      "date": "2005-07-17",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "czygrinow-matching-2003",
+      "date": "2003-06-24",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "gen-ps09",
+      "date": "2008-10-13",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-as10",
+      "date": "2010-06-13",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "gen-bcs16",
+      "date": "2016-02-11",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-beks18",
+      "date": "2018-04-04",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-emr14",
+      "date": "2014-07-29",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-bcgs17",
+      "date": "2017-07-25",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "gen-ako18",
+      "date": "2018-10-04",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "gen-ffk21",
+      "date": "2021-11-20",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-hs22",
+      "date": "2022-12-29",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-aprsu10",
+      "date": "2010-01-31",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-ghs12",
+      "date": "2012-01-31",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-w25",
+      "date": "2025-05-10",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "gen-bdgpsw26",
+      "date": "2026-05-18",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-af26",
+      "date": "2026-06-13",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-w26-planar",
+      "date": "2026-09-26",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-as26",
+      "date": "2026-10-07",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-w26-transfer",
+      "date": "2026-10-11",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-p26",
+      "date": "2026-10-22",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-asw26",
+      "date": "2026-11-01",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-fk25",
+      "date": "2025-06-12",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-low24",
+      "date": "2024-09-24",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-dp26",
+      "date": "2026-05-13",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-iky25",
+      "date": "2025-11-11",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-chr24",
+      "date": "2024-11-19",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-jpp26",
+      "date": "2026-08-19",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-beks19",
+      "date": "2019-02-25",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "gen-kmw16",
+      "date": "2010-11-24",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "pic-bgpw-large-2025",
+      "date": "2025-04-01",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "pic-bgpw-nice-2025",
+      "date": "2025-07-07",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "pic-chww-kdom-2017",
+      "date": "2017-10-07",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "pic-chww-broadcast-2019",
+      "date": "2019-01-24",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "pic-aw-girth-2019",
+      "date": "2019-10-07",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "pic-aw-covering-2022",
+      "date": "2021-05-04",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "pic-chw-distance-2022",
+      "date": "2022-03-07",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "pic-lw-girth-2024",
+      "date": "2024-08-23",
+      "precision": "day",
+      "kind": "arxiv"
+    },
+    {
+      "paperId": "pic-chw-capacitated-2021",
+      "date": "2021-11-30",
+      "precision": "day",
+      "kind": "publication"
+    },
+    {
+      "paperId": "pic-thesis-2026",
+      "date": "2026",
+      "precision": "year",
+      "kind": "publication"
+    }
+  ],
+  "precisionCounts": {
+    "day": 75,
+    "month": 3,
+    "year": 1
+  },
+  "kindCounts": {
+    "arxiv": 42,
+    "publication": 37
+  },
+  "unconfirmedArxivVersions": [
+    {
+      "possiblePaperIds": [
+        "wawrzyniak-anonymous-2015",
+        "wawrzyniak-anonymous-2013"
+      ],
+      "arxivId": "1303.2514",
+      "date": "2013-03-11",
+      "url": "https://arxiv.org/abs/1303.2514",
+      "metadataTitle": "A local constant-factor approximation algorithm for MDS problem in anonymous network",
+      "reason": "Same author and broad anonymous planar MDS topic, but Atom DOI/journal reference are absent and the title differs. Do not map this to a catalog version without an explicit publisher/author cross-link."
+    }
+  ],
+  "notes": [
+    "Publisher issued-year summaries are not treated as earlier events when a precise publication date for that event is available.",
+    "The covering-paper extension uses the matching CIAC 2021 publication, rather than attributing its newer results to the narrower 2019 domination preprint.",
+    "The thesis retains year precision because the public-availability day is not established by its defense date.",
+    "The bibliography retains its cited-year headings; entries within each heading use first-publication dates. Reference date sorting uses first-publication dates across years.",
+    "The 2015 anonymous-MDS journal article uses the publisher-explicit PODC 2013 preliminary version dated 2013-07-22; the unconfirmed arXiv match is still excluded."
+  ]
+}

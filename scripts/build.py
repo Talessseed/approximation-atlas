@@ -2,6 +2,7 @@
 import json
 import re
 import unicodedata
+from datetime import date as calendar_date
 from fractions import Fraction
 from pathlib import Path
 from urllib.parse import urlparse
@@ -20,6 +21,41 @@ enums = {
     'roundClass': {'constant','parameter','logstar','degree','logarithmic','polylog','other'},
     'verification': {'primary','survey'},
 }
+
+def compile_publication_dates(papers, registry):
+    """Use the earliest documented appearance, retaining the source precision."""
+    assert registry.get('version') == 1, 'Unsupported publication-date registry version'
+    assert isinstance(registry.get('checked'), str) and registry['checked'], 'Publication dates need a check date'
+    entries = {}
+    for entry in registry['entries']:
+        rid = entry['paperId']
+        assert rid not in entries, f'Duplicate publication-date paper: {rid}'
+        entries[rid] = entry
+    paper_ids = {paper['id'] for paper in papers}
+    assert set(entries) <= paper_ids, f'Unknown publication-date papers: {sorted(set(entries)-paper_ids)}'
+    patterns = {'year':r'\d{4}', 'month':r'\d{4}-\d{2}', 'day':r'\d{4}-\d{2}-\d{2}'}
+    for paper in papers:
+        entry = entries.get(paper['id'])
+        events = entry['events'] if entry else [{
+            'date':str(paper['year']), 'precision':'year', 'kind':'citation-year',
+            'url':paper['url'], 'evidence':'Only the cited publication year is recorded.',
+        }]
+        assert events, f'Missing publication-date evidence: {paper["id"]}'
+        for event in events:
+            precision, value = event['precision'], event['date']
+            assert precision in patterns and re.fullmatch(patterns[precision], value), f'Invalid publication-date precision: {paper["id"]}'
+            parts = [int(part) for part in value.split('-')]
+            try:
+                calendar_date(parts[0], parts[1] if len(parts)>1 else 1, parts[2] if len(parts)>2 else 1)
+            except ValueError as error:
+                raise AssertionError(f'Invalid publication date: {paper["id"]}: {value}') from error
+            assert event['kind'] in {'arxiv','publication','citation-year'}, paper['id']
+            assert event['kind']!='citation-year' or precision=='year' and value==str(paper['year']), paper['id']
+            assert urlparse(event['url']).scheme == 'https', paper['id']
+            assert isinstance(event.get('evidence'), str) and event['evidence'], paper['id']
+        first = min(events, key=lambda event:event['date'])
+        paper['firstPublished'] = {key:first[key] for key in ('date','precision','kind','url','evidence')} | {'checked':registry['checked']}
+    return len(entries)
 
 def symbol_is_introduced(symbol, text):
     # These fields precede the Rounds column; prose words must not introduce a variable.
@@ -341,6 +377,7 @@ def build():
         assert isinstance(p['authors'], str), p['id']
         if p.get('type') == 'phdthesis':
             assert isinstance(p.get('school'), str) and p['school'], p['id']
+    compile_publication_dates(papers, json.loads((ROOT/'dist/data/publication-dates.json').read_text()))
     for r in results:
         assert required <= r.keys(), f"{r.get('id')}: missing {required - r.keys()}"
         assert r['paperId'] in paper_ids, r['id']

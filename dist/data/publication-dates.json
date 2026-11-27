@@ -1,0 +1,1300 @@
+{
+  "version": 1,
+  "checked": "2026-11-27",
+  "description": "Earliest documented public version of each cited work: first arXiv submission or an earlier publication. Dates retain their verified year/month/day precision. Revision, acceptance, metadata creation and deposit dates are not publication dates. Citation years and wording remain unchanged.",
+  "entries": [
+    {
+      "paperId": "agrawal-supported-2022",
+      "events": [
+        {
+          "date": "2022-12-30",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2212.14542",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "alipour-futuhi-2020",
+      "events": [
+        {
+          "date": "2020-12-09",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2012.04883",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "alipour-jafari-2020",
+      "events": [
+        {
+          "date": "2020-07-06",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F3350755.3400217",
+          "evidence": "Publisher publication metadata: published-print."
+        },
+        {
+          "date": "2020-07-09",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F3350755.3400217",
+          "evidence": "Publisher publication metadata: published-online."
+        }
+      ]
+    },
+    {
+      "paperId": "amiri-beyond-2017",
+      "events": [
+        {
+          "date": "2017-05-25",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/1705.09617",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        },
+        {
+          "date": "2019-06-17",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F3326170",
+          "evidence": "Publisher publication metadata: published-online."
+        },
+        {
+          "date": "2019-07-31",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F3326170",
+          "evidence": "Publisher publication metadata: published-print."
+        }
+      ]
+    },
+    {
+      "paperId": "amiri-distance-2017",
+      "events": [
+        {
+          "date": "2017-02-09",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/1702.02848",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        },
+        {
+          "date": "2018-07-11",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F3210377.3210383",
+          "evidence": "Publisher publication metadata: published-online."
+        }
+      ]
+    },
+    {
+      "paperId": "amiri-genus-2016",
+      "events": [
+        {
+          "date": "2016-02-09",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/1602.02991",
+          "evidence": "Official arXiv Atom published field (first version submission); title and authors match the catalog work. The preprint expands MDS to minimum dominating set in its title; authors and bounded-genus theorem match the PODC 2016 paper."
+        },
+        {
+          "date": "2016-07-25",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F2933057.2933084",
+          "evidence": "Publisher publication metadata: published-online."
+        }
+      ]
+    },
+    {
+      "paperId": "bansal-umboh-2017",
+      "events": [
+        {
+          "date": "2017-06",
+          "precision": "month",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1016%2Fj.ipl.2017.01.011",
+          "evidence": "Publisher publication metadata: published-print."
+        }
+      ]
+    },
+    {
+      "paperId": "barenboim-elkin-2010",
+      "events": [
+        {
+          "date": "2009-09-03",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1007%2Fs00446-009-0088-2",
+          "evidence": "Publisher publication metadata: published-online."
+        },
+        {
+          "date": "2010-08",
+          "precision": "month",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1007%2Fs00446-009-0088-2",
+          "evidence": "Publisher publication metadata: published-print."
+        }
+      ]
+    },
+    {
+      "paperId": "bonamy-outerplanar-2021",
+      "events": [
+        {
+          "date": "2021-08-05",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2108.02697",
+          "evidence": "Official arXiv Atom published field (first version submission); title and authors match the catalog work."
+        },
+        {
+          "date": "2021-10-04",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.datacite.org/dois/10.4230%2FLIPIcs.DISC.2021.13",
+          "evidence": "Publisher publication metadata: dates.Available."
+        }
+      ]
+    },
+    {
+      "paperId": "chang-minor-2023",
+      "events": [
+        {
+          "date": "2023-04-10",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2304.04699",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        },
+        {
+          "date": "2023-06-16",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F3583668.3594604",
+          "evidence": "Publisher publication metadata: published-online."
+        },
+        {
+          "date": "2023-06-19",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F3583668.3594604",
+          "evidence": "Publisher publication metadata: published-print."
+        }
+      ]
+    },
+    {
+      "paperId": "chang-su-2022",
+      "events": [
+        {
+          "date": "2022-05-17",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2205.08093",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        },
+        {
+          "date": "2022-07-20",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F3519270.3538423",
+          "evidence": "Publisher publication metadata: published-print."
+        },
+        {
+          "date": "2022-07-21",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F3519270.3538423",
+          "evidence": "Publisher publication metadata: published-online."
+        }
+      ]
+    },
+    {
+      "paperId": "czygrinow-arboricity-matching-2009",
+      "events": [
+        {
+          "date": "2009-11-24",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/978-3-642-10631-6",
+          "evidence": "Publisher publication metadata: Softcover ISBN 978-3-642-10630-9 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        },
+        {
+          "date": "2009-12-04",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/978-3-642-10631-6",
+          "evidence": "Publisher publication metadata: eBook ISBN 978-3-642-10631-6 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        }
+      ]
+    },
+    {
+      "paperId": "czygrinow-k-tuple-2014",
+      "events": [
+        {
+          "date": "2014-12-09",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/978-3-319-14472-6",
+          "evidence": "Publisher publication metadata: eBook ISBN 978-3-319-14472-6 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        },
+        {
+          "date": "2014-12-18",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/978-3-319-14472-6",
+          "evidence": "Publisher publication metadata: Softcover ISBN 978-3-319-14471-9 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        }
+      ]
+    },
+    {
+      "paperId": "czygrinow-matching-2003",
+      "events": [
+        {
+          "date": "2003-06-24",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1007%2F3-540-45071-8_26",
+          "evidence": "Publisher publication metadata: published-online."
+        }
+      ]
+    },
+    {
+      "paperId": "czygrinow-minor-2018",
+      "events": [
+        {
+          "date": "2018-12-06",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.datacite.org/dois/10.4230%2FLIPIcs.ISAAC.2018.22",
+          "evidence": "Publisher publication metadata: dates.Available."
+        }
+      ]
+    },
+    {
+      "paperId": "czygrinow-minor-almost-2006",
+      "events": [
+        {
+          "date": "2006-08-31",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/11841036",
+          "evidence": "Publisher publication metadata: Softcover ISBN 978-3-540-38875-3 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        },
+        {
+          "date": "2006-09-12",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/11841036",
+          "evidence": "Publisher publication metadata: eBook ISBN 978-3-540-38876-0 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        }
+      ]
+    },
+    {
+      "paperId": "czygrinow-packing-disk-2007",
+      "events": [
+        {
+          "date": "2007-09-06",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/978-3-540-75142-7",
+          "evidence": "Publisher publication metadata: eBook ISBN 978-3-540-75142-7 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        },
+        {
+          "date": "2007-09-07",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/978-3-540-75142-7",
+          "evidence": "Publisher publication metadata: Softcover ISBN 978-3-540-75141-0 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        }
+      ]
+    },
+    {
+      "paperId": "czygrinow-packing-planar-2008",
+      "events": [
+        {
+          "date": "2008-06-14",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F1378533.1378541",
+          "evidence": "Publisher publication metadata: published-online."
+        }
+      ]
+    },
+    {
+      "paperId": "czygrinow-planar-2006",
+      "events": [
+        {
+          "date": "2006-05-16",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/11758471",
+          "evidence": "Publisher publication metadata: Softcover ISBN 978-3-540-34375-2 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        },
+        {
+          "date": "2006-06-03",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/11758471",
+          "evidence": "Publisher publication metadata: eBook ISBN 978-3-540-34378-3 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        }
+      ]
+    },
+    {
+      "paperId": "czygrinow-planar-fast-2008",
+      "events": [
+        {
+          "date": "2008-09-24",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/978-3-540-87779-0",
+          "evidence": "Publisher publication metadata: eBook ISBN 978-3-540-87779-0 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        }
+      ]
+    },
+    {
+      "paperId": "czygrinow-two-dom-2017",
+      "events": [
+        {
+          "date": "2017-02-01",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.elsevier.com/content/article/PII:S0304397516307071?httpAccept=text/xml",
+          "evidence": "Publisher publication metadata: prism:coverDate with explicit-day prism:coverDisplayDate 1 February 2017. Exact issue publication date, not an inferred first-online date. Month-only coverDisplayDate in the other Elsevier records is deliberately not converted into its synthetic coverDate day."
+        }
+      ],
+      "note": "The exact publisher issue date refines the month-only Crossref date for that same issue."
+    },
+    {
+      "paperId": "czygrinow-unitdisk-2006",
+      "events": [
+        {
+          "date": "2006-09-18",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/11864219",
+          "evidence": "Publisher publication metadata: Softcover ISBN 978-3-540-44624-8 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        },
+        {
+          "date": "2006-10-05",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/11864219",
+          "evidence": "Publisher publication metadata: eBook ISBN 978-3-540-44627-9 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        }
+      ]
+    },
+    {
+      "paperId": "czygrinow-weighted-minor-2007",
+      "events": [
+        {
+          "date": "2007-06-29",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/978-3-540-73545-8",
+          "evidence": "Publisher publication metadata: Softcover ISBN 978-3-540-73544-1 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        },
+        {
+          "date": "2007-08-18",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/978-3-540-73545-8",
+          "evidence": "Publisher publication metadata: eBook ISBN 978-3-540-73545-8 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        }
+      ]
+    },
+    {
+      "paperId": "czygrinow-weighted-sparse-2006",
+      "events": [
+        {
+          "date": "2006-12",
+          "precision": "month",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1016%2Fj.jda.2005.07.006",
+          "evidence": "Publisher publication metadata: published-print."
+        }
+      ]
+    },
+    {
+      "paperId": "dory-arboricity-2022",
+      "events": [
+        {
+          "date": "2022-06-10",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2206.05174",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        },
+        {
+          "date": "2023-05-15",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1007%2Fs00446-023-00447-z",
+          "evidence": "Publisher publication metadata: published-online."
+        },
+        {
+          "date": "2024-12",
+          "precision": "month",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1007%2Fs00446-023-00447-z",
+          "evidence": "Publisher publication metadata: published-print."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-af26",
+      "events": [
+        {
+          "date": "2026-06-13",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2606.15411",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        },
+        {
+          "date": "2026-07-06",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F3816782.3819190",
+          "evidence": "Publisher publication metadata: published-print."
+        },
+        {
+          "date": "2026-07-08",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F3816782.3819190",
+          "evidence": "Publisher publication metadata: published-online."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-ako18",
+      "events": [
+        {
+          "date": "2018-10-04",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.datacite.org/dois/10.4230%2FLIPIcs.DISC.2018.6",
+          "evidence": "Publisher publication metadata: dates.Available."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-aprsu10",
+      "events": [
+        {
+          "date": "2010-01-31",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/1002.0125",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-as10",
+      "events": [
+        {
+          "date": "2010-06-13",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F1810479.1810533",
+          "evidence": "Publisher publication metadata: published-online."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-as26",
+      "events": [
+        {
+          "date": "2026-10-07",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2610.09618",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-asw26",
+      "events": [
+        {
+          "date": "2026-11-01",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2611.02057",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-bcgs17",
+      "events": [
+        {
+          "date": "2017-07-25",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F3087801.3087806",
+          "evidence": "Publisher publication metadata: published-online."
+        },
+        {
+          "date": "2017-08-01",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/1708.00276",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-bcs16",
+      "events": [
+        {
+          "date": "2016-02-11",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/1602.03713",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-bdgpsw26",
+      "events": [
+        {
+          "date": "2026-05-18",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2605.19157",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-beks18",
+      "events": [
+        {
+          "date": "2018-04-04",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/1804.01308",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-beks19",
+      "events": [
+        {
+          "date": "2019-02-25",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/1902.09377",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        },
+        {
+          "date": "2019-10-08",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.datacite.org/dois/10.4230%2FLIPIcs.DISC.2019.5",
+          "evidence": "Publisher publication metadata: dates.Available."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-chr24",
+      "events": [
+        {
+          "date": "2024-11-19",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2411.12694",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        },
+        {
+          "date": "2025-02-24",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.datacite.org/dois/10.4230%2FLIPIcs.STACS.2025.25",
+          "evidence": "Publisher publication metadata: dates.Available."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-dp26",
+      "events": [
+        {
+          "date": "2026-05-13",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2605.13264",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-emr14",
+      "events": [
+        {
+          "date": "2014-07-29",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/1407.7882",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-ffk21",
+      "events": [
+        {
+          "date": "2021-11-20",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2111.10577",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        },
+        {
+          "date": "2022-02-28",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.datacite.org/dois/10.4230%2FLIPIcs.OPODIS.2021.17",
+          "evidence": "Publisher publication metadata: dates.Available."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-fk25",
+      "events": [
+        {
+          "date": "2025-06-12",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2506.10845",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-ghs12",
+      "events": [
+        {
+          "date": "2012-01-31",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/1201.6675",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-hs22",
+      "events": [
+        {
+          "date": "2022-12-29",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2212.14425",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-iky25",
+      "events": [
+        {
+          "date": "2025-11-11",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2511.08210",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-jpp26",
+      "events": [
+        {
+          "date": "2026-08-19",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2608.19096",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        },
+        {
+          "date": "2026-11-02",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.datacite.org/dois/10.4230%2FLIPIcs.DISC.2026.53",
+          "evidence": "Publisher publication metadata: dates.Available."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-kmw16",
+      "events": [
+        {
+          "date": "2010-11-24",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/1011.5470",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        },
+        {
+          "date": "2016-03-31",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F2742012",
+          "evidence": "Publisher publication metadata: published-online."
+        },
+        {
+          "date": "2016-05-04",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F2742012",
+          "evidence": "Publisher publication metadata: published-print."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-low24",
+      "events": [
+        {
+          "date": "2024-09-24",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2409.16168",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-p26",
+      "events": [
+        {
+          "date": "2026-10-22",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2610.31203",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-ps09",
+      "events": [
+        {
+          "date": "2008-10-13",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/0810.2175",
+          "evidence": "Official arXiv Atom published field (first version submission); title and authors match the catalog work. The Atom DOI exactly matches the catalog DOI 10.1016/j.ipl.2009.02.017."
+        },
+        {
+          "date": "2009-05",
+          "precision": "month",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1016%2Fj.ipl.2009.02.017",
+          "evidence": "Publisher publication metadata: published-print."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-w25",
+      "events": [
+        {
+          "date": "2025-05-10",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.3390%2Fa18050280",
+          "evidence": "Publisher publication metadata: published-online."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-w26-planar",
+      "events": [
+        {
+          "date": "2026-09-26",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2609.32736",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "gen-w26-transfer",
+      "events": [
+        {
+          "date": "2026-10-11",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2610.15596",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "gfeller-vicari-2007",
+      "events": [
+        {
+          "date": "2007-08-12",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F1281100.1281111",
+          "evidence": "Publisher publication metadata: published-online."
+        }
+      ]
+    },
+    {
+      "paperId": "heydt-planar-2021",
+      "events": [
+        {
+          "date": "2021-11-29",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2111.14506",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        },
+        {
+          "date": "2022-06-25",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1007%2F978-3-031-09993-9_9",
+          "evidence": "Publisher publication metadata: published-online."
+        }
+      ]
+    },
+    {
+      "paperId": "heydt-sparse-2022",
+      "events": [
+        {
+          "date": "2022-07-06",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2207.02669",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        },
+        {
+          "date": "2025-01",
+          "precision": "month",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1016%2Fj.ejc.2023.103773",
+          "evidence": "Publisher publication metadata: published-print."
+        }
+      ]
+    },
+    {
+      "paperId": "hilke-planar-lower-2014",
+      "events": [
+        {
+          "date": "2014-02-11",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/1402.2549",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        },
+        {
+          "date": "2014-07-15",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F2611462.2611504",
+          "evidence": "Publisher publication metadata: published-online."
+        }
+      ]
+    },
+    {
+      "paperId": "kublenz-expansion-2020",
+      "events": [
+        {
+          "date": "2020-12-04",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2012.02701",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        },
+        {
+          "date": "2021-06-20",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1007%2F978-3-030-79527-6_19",
+          "evidence": "Publisher publication metadata: published-online."
+        }
+      ]
+    },
+    {
+      "paperId": "kuhn-local-schemes-2005",
+      "events": [
+        {
+          "date": "2005-09-02",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F1080810.1080827",
+          "evidence": "Publisher publication metadata: published-online."
+        }
+      ]
+    },
+    {
+      "paperId": "kuhn-locality-growth-2005",
+      "events": [
+        {
+          "date": "2005-07-17",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F1073814.1073826",
+          "evidence": "Publisher publication metadata: published-online."
+        }
+      ]
+    },
+    {
+      "paperId": "kuhn-mis-growth-2005",
+      "events": [
+        {
+          "date": "2005-09-16",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/11561927",
+          "evidence": "Publisher publication metadata: Softcover ISBN 978-3-540-29163-3 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        },
+        {
+          "date": "2005-10-11",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/11561927",
+          "evidence": "Publisher publication metadata: eBook ISBN 978-3-540-32075-3 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        }
+      ]
+    },
+    {
+      "paperId": "lenzen-oswald-2008",
+      "events": [
+        {
+          "date": "2008-06-14",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F1378533.1378540",
+          "evidence": "Publisher publication metadata: published-online."
+        }
+      ]
+    },
+    {
+      "paperId": "lenzen-restricted-2013",
+      "events": [
+        {
+          "date": "2013-03-27",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1007%2Fs00446-013-0186-z",
+          "evidence": "Publisher publication metadata: published-online."
+        },
+        {
+          "date": "2013-04",
+          "precision": "month",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1007%2Fs00446-013-0186-z",
+          "evidence": "Publisher publication metadata: published-print."
+        }
+      ]
+    },
+    {
+      "paperId": "lenzen-wattenhofer-2010",
+      "events": [
+        {
+          "date": "2010-08-24",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/978-3-642-15763-9",
+          "evidence": "Publisher publication metadata: eBook ISBN 978-3-642-15763-9 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        },
+        {
+          "date": "2010-09-01",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/book/10.1007/978-3-642-15763-9",
+          "evidence": "Publisher publication metadata: Softcover ISBN 978-3-642-15762-2 Published. Publisher bibliographic information for the proceedings containing the cited chapter."
+        }
+      ]
+    },
+    {
+      "paperId": "morgan-arboricity-2021",
+      "events": [
+        {
+          "date": "2021-02-19",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2102.10077",
+          "evidence": "Official arXiv Atom published field (first version submission); title and authors match the catalog work."
+        },
+        {
+          "date": "2021-10-04",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.datacite.org/dois/10.4230%2FLIPIcs.DISC.2021.33",
+          "evidence": "Publisher publication metadata: dates.Available."
+        }
+      ]
+    },
+    {
+      "paperId": "pic-aw-covering-2022",
+      "events": [
+        {
+          "date": "2021-05-04",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-030-75242-2_3",
+          "evidence": "Publisher publication metadata: First Online. Same full title, authors, all four covering problems and girth threshold as the2022journal record. This conference version predates journal availability. Do not substitute the2019arxivancestor, which covers onlydomination and has different girth assumptions."
+        },
+        {
+          "date": "2022-01-10",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://publikationen.sulb.uni-saarland.de/bitstream/20.500.11880/34562/1/1-s2.0-S0304397522000081-main.pdf",
+          "evidence": "Publisher publication metadata: Article history: Available online. Publisher-formatted2022journal article firstpage records exact availability; received/accepted dates notused."
+        },
+        {
+          "date": "2022-03",
+          "precision": "month",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1016%2Fj.tcs.2022.01.001",
+          "evidence": "Publisher publication metadata: published-print."
+        }
+      ]
+    },
+    {
+      "paperId": "pic-aw-girth-2019",
+      "events": [
+        {
+          "date": "2019-10-07",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/1910.02794",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "pic-bgpw-large-2025",
+      "events": [
+        {
+          "date": "2025-04-01",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2504.01091",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        },
+        {
+          "date": "2025-06-13",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F3732772.3733531",
+          "evidence": "Publisher publication metadata: published-online."
+        },
+        {
+          "date": "2025-06-16",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F3732772.3733531",
+          "evidence": "Publisher publication metadata: published-print."
+        }
+      ]
+    },
+    {
+      "paperId": "pic-bgpw-nice-2025",
+      "events": [
+        {
+          "date": "2025-07-07",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2507.04960",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        }
+      ]
+    },
+    {
+      "paperId": "pic-chw-capacitated-2021",
+      "events": [
+        {
+          "date": "2021-11-30",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.datacite.org/dois/10.4230%2FLIPIcs.ISAAC.2021.59",
+          "evidence": "Publisher publication metadata: dates.Available."
+        }
+      ]
+    },
+    {
+      "paperId": "pic-chw-distance-2022",
+      "events": [
+        {
+          "date": "2022-03-07",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2203.03229",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        },
+        {
+          "date": "2022-05",
+          "precision": "month",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1016%2Fj.tcs.2022.03.001",
+          "evidence": "Publisher publication metadata: published-print."
+        }
+      ]
+    },
+    {
+      "paperId": "pic-chww-broadcast-2019",
+      "events": [
+        {
+          "date": "2019-01-24",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.elsevier.com/content/article/PII:S0304397518304894?httpAccept=text/xml",
+          "evidence": "Publisher publication metadata: prism:coverDate with explicit-day prism:coverDisplayDate 24 January 2019. Exact issue publication date, not an inferred first-online date. Month-only coverDisplayDate in the other Elsevier records is deliberately not converted into its synthetic coverDate day."
+        }
+      ],
+      "note": "The exact publisher issue date refines the month-only Crossref date for that same issue."
+    },
+    {
+      "paperId": "pic-chww-kdom-2017",
+      "events": [
+        {
+          "date": "2017-10-07",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://ceur-ws.org/Vol-1949/",
+          "evidence": "Publisher publication metadata: Volume publication footer. The ICTCS2017 conference paper is explicitly listed in this volume; this is earlier than the extended journal DOI in2020. Submission2017-10-03 is not used aspublicationdate."
+        },
+        {
+          "date": "2020-02",
+          "precision": "month",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1016%2Fj.tcs.2019.12.027",
+          "evidence": "Publisher publication metadata: published-print."
+        }
+      ]
+    },
+    {
+      "paperId": "pic-lw-girth-2024",
+      "events": [
+        {
+          "date": "2024-08-23",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2408.12998",
+          "evidence": "Official arXiv Atom published field (first version submission); updated field is not used."
+        },
+        {
+          "date": "2024-10-20",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1007%2F978-3-031-74498-3_20",
+          "evidence": "Publisher publication metadata: published-online."
+        },
+        {
+          "date": "2025",
+          "precision": "year",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1007%2F978-3-031-74498-3_20",
+          "evidence": "Publisher publication metadata: published-print."
+        }
+      ]
+    },
+    {
+      "paperId": "pic-thesis-2026",
+      "events": [
+        {
+          "date": "2026",
+          "precision": "year",
+          "kind": "publication",
+          "url": "https://timothepicavet.fr/",
+          "evidence": "Publisher publication metadata: Author thesis/defense year. Onlyyearprecision is justified; thefirst-online day was not found."
+        }
+      ]
+    },
+    {
+      "paperId": "schneider-wattenhofer-2008",
+      "events": [
+        {
+          "date": "2008-08-18",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F1400751.1400758",
+          "evidence": "Publisher publication metadata: published-online."
+        }
+      ]
+    },
+    {
+      "paperId": "schneider-wattenhofer-2010",
+      "events": [
+        {
+          "date": "2010-03-10",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1007%2Fs00446-010-0097-1",
+          "evidence": "Publisher publication metadata: published-online."
+        },
+        {
+          "date": "2010-08",
+          "precision": "month",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1007%2Fs00446-010-0097-1",
+          "evidence": "Publisher publication metadata: published-print."
+        }
+      ]
+    },
+    {
+      "paperId": "wawrzyniak-52-2014",
+      "events": [
+        {
+          "date": "2014-03",
+          "precision": "month",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1016%2Fj.ipl.2013.11.008",
+          "evidence": "Publisher publication metadata: published-print."
+        }
+      ]
+    },
+    {
+      "paperId": "wawrzyniak-anonymous-2013",
+      "events": [
+        {
+          "date": "2013-07-22",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F2484239.2484281",
+          "evidence": "Publisher publication metadata: published-online."
+        }
+      ]
+    },
+    {
+      "paperId": "wawrzyniak-anonymous-2015",
+      "events": [
+        {
+          "date": "2013-07-22",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145%2F2484239.2484281",
+          "evidence": "The journal publisher explicitly identifies the PODC 2013 paper as the preliminary version of this work (https://link.springer.com/article/10.1007/s00446-015-0247-6, Additional information). Its DOI publication metadata establishes 2013-07-22."
+        },
+        {
+          "date": "2015-06-24",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1007%2Fs00446-015-0247-6",
+          "evidence": "Publisher publication metadata: published-online."
+        },
+        {
+          "date": "2015-10",
+          "precision": "month",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1007%2Fs00446-015-0247-6",
+          "evidence": "Publisher publication metadata: published-print."
+        }
+      ]
+    }
+  ]
+}

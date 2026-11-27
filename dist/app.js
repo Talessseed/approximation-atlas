@@ -464,7 +464,7 @@
       const count=core.problemPublicationCount(el.dataset.problem),label=count+' '+(count===1?'publication':'publications');
       el.querySelector('span').textContent=count;
       el.setAttribute('aria-label',(el.dataset.problem||'All problems')+', '+label);
-      el.title=label+' with source bounds; computed reductions and folklore are excluded.';
+      el.title=label+' with applicable bounds, including reductions; folklore is excluded.';
     });
     $$('[data-round]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.round===state.round)));
     const graphContext=core.searchContext(state);
@@ -553,7 +553,7 @@
   function renderBibliography() {
     $('#bib-search').value=state.bibq;
     const query=state.bibq;
-    const rows=papers.filter(p=>core.searchMatches(p.title+' '+p.authors+' '+p.venue+' '+p.year,query)).sort((a,b)=>b.year-a.year||core.compareText(a.title,b.title)||core.compareText(a.authors,b.authors)||core.compareText(a.id,b.id));
+    const rows=papers.filter(p=>core.searchMatches(p.title+' '+p.authors+' '+p.venue+' '+p.year,query)).sort((a,b)=>b.year-a.year||-core.comparePublicationDates(a,b)||core.compareText(a.title,b.title)||core.compareText(a.authors,b.authors)||core.compareText(a.id,b.id));
     $('#bibliography-count').textContent=rows.length+' of '+papers.length+' paper records · conference, journal and preprint versions';
     let year=0;
     $('#bibliography-list').innerHTML=rows.map(p=>{

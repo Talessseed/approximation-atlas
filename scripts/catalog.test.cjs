@@ -458,18 +458,18 @@ test('thesis attribution preserves distinct path-power witnesses and exports a P
 test('default ordering uses publication-ranked problems, newest years within each block and stable ties',()=>{
   const make=(id,fields={})=>({...upper,id,problem:'Dominating set',roundClass:'constant',variant:'Unweighted',objective:'min',paperId:'paper',...fields});
   const rows=[make('old-planar',{graphClass:'Planar',year:2010}),make('new-tree',{graphClass:'Trees',year:2026}),make('b-planar',{graphClass:'Planar',year:2026}),make('a-planar',{graphClass:'Planar',year:2026}),make('local',{graphClass:'Planar',model:'LOCAL',year:2000}),make('other-problem',{problem:'Vertex cover',graphClass:'Planar',year:2026}),make('connected',{problem:'Connected dominating set',graphClass:'Planar',year:2026})];
-  assert.deepEqual(core.filtered(rows,{},{}).map(r=>r.id),['a-planar','b-planar','new-tree','old-planar','local','other-problem','connected']);
+  assert.deepEqual(core.filtered(rows,{},{}).map(r=>r.id),['a-planar','b-planar','new-tree','old-planar','local','connected','other-problem']);
   assert.equal(core.compareText('Degree 2','Degree 10')<0,true,'numeric parameters use natural ordering');
 });
-test('problem blocks are newest-first across graph classes, models and round complexities',()=>{
+test('problem blocks use first-publication dates across graph classes, models and round complexities',()=>{
   const catalog=require('../dist/data/catalog.json'),papers=Object.fromEntries(catalog.papers.map(p=>[p.id,p]));
   for(const sort of ['rounds','problem'])for(const filters of [{},{problem:'Dominating set'},{graph:'Planar'},{model:'CONGEST'},{sota:true}]){
     const rows=core.filtered(catalog.results,papers,{sort,...filters});
     const previous=new Map();
     for(const row of rows){
       const key=(sort==='rounds'?row.roundClass+'|':'')+row.problem;
-      if(previous.has(key))assert.ok(previous.get(key)>=row.year,sort+' / '+key+' / '+row.id);
-      previous.set(key,row.year);
+      if(previous.has(key))assert.ok(core.comparePublicationDates(previous.get(key),row,papers)>=0,sort+' / '+key+' / '+row.id);
+      previous.set(key,row);
     }
   }
   const rows=[
@@ -479,21 +479,55 @@ test('problem blocks are newest-first across graph classes, models and round com
   assert.deepEqual(core.filtered(rows,{},{}).map(r=>r.id),['older-constant','newer-logstar'],'default preserves round-group priority');
   assert.deepEqual(core.filtered(rows,{}, {sort:'problem'}).map(r=>r.id),['newer-logstar','older-constant'],'explicit Problem sort orders its whole block by year');
 });
-test('problem prominence counts source publications once and ignores generated bounds and folklore',()=>{
+test('date ordering uses days within a year and the earliest public version before settings or citation years',()=>{
+  const make=(id,paperId,fields={})=>({...upper,id,paperId,problem:'Dominating set',roundClass:'constant',variant:'Unweighted',objective:'min',...fields});
+  const papers={
+    january:{id:'january',year:2026,firstPublished:{date:'2026-01-31',precision:'day'}},
+    august:{id:'august',year:2026,firstPublished:{date:'2026-08-02',precision:'day'}},
+    laterJournal:{id:'laterJournal',year:2026,firstPublished:{date:'2025-09-04',precision:'day'}},
+  };
+  const rows=[make('january','january',{graphClass:'Planar'}),make('august','august',{graphClass:'Trees'}),make('journal','laterJournal',{graphClass:'General'})];
+  for(const sort of ['rounds','problem','newest'])assert.deepEqual(core.filtered(rows,papers,{sort}).map(r=>r.id),['august','january','journal']);
+  assert.deepEqual(core.filtered(rows,papers,{sort:'oldest'}).map(r=>r.id),['journal','january','august']);
+  assert.equal(core.publicationDate(rows[0],papers),'2026-01-31');
+  assert.equal(core.publicationDate({...upper,paperId:'not-in-catalog',year:2019}),'2019','unknown days remain unknown');
+});
+test('the current date audit preserves cited years, uses publisher dates that predate arxiv, and records incomplete precision',()=>{
   const catalog=require('../dist/data/catalog.json'),papers=Object.fromEntries(catalog.papers.map(p=>[p.id,p]));
+  assert.ok(catalog.papers.every(p=>p.firstPublished?.date&&p.firstPublished.url.startsWith('https://')));
+  assert.equal(papers['gen-kmw16'].year,2016);
+  assert.equal(papers['gen-kmw16'].firstPublished.date,'2010-11-24');
+  assert.equal(papers['gen-bcgs17'].firstPublished.date,'2017-07-25','the publisher date precedes the 2017-08-01 arXiv upload');
+  assert.equal(papers['gen-aprsu10'].firstPublished.date,'2010-01-31','the actual submission date is used rather than the month embedded in its arXiv identifier');
+  assert.equal(papers['pic-aw-covering-2022'].firstPublished.date,'2021-05-04','a matching conference version precedes the journal extension');
+  assert.equal(papers['wawrzyniak-anonymous-2015'].firstPublished.date,'2013-07-22','the publisher-explicit preliminary version supplies the earlier date');
+  assert.equal(papers['pic-thesis-2026'].firstPublished.date,'2026','a defense date is not invented as the first public-availability day');
+  assert.equal(papers['bansal-umboh-2017'].firstPublished.precision,'month');
+});
+test('problem prominence counts original publications supplying source or derived bounds once, excluding folklore origins',()=>{
+  const catalog=require('../dist/data/catalog.json'),papers=Object.fromEntries(catalog.papers.map(p=>[p.id,p]));
+  const byId=Object.fromEntries(catalog.results.map(row=>[row.id,row]));
   const publications=new Map(core.problemNodes.map(node=>[node.id,new Set()])),all=new Set();
-  for(const row of catalog.sourceResults){
-    if(row.attribution==='folklore'||row.verification==='derived')continue;
-    publications.get(row.problemScope.node).add(row.paperId);all.add(row.paperId);
+  for(const row of catalog.results){
+    const source=row.verification==='derived'?byId[row.sourceResultId]:row;
+    if(source.attribution==='folklore')continue;
+    publications.get(row.problemScope.node).add(source.paperId);all.add(source.paperId);
   }
-  for(const node of core.problemNodes)assert.equal(core.problemPublicationCount(node.id),publications.get(node.id).size,node.label);
+  for(const node of core.problemNodes){
+    assert.equal(core.problemPublicationCount(node.id),publications.get(node.id).size,node.label);
+    const applicable=new Set(core.filtered(catalog.results,papers,{problem:node.label}).map(row=>row.verification==='derived'?byId[row.sourceResultId]:row).filter(source=>source.attribution!=='folklore').map(source=>source.paperId));
+    assert.equal(core.problemPublicationCount(node.id),applicable.size,node.label+': the counter agrees with all eligible source publications behind the displayed bounds');
+  }
   assert.equal(core.problemPublicationCount(''),all.size,'All problems counts distinct publications across problems');
+  assert.equal(all.size,69,'computed consequences do not invent additional publications');
   assert.equal(core.problemPublicationCount('unknown problem'),0);
   assert.equal(core.problemPublicationCount('MDS'),core.problemPublicationCount('dominating-set'),'aliases share the canonical count');
   const expected=core.problemNodes.slice().sort((a,b)=>publications.get(b.id).size-publications.get(a.id).size||core.compareText(a.label,b.label));
   assert.deepEqual(core.problemNodes.slice().sort((a,b)=>core.compareProblems(a.label,b.label)).map(n=>n.id),expected.map(n=>n.id),'descending counts with alphabetical ties');
   assert.ok(catalog.results.some(r=>r.verification==='derived'&&r.problemScope.node==='fractional-vertex-cover'));
-  assert.equal(core.problemPublicationCount('fractional-vertex-cover'),0,'a derived-only problem gains no source publication');
+  assert.equal(core.problemPublicationCount('fractional-vertex-cover'),1,'a derived-only problem counts the publication that supplies its bound');
+  assert.equal(core.problemPublicationCount('connected-dominating-set'),31,'folklore-derived consequences are not counted as a new publication');
+  assert.equal(core.problemPublicationCount('edge-dominating-set'),2,'attribution is checked at the original source, even when a derived row omits it');
   const before=expected.map(n=>core.problemPublicationCount(n.id));
   for(const state of [{model:'CONGEST'},{round:'logstar'},{sota:true}]){
     core.filtered(catalog.results,papers,state);
