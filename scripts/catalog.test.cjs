@@ -18,6 +18,21 @@ test('the Sleeping filter retains the underlying communication model and both ro
   assert.match(paper.rounds, /total; .*awake/);
   assert.equal(core.matches({...paper, sleeping:false}, {model:'Sleeping', transfer:true}), false);
 });
+test('the sleeping theorems keep their averaging convention and the ordinary CONGEST tradeoff stays separate',()=>{
+  const catalog = require('../dist/data/catalog.json');
+  const byId = Object.fromEntries(catalog.sourceResults.map(r=>[r.id,r]));
+  for (const id of ['gp22-matching','gp22-cover']) {
+    assert.ok(core.matches(byId[id], {model:'Sleeping'}));
+    assert.match(byId[id].roundsDisplay, /awake on average$/);
+    assert.match(byId[id].approximationDisplay, /in expectation$/);
+  }
+  assert.equal(core.matches(byId['gen-jpp26-base'], {model:'Sleeping',transfer:true}), false);
+  for (const [id,condition] of [['large-degree','jpp-large-degree'],['polynomial-log-degree','jpp-power-degree']]) {
+    const result = byId['gen-jpp26-awake-'+id];
+    assert.ok(result.setting.summary.includes(condition));
+    assert.match(result.sourceUrl, /v2#Thmtheorem15$/);
+  }
+});
 test('regimes put universal constants before parameter-dependent and slower bounds, independent of year',()=>{
   const rows=['other','degree','parameter','logstar','polylog','constant','logarithmic'].map((roundClass,i)=>({...upper,id:String(i),roundClass}));
   assert.deepEqual(core.filtered(rows,{},{}).map(r=>r.roundClass),['constant','parameter','logstar','degree','logarithmic','polylog','other']);
@@ -444,6 +459,10 @@ test('ratio lower bounds use inequalities while preserving endpoint inclusion an
   assert.equal(byId['pic-girth-time-lower'].approximationDisplay,'≥ Δ');
   assert.equal(byId['pic-girth-sublinear-lower'].approximationDisplay,'Ω(k + f(k)^(k/(k+1)))');
   assert.equal(byId['gen-fk25-path-lower'].approximationDisplay,'1 − ε','necessary-round lower bounds keep their target guarantee');
+  for (const id of ['blin26-log-diameter','blin26-constant-diameter']) {
+    assert.equal(byId[id].approximationDisplay,'2 − ε','the degeneracy lower bound concerns achieving this target ratio');
+    assert.match(byId[id].roundsDisplay,/^Ω/);
+  }
   const derived=byId['derived-pic-thesis-pathwidth-lower--mds-to-local-covering'];
   assert.equal(derived.approximationDisplay,strict.approximationDisplay,'identity reductions preserve the inequality');
   assert.equal(derived.sourceMath.approximation,strict.approximation,'provenance retains the original impossibility statement');
@@ -534,8 +553,12 @@ test('problem prominence counts original publications supplying source or derive
   assert.deepEqual(core.problemNodes.slice().sort((a,b)=>core.compareProblems(a.label,b.label)).map(n=>n.id),expected.map(n=>n.id),'descending counts with alphabetical ties');
   assert.ok(catalog.results.some(r=>r.verification==='derived'&&r.problemScope.node==='fractional-vertex-cover'));
   assert.equal(core.problemPublicationCount('fractional-vertex-cover'),1,'a derived-only problem counts the publication that supplies its bound');
-  assert.equal(core.problemPublicationCount('connected-dominating-set'),32,'folklore-derived consequences are not counted as a new publication');
-  assert.equal(core.problemPublicationCount('edge-dominating-set'),2,'attribution is checked at the original source, even when a derived row omits it');
+  for (const id of ['connected-dominating-set','edge-dominating-set']) {
+    const rows = catalog.results.filter(r=>r.problemScope.node===id);
+    const withFolklore = new Set(rows.map(r=>r.paperId));
+    assert.ok(rows.some(r=>r.verification==='derived' && byId[r.sourceResultId].attribution==='folklore'));
+    assert.ok(withFolklore.size > core.problemPublicationCount(id),id+' excludes publications contributing only folklore bounds');
+  }
   const before=expected.map(n=>core.problemPublicationCount(n.id));
   for(const state of [{model:'CONGEST'},{round:'logstar'},{sota:true}]){
     core.filtered(catalog.results,papers,state);

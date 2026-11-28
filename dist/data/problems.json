@@ -453,6 +453,93 @@
       "description": "Minimize the sum of the edge costs in Example 1.5. Three disjoint palettes allow proper two-colorings, proper three-colorings, or three-colorings with one permitted monochromatic pair.",
       "outputKind": "vertex-labeling",
       "benchmarkKind": "integral-optimum"
+    },
+    {
+      "id": "maximum-k-cut",
+      "label": "Maximum k-cut",
+      "aliases": [
+        "Max k-Cut",
+        "Max Cut",
+        "Maximum cut"
+      ],
+      "description": "Partition the vertices into k parts to maximize the total weight of edges between different parts.",
+      "outputKind": "vertex-partition",
+      "benchmarkKind": "integral-optimum",
+      "parameter": {
+        "symbol": "k",
+        "name": "number of parts",
+        "template": "Maximum {parameter}-cut",
+        "values": [
+          "k"
+        ]
+      }
+    },
+    {
+      "id": "maximum-directed-cut",
+      "label": "Maximum directed cut",
+      "aliases": [
+        "Max-DiCut",
+        "Max Dicut"
+      ],
+      "description": "Choose a vertex set to maximize the weight of arcs from the set to its complement.",
+      "outputKind": "vertex-partition",
+      "benchmarkKind": "integral-optimum"
+    },
+    {
+      "id": "correlation-clustering",
+      "label": "Correlation clustering (max-agree)",
+      "aliases": [
+        "Maximum agreements",
+        "Max-agree correlation clustering"
+      ],
+      "description": "Partition the vertices to maximize the weight of positive edges within parts and negative edges between parts.",
+      "outputKind": "vertex-partition",
+      "benchmarkKind": "integral-optimum"
+    },
+    {
+      "id": "maximum-2-sat",
+      "label": "Maximum 2-SAT",
+      "aliases": [
+        "Max 2-SAT",
+        "Max-2SAT"
+      ],
+      "description": "Choose truth values to maximize the total weight of satisfied clauses, each with at most two literals.",
+      "outputKind": "vertex-labeling",
+      "benchmarkKind": "integral-optimum"
+    },
+    {
+      "id": "graph-degeneracy",
+      "label": "Graph degeneracy",
+      "aliases": [
+        "Degeneracy estimation",
+        "ApproxDegeneracy"
+      ],
+      "description": "Every vertex estimates the degeneracy of the whole graph. The estimate must be at least the true degeneracy and at most the stated factor times it.",
+      "outputKind": "estimate",
+      "benchmarkKind": "result-specific"
+    },
+    {
+      "id": "coreness",
+      "label": "Vertex coreness",
+      "aliases": [
+        "Core values",
+        "k-core decomposition",
+        "Core numbers"
+      ],
+      "description": "Estimate the coreness of each vertex. With edge weights, its coreness is the largest minimum weighted degree of a subgraph containing it.",
+      "outputKind": "estimate",
+      "benchmarkKind": "result-specific"
+    },
+    {
+      "id": "min-max-orientation",
+      "label": "Min-max edge orientation",
+      "aliases": [
+        "Minimum maximum indegree",
+        "Minimum maximum weighted indegree"
+      ],
+      "description": "Orient the edges to minimize the maximum total weight of edges directed into any vertex.",
+      "outputKind": "edge-orientation",
+      "benchmarkKind": "integral-optimum"
     }
   ],
   "edges": [
@@ -875,7 +962,14 @@
     "Connected distance-r vertex cover": "connected-distance-vertex-cover",
     "Minimum vertex coloring": "vertex-coloring",
     "Maximum domatic partition": "domatic-partition",
-    "Sloppy coloring": "sloppy-coloring"
+    "Sloppy coloring": "sloppy-coloring",
+    "Maximum k-cut": "maximum-k-cut",
+    "Maximum directed cut": "maximum-directed-cut",
+    "Correlation clustering (max-agree)": "correlation-clustering",
+    "Maximum 2-SAT": "maximum-2-sat",
+    "Graph degeneracy": "graph-degeneracy",
+    "Vertex coreness": "coreness",
+    "Min-max edge orientation": "min-max-orientation"
   },
   "overrides": {
     "alipour-trianglefree-total-16": "total-dominating-set",

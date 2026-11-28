@@ -1308,6 +1308,58 @@
         }
       ],
       "checked": "2026-11-28"
+    },
+    {
+      "paperId": "ghaffari-portmann-2022",
+      "checked": "2026-11-28",
+      "events": [
+        {
+          "date": "2022-07-11",
+          "precision": "day",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1145/3490148.3538566",
+          "evidence": "Publisher publication date in Crossref. The arXiv version appeared in 2023."
+        }
+      ]
+    },
+    {
+      "paperId": "kawarabayashi-schwartzman-2018",
+      "checked": "2026-11-28",
+      "events": [
+        {
+          "date": "2017-11-28",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/1711.10155",
+          "evidence": "Submission history, first version."
+        }
+      ]
+    },
+    {
+      "paperId": "blin-et-al-2026-degeneracy",
+      "checked": "2026-11-28",
+      "events": [
+        {
+          "date": "2026-11-16",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2611.21511",
+          "evidence": "Submission history, first version."
+        }
+      ]
+    },
+    {
+      "paperId": "chan-sozio-sun-2019",
+      "checked": "2026-11-28",
+      "events": [
+        {
+          "date": "2019-05",
+          "precision": "month",
+          "kind": "publication",
+          "url": "https://api.crossref.org/works/10.1109/IPDPS.2019.00044",
+          "evidence": "IEEE metadata gives May 2019 with month precision."
+        }
+      ]
     }
   ]
 }

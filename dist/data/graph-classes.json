@@ -513,6 +513,24 @@
       ],
       "description": "Simple cycles with a consistent orientation supplied to the vertices. Messages may travel in either direction.",
       "search": true
+    },
+    {
+      "id": "logarithmic-diameter",
+      "label": "Diameter O(log n)",
+      "aliases": [
+        "Logarithmic diameter"
+      ],
+      "description": "Connected graphs whose diameter is at most logarithmic in the number of vertices.",
+      "search": true
+    },
+    {
+      "id": "constant-diameter",
+      "label": "Constant diameter",
+      "aliases": [
+        "Bounded diameter"
+      ],
+      "description": "Connected graphs whose diameter is bounded by a constant independent of the number of vertices.",
+      "search": true
     }
   ],
   "edges": [
@@ -1198,6 +1216,18 @@
       "reason": "Forgetting the input orientation gives a cycle. A cycle algorithm may ignore it. A lower bound that holds even with the orientation also applies without it.",
       "lower": true,
       "reference": "boudier-cycle-model"
+    },
+    {
+      "subset": "constant-diameter",
+      "superset": "logarithmic-diameter",
+      "reason": "A constant upper bound on the diameter is also logarithmic.",
+      "lower": true
+    },
+    {
+      "subset": "logarithmic-diameter",
+      "superset": "general",
+      "reason": "Graphs of logarithmic diameter are a subclass of general graphs.",
+      "lower": true
     }
   ],
   "references": {

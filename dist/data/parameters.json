@@ -1525,8 +1525,13 @@
     "gen-jpp26-sleep": [
       {
         "symbol": "Δ",
-        "description": "Maximum degree of the input graph",
+        "description": "Maximum degree",
         "tex": "\\Delta"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
       }
     ],
     "gen-as10-setcover": [
@@ -2568,6 +2573,308 @@
       {
         "symbol": "n",
         "description": "Number of vertices in the cycle"
+      }
+    ],
+    "gen-jpp26-awake-basic": [
+      {
+        "symbol": "α",
+        "description": "Parameter trading approximation quality for awake complexity",
+        "tex": "\\alpha"
+      },
+      {
+        "symbol": "L",
+        "description": "Logarithm of d to base α",
+        "tex": "L"
+      },
+      {
+        "symbol": "d",
+        "description": "Maximum closed-neighborhood size, one plus the maximum degree",
+        "tex": "d"
+      },
+      {
+        "symbol": "Δ",
+        "description": "Maximum degree",
+        "tex": "\\Delta"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
+      }
+    ],
+    "gen-jpp26-awake-large-degree": [
+      {
+        "symbol": "α",
+        "description": "Parameter trading approximation quality for awake complexity",
+        "tex": "\\alpha"
+      },
+      {
+        "symbol": "L",
+        "description": "Logarithm of d to base α",
+        "tex": "L"
+      },
+      {
+        "symbol": "d",
+        "description": "Maximum closed-neighborhood size, one plus the maximum degree",
+        "tex": "d"
+      },
+      {
+        "symbol": "Δ",
+        "description": "Maximum degree",
+        "tex": "\\Delta"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
+      }
+    ],
+    "gen-jpp26-awake-polynomial-log-degree": [
+      {
+        "symbol": "α",
+        "description": "Parameter trading approximation quality for awake complexity",
+        "tex": "\\alpha"
+      },
+      {
+        "symbol": "L",
+        "description": "Logarithm of d to base α",
+        "tex": "L"
+      },
+      {
+        "symbol": "d",
+        "description": "Maximum closed-neighborhood size, one plus the maximum degree",
+        "tex": "d"
+      },
+      {
+        "symbol": "Δ",
+        "description": "Maximum degree",
+        "tex": "\\Delta"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
+      },
+      {
+        "symbol": "c",
+        "description": "Fixed exponent in the degree assumption, strictly between zero and one",
+        "tex": "c"
+      }
+    ],
+    "gen-jpp26-base": [
+      {
+        "symbol": "Δ",
+        "description": "Maximum degree",
+        "tex": "\\Delta"
+      },
+      {
+        "symbol": "p",
+        "description": "Base of the degree thresholds across stages",
+        "tex": "p"
+      },
+      {
+        "symbol": "q",
+        "description": "Base governing the number of iterations per stage",
+        "tex": "q"
+      }
+    ],
+    "gp22-matching": [
+      {
+        "symbol": "ε",
+        "description": "Approximation accuracy",
+        "tex": "\\varepsilon"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
+      }
+    ],
+    "gp22-cover": [
+      {
+        "symbol": "ε",
+        "description": "Approximation accuracy",
+        "tex": "\\varepsilon"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
+      }
+    ],
+    "ks18-k-cut": [
+      {
+        "symbol": "ε",
+        "description": "Approximation accuracy",
+        "tex": "\\varepsilon"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
+      },
+      {
+        "symbol": "k",
+        "description": "Number of parts in the cut",
+        "tex": "k"
+      }
+    ],
+    "ks18-dicut-det": [
+      {
+        "symbol": "ε",
+        "description": "Approximation accuracy",
+        "tex": "\\varepsilon"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
+      }
+    ],
+    "ks18-dicut-rand": [
+      {
+        "symbol": "ε",
+        "description": "Approximation accuracy",
+        "tex": "\\varepsilon"
+      }
+    ],
+    "ks18-agreements": [
+      {
+        "symbol": "ε",
+        "description": "Approximation accuracy",
+        "tex": "\\varepsilon"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
+      }
+    ],
+    "ks18-max-2-sat": [
+      {
+        "symbol": "ε",
+        "description": "Approximation accuracy",
+        "tex": "\\varepsilon"
+      }
+    ],
+    "blin26-log-diameter": [
+      {
+        "symbol": "ε",
+        "description": "Approximation accuracy",
+        "tex": "\\varepsilon"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
+      }
+    ],
+    "blin26-constant-diameter": [
+      {
+        "symbol": "ε",
+        "description": "Approximation accuracy",
+        "tex": "\\varepsilon"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
+      }
+    ],
+    "css19-coreness-local-budget": [
+      {
+        "symbol": "T",
+        "description": "Number of rounds of the elimination procedure",
+        "tex": "T"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
+      }
+    ],
+    "css19-coreness-local-accuracy": [
+      {
+        "symbol": "ε",
+        "description": "Approximation accuracy",
+        "tex": "\\varepsilon"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
+      }
+    ],
+    "css19-coreness-congest-budget": [
+      {
+        "symbol": "T",
+        "description": "Number of rounds of the elimination procedure",
+        "tex": "T"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
+      }
+    ],
+    "css19-coreness-congest-accuracy": [
+      {
+        "symbol": "ε",
+        "description": "Approximation accuracy",
+        "tex": "\\varepsilon"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
+      }
+    ],
+    "css19-orientation-local-budget": [
+      {
+        "symbol": "T",
+        "description": "Number of rounds of the elimination procedure",
+        "tex": "T"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
+      }
+    ],
+    "css19-orientation-local-accuracy": [
+      {
+        "symbol": "ε",
+        "description": "Approximation accuracy",
+        "tex": "\\varepsilon"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
+      }
+    ],
+    "css19-orientation-congest-budget": [
+      {
+        "symbol": "T",
+        "description": "Number of rounds of the elimination procedure",
+        "tex": "T"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
+      }
+    ],
+    "css19-orientation-congest-accuracy": [
+      {
+        "symbol": "ε",
+        "description": "Approximation accuracy",
+        "tex": "\\varepsilon"
+      },
+      {
+        "symbol": "n",
+        "description": "Number of vertices",
+        "tex": "n"
       }
     ]
   }

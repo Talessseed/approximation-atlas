@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="style.css?v=20261128-sleeping">
   <link rel="stylesheet" href="math-select.css?v=20261128-sleeping">
   <link rel="stylesheet" href="refinement.css?v=20261128-sleeping">
-  <script src="data/catalog.js?v=20261128-directed-cycles" defer></script>
+  <script src="data/catalog.js?v=20261128-literature" defer></script>
   <script src="core.js?v=20261128-sleeping" defer></script>
   <script src="math.js?v=20261128-sleeping" defer></script>
   <script src="math-select.js?v=20261128-sleeping" defer></script>
@@ -102,7 +102,7 @@
         <dt><span class="model-badge supported"><img src="assets/model-supported.svg" width="26" height="26" alt="">SUPPORTED</span></dt>
         <dd>Vertices may preprocess a fixed communication graph and store information before the input is known. The round complexity counts only the rounds needed to solve each new input. <a href="https://arxiv.org/html/2212.14542#S1.SS2" target="_blank" rel="noopener">Agrawal et al., §1.2 ↗</a></dd>
         <dt><span class="model-badge sleeping"><img src="assets/model-sleeping.svg" width="26" height="26" alt="">Sleeping</span></dt>
-        <dd>In each round, a vertex is either asleep or awake. Only awake vertices can compute or exchange messages. Awake complexity counts the maximum number of rounds any vertex is awake. Total round complexity counts all elapsed rounds.</dd>
+        <dd>In each round, a vertex is either asleep or awake. Only awake vertices can compute or exchange messages. Total round complexity counts elapsed rounds. Awake complexity counts the most rounds any vertex is awake. When a result gives an average, it averages this count over all vertices.</dd>
       </dl>
       <p>Any changes to these models, or specific information given to the vertices initially, are stated in the result details.</p>
 

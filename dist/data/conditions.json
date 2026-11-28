@@ -745,6 +745,38 @@
       "implies": [
         "input-connected"
       ]
+    },
+    "jpp-large-degree": {
+      "kind": "parameter",
+      "label": "log d ≥ (log log n)²",
+      "parts": [
+        {
+          "math": "log d ≥ (log log n)²"
+        }
+      ]
+    },
+    "jpp-power-degree": {
+      "kind": "parameter",
+      "label": "log d ≥ (log n)^c",
+      "parts": [
+        {
+          "math": "log d ≥ (log n)^c"
+        }
+      ]
+    },
+    "css19-real-weights": {
+      "kind": "weights",
+      "label": "Nonnegative real edge weights",
+      "implies": [
+        "weights-weighted"
+      ]
+    },
+    "css19-integer-weights": {
+      "kind": "weights",
+      "label": "Polynomially bounded nonnegative integer edge weights",
+      "implies": [
+        "weights-weighted"
+      ]
     }
   },
   "variants": [
@@ -1656,6 +1688,50 @@
       "detail": [
         "detail-depth-one-integer-ceiling"
       ]
+    },
+    {
+      "resultId": "gen-jpp26-awake-large-degree",
+      "summary": [
+        "jpp-large-degree"
+      ]
+    },
+    {
+      "resultId": "gen-jpp26-awake-polynomial-log-degree",
+      "summary": [
+        "jpp-power-degree"
+      ]
+    },
+    {
+      "resultId": "css19-coreness-local-budget",
+      "weights": "css19-real-weights"
+    },
+    {
+      "resultId": "css19-coreness-local-accuracy",
+      "weights": "css19-real-weights"
+    },
+    {
+      "resultId": "css19-coreness-congest-budget",
+      "weights": "css19-integer-weights"
+    },
+    {
+      "resultId": "css19-coreness-congest-accuracy",
+      "weights": "css19-integer-weights"
+    },
+    {
+      "resultId": "css19-orientation-local-budget",
+      "weights": "css19-real-weights"
+    },
+    {
+      "resultId": "css19-orientation-local-accuracy",
+      "weights": "css19-real-weights"
+    },
+    {
+      "resultId": "css19-orientation-congest-budget",
+      "weights": "css19-integer-weights"
+    },
+    {
+      "resultId": "css19-orientation-congest-accuracy",
+      "weights": "css19-integer-weights"
     }
   ],
   "sota": [

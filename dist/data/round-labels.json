@@ -448,7 +448,9 @@
     "pic-girth-time-lower",
     "pic-thesis-degeneracy-vc",
     "pic-thesis-planar-distance-dom",
-    "pic-thesis-path-excluded-exact"
+    "pic-thesis-path-excluded-exact",
+    "ks18-dicut-rand",
+    "ks18-max-2-sat"
   ],
   "universalConstants": {
     "approximation": [

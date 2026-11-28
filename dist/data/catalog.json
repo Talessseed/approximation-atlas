@@ -1252,6 +1252,77 @@
       }
     },
     {
+      "id": "ghaffari-portmann-2022",
+      "title": "Average Awake Complexity of MIS and Matching",
+      "authors": "Mohsen Ghaffari; Julian Portmann",
+      "year": 2022,
+      "venue": "SPAA 2022",
+      "url": "https://doi.org/10.1145/3490148.3538566",
+      "notes": "Theorem 1.2 gives an expected approximation guarantee. The total and node-averaged awake round bounds hold with high probability.",
+      "doi": "10.1145/3490148.3538566",
+      "firstPublished": {
+        "date": "2022-07-11",
+        "precision": "day",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1145/3490148.3538566",
+        "evidence": "Publisher publication date in Crossref. The arXiv version appeared in 2023.",
+        "checked": "2026-11-28"
+      }
+    },
+    {
+      "id": "kawarabayashi-schwartzman-2018",
+      "title": "Adapting Local Sequential Algorithms to the Distributed Setting",
+      "authors": "Ken-ichi Kawarabayashi; Gregory Schwartzman",
+      "year": 2018,
+      "venue": "DISC 2018",
+      "url": "https://doi.org/10.4230/LIPIcs.DISC.2018.35",
+      "notes": "Table 1 gives five weighted CONGEST guarantees. The full version proves the Max 2-SAT result in Theorem 18.",
+      "doi": "10.4230/LIPIcs.DISC.2018.35",
+      "firstPublished": {
+        "date": "2017-11-28",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/1711.10155",
+        "evidence": "Submission history, first version.",
+        "checked": "2026-11-28"
+      }
+    },
+    {
+      "id": "blin-et-al-2026-degeneracy",
+      "title": "Lower Bounds for the Distributed Computation of Degeneracy and k-Core",
+      "authors": "Lélia Blin; Yan S. Couto; Cristina G. Fernandes; Pierre Fraigniaud; Marcos Kiwi; Pedro Montealegre; Ivan Rapaport",
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2611.21511",
+      "notes": "The two lower bounds in Corollary 2 hold for randomized algorithms with success probability at least 2/3.",
+      "firstPublished": {
+        "date": "2026-11-16",
+        "precision": "day",
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2611.21511",
+        "evidence": "Submission history, first version.",
+        "checked": "2026-11-28"
+      }
+    },
+    {
+      "id": "chan-sozio-sun-2019",
+      "title": "Distributed Approximate k-Core Decomposition and Min-Max Edge Orientation: Breaking the Diameter Barrier",
+      "authors": "T.-H. Hubert Chan; Mauro Sozio; Bintao Sun",
+      "year": 2019,
+      "venue": "IPDPS 2019",
+      "url": "https://doi.org/10.1109/IPDPS.2019.00044",
+      "notes": "Theorems I.1 and I.2 give a guarantee for each round budget. Section II specifies when the messages fit in CONGEST.",
+      "doi": "10.1109/IPDPS.2019.00044",
+      "firstPublished": {
+        "date": "2019-05",
+        "precision": "month",
+        "kind": "publication",
+        "url": "https://api.crossref.org/works/10.1109/IPDPS.2019.00044",
+        "evidence": "IEEE metadata gives May 2019 with month precision.",
+        "checked": "2026-11-28"
+      }
+    },
+    {
       "id": "pic-bgpw-large-2025",
       "title": "Local Constant Approximation for Dominating Set on Graphs Excluding Large Minors",
       "authors": "Marthe Bonamy; Cyril Gavoille; Timothé Picavet; Alexandra Wesolek",
@@ -13076,13 +13147,13 @@
       "approximation": "O(log Δ) in expectation",
       "rounds": "O(log² Δ) total; O(log Δ) awake",
       "roundClass": "degree",
-      "parameters": "Δ is maximum degree.",
-      "assumptions": "Sleeping CONGEST: a sleeping node cannot compute, send, or receive. Awake bound is per node.",
+      "parameters": "The paper uses the maximum closed-neighborhood size, one plus the maximum degree. Degrees at most one can be handled directly.",
+      "assumptions": "Vertices initially know n and the maximum degree. An awake vertex has access to the current round number.",
       "paperId": "gen-jpp26",
-      "theorem": "Abstract",
+      "theorem": "Theorem 1",
       "summary": "Elapsed rounds and awake complexity are separate resources.",
       "verification": "primary",
-      "sourceUrl": "https://arxiv.org/abs/2608.19096",
+      "sourceUrl": "https://arxiv.org/html/2608.19096v2#Thmtheorem1",
       "year": 2026,
       "problemScope": {
         "node": "dominating-set"
@@ -13100,9 +13171,9 @@
         "explanation": "",
         "evidence": [
           {
-            "url": "https://arxiv.org/abs/2608.19096",
+            "url": "https://arxiv.org/html/2608.19096v2#Thmtheorem1",
             "title": "Approximating Minimum Dominating Set with Few Awake Rounds",
-            "location": "Abstract"
+            "location": "Theorem 1"
           }
         ],
         "parameters": [],
@@ -13114,8 +13185,13 @@
       "constantApproximation": false,
       "parameterDefinitions": [
         {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
           "symbol": "Δ",
-          "description": "Maximum degree of the input graph",
+          "description": "Maximum degree",
           "tex": "\\Delta"
         }
       ],
@@ -13125,19 +13201,19 @@
           "weights-unweighted"
         ],
         "parameters": [
-          "auto-parameter-086b33ba1d8d93f63191"
+          "auto-parameter-b5b5700939ef0c0562fa"
         ],
         "assumptions": [
-          "auto-assumption-cd9841afbab6ff0511ce"
+          "auto-assumption-8c82189816fb648055a3"
         ],
         "detail": [],
         "covered": [
-          "auto-assumption-cd9841afbab6ff0511ce",
+          "auto-assumption-8c82189816fb648055a3",
           "auto-graph-a3136e606c6eb1327041",
           "auto-model-8c23ea8df7a704e9d465",
           "auto-model-a7eb1105eb53acec3508",
           "auto-output-b321139eea50286d2951",
-          "auto-parameter-086b33ba1d8d93f63191",
+          "auto-parameter-b5b5700939ef0c0562fa",
           "model-sleeping-congest",
           "weights-unweighted"
         ]
@@ -16819,6 +16895,1849 @@
           "auto-output-ab712eb7289cb4e80614",
           "auto-parameter-78972c734af3d5cde3e5",
           "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "gen-jpp26-awake-basic",
+      "problem": "Dominating set",
+      "variant": "Unweighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "upper",
+      "approximation": "O(α(L + log_α log n)) in expectation",
+      "rounds": "O(L(log d + log log n)) total; O(L log log n) awake",
+      "roundClass": "polylog",
+      "parameters": "d = Δ + 1 and L = log_α d. The parameter satisfies 1 < α ≤ min{d, log n}.",
+      "assumptions": "Vertices know n and the maximum closed-neighborhood size d. A vertex can read the current round number when it wakes.",
+      "paperId": "gen-jpp26",
+      "theorem": "Theorem 15 · arXiv v2",
+      "summary": "Candidates sample their wake times. A two-phase schedule controls how often each vertex must receive an update.",
+      "verification": "primary",
+      "sourceUrl": "https://arxiv.org/html/2608.19096v2#Thmtheorem15",
+      "year": 2026,
+      "algorithm": "Candidates sample their wake times. A two-phase schedule controls how often each vertex must receive an update.",
+      "sleeping": true,
+      "problemScope": {
+        "node": "dominating-set"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "O(α(L + log_α log n)) in expectation",
+      "roundsDisplay": "O(L(log d + log log n)) total; O(L log log n) awake",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O(L(log d + log log n)) total; O(L log log n) awake",
+        "tex": "O(L(\\log d+\\log\\log n))\\text{ total};\\quad O(L\\log\\log n)\\text{ awake}",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/html/2608.19096v2#Thmtheorem15",
+            "title": "Approximating Minimum Dominating Set with Few Awake Rounds",
+            "location": "Theorem 15 · arXiv v2"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-unweighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "L",
+          "description": "Logarithm of d to base α",
+          "tex": "L"
+        },
+        {
+          "symbol": "d",
+          "description": "Maximum closed-neighborhood size, one plus the maximum degree",
+          "tex": "d"
+        },
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "Δ",
+          "description": "Maximum degree",
+          "tex": "\\Delta"
+        },
+        {
+          "symbol": "α",
+          "description": "Parameter trading approximation quality for awake complexity",
+          "tex": "\\alpha"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-unweighted"
+        ],
+        "parameters": [
+          "auto-parameter-1a362311a5df0e6b7b9e"
+        ],
+        "assumptions": [
+          "auto-assumption-f44edfd77083a7963bed"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-f44edfd77083a7963bed",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-b321139eea50286d2951",
+          "auto-parameter-1a362311a5df0e6b7b9e",
+          "model-sleeping-congest",
+          "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "gen-jpp26-awake-large-degree",
+      "problem": "Dominating set",
+      "variant": "Unweighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "upper",
+      "approximation": "O(αL) in expectation",
+      "rounds": "O(L log d) total; O(L log log n / log log d + log log d) awake",
+      "roundClass": "degree",
+      "parameters": "d = Δ + 1 and L = log_α d. The parameter satisfies 1 < α ≤ min{d, log n}.",
+      "assumptions": "Vertices know n and the maximum closed-neighborhood size d. A vertex can read the current round number when it wakes.",
+      "paperId": "gen-jpp26",
+      "theorem": "Theorem 15 (first refinement) · arXiv v2",
+      "summary": "Candidates sample their wake times. A two-phase schedule controls how often each vertex must receive an update.",
+      "verification": "primary",
+      "sourceUrl": "https://arxiv.org/html/2608.19096v2#Thmtheorem15",
+      "year": 2026,
+      "algorithm": "Candidates sample their wake times. A two-phase schedule controls how often each vertex must receive an update.",
+      "sleeping": true,
+      "problemScope": {
+        "node": "dominating-set"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "O(αL) in expectation",
+      "roundsDisplay": "O(L log d) total; O(L log log n / log log d + log log d) awake",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O(L log d) total; O(L log log n / log log d + log log d) awake",
+        "tex": "O(L\\log d)\\text{ total};\\quad O(L\\frac{\\log\\log n}{\\log\\log d}+\\log\\log d)\\text{ awake}",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/html/2608.19096v2#Thmtheorem15",
+            "title": "Approximating Minimum Dominating Set with Few Awake Rounds",
+            "location": "Theorem 15 (first refinement) · arXiv v2"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-unweighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "L",
+          "description": "Logarithm of d to base α",
+          "tex": "L"
+        },
+        {
+          "symbol": "d",
+          "description": "Maximum closed-neighborhood size, one plus the maximum degree",
+          "tex": "d"
+        },
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "Δ",
+          "description": "Maximum degree",
+          "tex": "\\Delta"
+        },
+        {
+          "symbol": "α",
+          "description": "Parameter trading approximation quality for awake complexity",
+          "tex": "\\alpha"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-unweighted",
+          "jpp-large-degree"
+        ],
+        "parameters": [
+          "auto-parameter-1a362311a5df0e6b7b9e"
+        ],
+        "assumptions": [
+          "auto-assumption-f44edfd77083a7963bed"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-f44edfd77083a7963bed",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-b321139eea50286d2951",
+          "auto-parameter-1a362311a5df0e6b7b9e",
+          "jpp-large-degree",
+          "model-sleeping-congest",
+          "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "gen-jpp26-awake-polynomial-log-degree",
+      "problem": "Dominating set",
+      "variant": "Unweighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "upper",
+      "approximation": "O(αL) in expectation",
+      "rounds": "O(L log d) total; O(L + log log d) awake",
+      "roundClass": "degree",
+      "parameters": "d = Δ + 1 and L = log_α d. The parameter satisfies 1 < α ≤ min{d, log n}. Fix 0 < c < 1.",
+      "assumptions": "Vertices know n and the maximum closed-neighborhood size d. A vertex can read the current round number when it wakes.",
+      "paperId": "gen-jpp26",
+      "theorem": "Theorem 15 (second refinement) · arXiv v2",
+      "summary": "Candidates sample their wake times. A two-phase schedule controls how often each vertex must receive an update.",
+      "verification": "primary",
+      "sourceUrl": "https://arxiv.org/html/2608.19096v2#Thmtheorem15",
+      "year": 2026,
+      "algorithm": "Candidates sample their wake times. A two-phase schedule controls how often each vertex must receive an update.",
+      "sleeping": true,
+      "problemScope": {
+        "node": "dominating-set"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "O(αL) in expectation",
+      "roundsDisplay": "O(L log d) total; O(L + log log d) awake",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O(L log d) total; O(L + log log d) awake",
+        "tex": "O(L\\log d)\\text{ total};\\quad O(L+\\log\\log d)\\text{ awake}",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/html/2608.19096v2#Thmtheorem15",
+            "title": "Approximating Minimum Dominating Set with Few Awake Rounds",
+            "location": "Theorem 15 (second refinement) · arXiv v2"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-unweighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "L",
+          "description": "Logarithm of d to base α",
+          "tex": "L"
+        },
+        {
+          "symbol": "c",
+          "description": "Fixed exponent in the degree assumption, strictly between zero and one",
+          "tex": "c"
+        },
+        {
+          "symbol": "d",
+          "description": "Maximum closed-neighborhood size, one plus the maximum degree",
+          "tex": "d"
+        },
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "Δ",
+          "description": "Maximum degree",
+          "tex": "\\Delta"
+        },
+        {
+          "symbol": "α",
+          "description": "Parameter trading approximation quality for awake complexity",
+          "tex": "\\alpha"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-unweighted",
+          "jpp-power-degree"
+        ],
+        "parameters": [
+          "auto-parameter-15fa390d7fa44bf58721"
+        ],
+        "assumptions": [
+          "auto-assumption-f44edfd77083a7963bed"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-f44edfd77083a7963bed",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-b321139eea50286d2951",
+          "auto-parameter-15fa390d7fa44bf58721",
+          "jpp-power-degree",
+          "model-sleeping-congest",
+          "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "gen-jpp26-base",
+      "problem": "Dominating set",
+      "variant": "Unweighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "upper",
+      "approximation": "O(pq log_p(Δ + 1)) in expectation",
+      "rounds": "O(log_p(Δ + 1) · log_q(Δ + 1))",
+      "roundClass": "degree",
+      "parameters": "1 < p, q ≤ Δ + 1. The paper writes Δ for the maximum closed-neighborhood size.",
+      "assumptions": "Vertices initially know n and the maximum degree.",
+      "paperId": "gen-jpp26",
+      "theorem": "Theorem 3",
+      "summary": "Within each stage the algorithm samples candidate vertices and reduces the threshold for the number of undominated neighbors.",
+      "verification": "primary",
+      "sourceUrl": "https://arxiv.org/html/2608.19096v2#Thmtheorem3",
+      "year": 2026,
+      "algorithm": "Within each stage the algorithm samples candidate vertices and reduces the threshold for the number of undominated neighbors.",
+      "problemScope": {
+        "node": "dominating-set"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "O(pq log_p(Δ + 1)) in expectation",
+      "roundsDisplay": "O(log_p(Δ + 1) · log_q(Δ + 1))",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O(log_p(Δ + 1) · log_q(Δ + 1))",
+        "tex": "O(\\log_p(\\Delta+1)\\cdot\\log_q(\\Delta+1))",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/html/2608.19096v2#Thmtheorem3",
+            "title": "Approximating Minimum Dominating Set with Few Awake Rounds",
+            "location": "Theorem 3"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-unweighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices in the communication network",
+          "tex": "n"
+        },
+        {
+          "symbol": "p",
+          "description": "Base of the degree thresholds across stages",
+          "tex": "p"
+        },
+        {
+          "symbol": "q",
+          "description": "Base governing the number of iterations per stage",
+          "tex": "q"
+        },
+        {
+          "symbol": "Δ",
+          "description": "Maximum degree",
+          "tex": "\\Delta"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-unweighted"
+        ],
+        "parameters": [
+          "auto-parameter-a3fdc2a7c75bd4f060a2"
+        ],
+        "assumptions": [
+          "auto-assumption-2de0efc29aa96a0424db"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-2de0efc29aa96a0424db",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-b321139eea50286d2951",
+          "auto-parameter-a3fdc2a7c75bd4f060a2",
+          "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "gp22-matching",
+      "problem": "Maximum matching",
+      "variant": "Unweighted",
+      "objective": "max",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "upper",
+      "approximation": "1/(1 + ε) in expectation",
+      "rounds": "O_ε(log n) total; f(ε) awake on average",
+      "roundClass": "logarithmic",
+      "parameters": "Fix a constant ε > 0. The hidden constants can depend on ε.",
+      "assumptions": "Both round bounds hold with high probability. The awake bound is the average over all vertices of the number of rounds each is awake.",
+      "paperId": "ghaffari-portmann-2022",
+      "theorem": "Theorem 1.2 and the probability guarantees immediately following it",
+      "summary": "Round a fractional matching and use augmenting paths to improve the integral matching.",
+      "verification": "primary",
+      "sourceUrl": "https://arxiv.org/pdf/2305.06120#page=4",
+      "year": 2022,
+      "algorithm": "Round a fractional matching and use augmenting paths to improve the integral matching.",
+      "sleeping": true,
+      "problemScope": {
+        "node": "maximum-matching"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "1/(1 + ε) in expectation",
+      "roundsDisplay": "O_ε(log n) total; f(ε) awake on average",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O_ε(log n) total; f(ε) awake on average",
+        "tex": "O_{\\varepsilon}(\\log n)\\text{ total};\\quad f(\\varepsilon)\\text{ awake on average}",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/pdf/2305.06120#page=4",
+            "title": "Average Awake Complexity of MIS and Matching",
+            "location": "Theorem 1.2 and the probability guarantees immediately following it"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-unweighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-unweighted"
+        ],
+        "parameters": [
+          "auto-parameter-87def1de282a86a00f6f"
+        ],
+        "assumptions": [
+          "auto-assumption-b8f113839cea150ce728"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-b8f113839cea150ce728",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-d95ef193bcfe270b3957",
+          "auto-parameter-87def1de282a86a00f6f",
+          "model-sleeping-congest",
+          "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "gp22-cover",
+      "problem": "Vertex cover",
+      "variant": "Unweighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "upper",
+      "approximation": "2 + ε in expectation",
+      "rounds": "O_ε(log n) total; f(ε) awake on average",
+      "roundClass": "logarithmic",
+      "parameters": "Fix a constant ε > 0. The hidden constants can depend on ε.",
+      "assumptions": "Both round bounds hold with high probability. The awake bound is the average over all vertices of the number of rounds each is awake.",
+      "paperId": "ghaffari-portmann-2022",
+      "theorem": "Theorem 1.2 and the probability guarantees immediately following it",
+      "summary": "A distributed fractional matching procedure identifies vertices for the cover.",
+      "verification": "primary",
+      "sourceUrl": "https://arxiv.org/pdf/2305.06120#page=4",
+      "year": 2022,
+      "algorithm": "A distributed fractional matching procedure identifies vertices for the cover.",
+      "sleeping": true,
+      "problemScope": {
+        "node": "vertex-cover"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "2 + ε in expectation",
+      "roundsDisplay": "O_ε(log n) total; f(ε) awake on average",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O_ε(log n) total; f(ε) awake on average",
+        "tex": "O_{\\varepsilon}(\\log n)\\text{ total};\\quad f(\\varepsilon)\\text{ awake on average}",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/pdf/2305.06120#page=4",
+            "title": "Average Awake Complexity of MIS and Matching",
+            "location": "Theorem 1.2 and the probability guarantees immediately following it"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-unweighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-unweighted"
+        ],
+        "parameters": [
+          "auto-parameter-87def1de282a86a00f6f"
+        ],
+        "assumptions": [
+          "auto-assumption-b8f113839cea150ce728"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-b8f113839cea150ce728",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-7f07455ff69b3b347e9b",
+          "auto-parameter-87def1de282a86a00f6f",
+          "model-sleeping-congest",
+          "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "ks18-k-cut",
+      "problem": "Maximum k-cut",
+      "variant": "Weighted",
+      "objective": "max",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "1 − 1/k − ε",
+      "rounds": "O(log* n)",
+      "roundClass": "logstar",
+      "parameters": "Fix k ≥ 2 and 0 < ε < 1 − 1/k.",
+      "assumptions": "Each edge has a positive weight known to its endpoints.",
+      "paperId": "kawarabayashi-schwartzman-2018",
+      "theorem": "Theorem 9",
+      "summary": "Process the colors of a weighted defective coloring in order and assign each vertex a part by conditional expectation.",
+      "verification": "primary",
+      "sourceUrl": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol121-disc2018/LIPIcs.DISC.2018.35/LIPIcs.DISC.2018.35.pdf#page=15",
+      "year": 2018,
+      "algorithm": "Process the colors of a weighted defective coloring in order and assign each vertex a part by conditional expectation.",
+      "problemScope": {
+        "node": "maximum-k-cut"
+      },
+      "problemParameter": "k",
+      "problemParameterName": "number of parts",
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "1 − 1/k − ε",
+      "roundsDisplay": "O(log* n)",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O(log* n)",
+        "tex": "O(\\log^* n)",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol121-disc2018/LIPIcs.DISC.2018.35/LIPIcs.DISC.2018.35.pdf#page=15",
+            "title": "Adapting Local Sequential Algorithms to the Distributed Setting",
+            "location": "Theorem 9"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-weighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "k",
+          "description": "Number of parts in the cut",
+          "tex": "k"
+        },
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-weighted"
+        ],
+        "parameters": [
+          "auto-parameter-2030c6631468a18194f4"
+        ],
+        "assumptions": [
+          "auto-assumption-29bde28652ecce564f5d"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-29bde28652ecce564f5d",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-82f376ef0c1844fd0434",
+          "auto-parameter-2030c6631468a18194f4",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "ks18-dicut-det",
+      "problem": "Maximum directed cut",
+      "variant": "Weighted",
+      "objective": "max",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "1/3 − ε",
+      "rounds": "O(log* n)",
+      "roundClass": "logstar",
+      "parameters": "Fix 0 < ε < 1/3.",
+      "assumptions": "Each endpoint knows the direction and weight of its incident arcs. Communication on the underlying graph is bidirectional.",
+      "paperId": "kawarabayashi-schwartzman-2018",
+      "theorem": "Theorem 10",
+      "summary": "Discard monochromatic arcs of a defective coloring, then process the color classes in order.",
+      "verification": "primary",
+      "sourceUrl": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol121-disc2018/LIPIcs.DISC.2018.35/LIPIcs.DISC.2018.35.pdf#page=15",
+      "year": 2018,
+      "algorithm": "Discard monochromatic arcs of a defective coloring, then process the color classes in order.",
+      "problemScope": {
+        "node": "maximum-directed-cut"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "1/3 − ε",
+      "roundsDisplay": "O(log* n)",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O(log* n)",
+        "tex": "O(\\log^* n)",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol121-disc2018/LIPIcs.DISC.2018.35/LIPIcs.DISC.2018.35.pdf#page=15",
+            "title": "Adapting Local Sequential Algorithms to the Distributed Setting",
+            "location": "Theorem 10"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-weighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-weighted"
+        ],
+        "parameters": [
+          "auto-parameter-154d2f09cf673170a04a"
+        ],
+        "assumptions": [
+          "auto-assumption-f5ea33da15e1638fa9db"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-f5ea33da15e1638fa9db",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-852674cbd8bb9cb5d8e3",
+          "auto-parameter-154d2f09cf673170a04a",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "ks18-dicut-rand",
+      "problem": "Maximum directed cut",
+      "variant": "Weighted",
+      "objective": "max",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "upper",
+      "approximation": "1/2 − ε in expectation",
+      "rounds": "O(1/ε)",
+      "roundClass": "parameter",
+      "parameters": "0 < ε < 1/2.",
+      "assumptions": "Each endpoint knows the direction and weight of its incident arcs. Communication on the underlying graph is bidirectional.",
+      "paperId": "kawarabayashi-schwartzman-2018",
+      "theorem": "Theorem 11",
+      "summary": "Choose random colors, discard monochromatic arcs, and run randomized submodular maximization on the remaining arcs.",
+      "verification": "primary",
+      "sourceUrl": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol121-disc2018/LIPIcs.DISC.2018.35/LIPIcs.DISC.2018.35.pdf#page=15",
+      "year": 2018,
+      "algorithm": "Choose random colors, discard monochromatic arcs, and run randomized submodular maximization on the remaining arcs.",
+      "problemScope": {
+        "node": "maximum-directed-cut"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "1/2 − ε in expectation",
+      "roundsDisplay": "O(1/ε)",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O(1/ε)",
+        "tex": "O(1/\\varepsilon)",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol121-disc2018/LIPIcs.DISC.2018.35/LIPIcs.DISC.2018.35.pdf#page=15",
+            "title": "Adapting Local Sequential Algorithms to the Distributed Setting",
+            "location": "Theorem 11"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-weighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-weighted"
+        ],
+        "parameters": [
+          "auto-parameter-154df5a2f3f02b9a0420"
+        ],
+        "assumptions": [
+          "auto-assumption-f5ea33da15e1638fa9db"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-f5ea33da15e1638fa9db",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-852674cbd8bb9cb5d8e3",
+          "auto-parameter-154df5a2f3f02b9a0420",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "ks18-agreements",
+      "problem": "Correlation clustering (max-agree)",
+      "variant": "Weighted",
+      "objective": "max",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "1/2 − ε",
+      "rounds": "O(log* n)",
+      "roundClass": "logstar",
+      "parameters": "Fix 0 < ε < 1/2.",
+      "assumptions": "Edges have a sign and a positive weight. The optimum may use any number of clusters.",
+      "paperId": "kawarabayashi-schwartzman-2018",
+      "theorem": "Theorem 12",
+      "summary": "The algorithm constructs two clusters and derandomizes the assignment using a defective coloring.",
+      "verification": "primary",
+      "sourceUrl": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol121-disc2018/LIPIcs.DISC.2018.35/LIPIcs.DISC.2018.35.pdf#page=16",
+      "year": 2018,
+      "algorithm": "The algorithm constructs two clusters and derandomizes the assignment using a defective coloring.",
+      "problemScope": {
+        "node": "correlation-clustering"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "1/2 − ε",
+      "roundsDisplay": "O(log* n)",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O(log* n)",
+        "tex": "O(\\log^* n)",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol121-disc2018/LIPIcs.DISC.2018.35/LIPIcs.DISC.2018.35.pdf#page=16",
+            "title": "Adapting Local Sequential Algorithms to the Distributed Setting",
+            "location": "Theorem 12"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-weighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-weighted"
+        ],
+        "parameters": [
+          "auto-parameter-7fb84940f52f224017b9"
+        ],
+        "assumptions": [
+          "auto-assumption-feaeafea6eef6487e0b6"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-feaeafea6eef6487e0b6",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-5ba07d0ca0f8aaebca2a",
+          "auto-parameter-7fb84940f52f224017b9",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "ks18-max-2-sat",
+      "problem": "Maximum 2-SAT",
+      "variant": "Weighted",
+      "objective": "max",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "upper",
+      "approximation": "3/4 − ε in expectation",
+      "rounds": "O(1/ε)",
+      "roundClass": "parameter",
+      "parameters": "0 < ε < 3/4.",
+      "assumptions": "Each vertex represents a variable and knows its clauses and their weights. Variables in a common clause can communicate directly.",
+      "paperId": "kawarabayashi-schwartzman-2018",
+      "theorem": "Table 1 and Theorem 18 (full version)",
+      "summary": "Randomly color the variables and process color classes to assign their truth values.",
+      "verification": "primary",
+      "sourceUrl": "https://arxiv.org/pdf/1711.10155v3#page=22",
+      "year": 2018,
+      "algorithm": "Randomly color the variables and process color classes to assign their truth values.",
+      "problemScope": {
+        "node": "maximum-2-sat"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "3/4 − ε in expectation",
+      "roundsDisplay": "O(1/ε)",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O(1/ε)",
+        "tex": "O(1/\\varepsilon)",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/pdf/1711.10155v3#page=22",
+            "title": "Adapting Local Sequential Algorithms to the Distributed Setting",
+            "location": "Table 1 and Theorem 18 (full version)"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-weighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-weighted"
+        ],
+        "parameters": [
+          "auto-parameter-50df8dfbe177d698274e"
+        ],
+        "assumptions": [
+          "auto-assumption-01fea3ec5e4ce772f7b7"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-01fea3ec5e4ce772f7b7",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-733b393851dbe6180cea",
+          "auto-parameter-50df8dfbe177d698274e",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "blin26-log-diameter",
+      "problem": "Graph degeneracy",
+      "variant": "Unweighted",
+      "objective": "min",
+      "graphClass": "Diameter O(log n)",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "lower",
+      "approximation": "2 − ε",
+      "rounds": "Ω(√n / log n)",
+      "roundClass": "other",
+      "parameters": "Fix 0 < ε < 1 independently of n.",
+      "assumptions": "Every vertex must output an upper estimate of the graph degeneracy. The algorithm must succeed with probability at least 2/3.",
+      "paperId": "blin-et-al-2026-degeneracy",
+      "theorem": "Corollary 2 of Theorem 3.3",
+      "summary": "A reduction from set disjointness gives graphs whose degeneracies a factor-(2 − ε) estimate must distinguish.",
+      "verification": "primary",
+      "sourceUrl": "https://arxiv.org/html/2611.21511v1#Thmcorollary2",
+      "year": 2026,
+      "proofSketch": "A reduction from set disjointness gives graphs whose degeneracies a factor-(2 − ε) estimate must distinguish.",
+      "problemScope": {
+        "node": "graph-degeneracy"
+      },
+      "graphScope": {
+        "node": "logarithmic-diameter"
+      },
+      "approximationDisplay": "2 − ε",
+      "roundsDisplay": "Ω(√n / log n)",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "Ω(√n / log n)",
+        "tex": "\\Omega(\\sqrt{n}/\\log n)",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/html/2611.21511v1#Thmcorollary2",
+            "title": "Lower Bounds for the Distributed Computation of Degeneracy and k-Core",
+            "location": "Corollary 2 of Theorem 3.3"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-unweighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-df2426f2ab0325584544",
+          "weights-unweighted"
+        ],
+        "parameters": [
+          "auto-parameter-03d9c97231a654739101"
+        ],
+        "assumptions": [
+          "auto-assumption-42562102d60d7e788fa6"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-42562102d60d7e788fa6",
+          "auto-graph-df2426f2ab0325584544",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-1d72c12c67569fdd4c74",
+          "auto-parameter-03d9c97231a654739101",
+          "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "blin26-constant-diameter",
+      "problem": "Graph degeneracy",
+      "variant": "Unweighted",
+      "objective": "min",
+      "graphClass": "Constant diameter",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "lower",
+      "approximation": "2 − ε",
+      "rounds": "Ω((n / log n)^(1/3))",
+      "roundClass": "other",
+      "parameters": "Fix 0 < ε < 1 independently of n.",
+      "assumptions": "Every vertex must output an upper estimate of the graph degeneracy. The algorithm must succeed with probability at least 2/3.",
+      "paperId": "blin-et-al-2026-degeneracy",
+      "theorem": "Corollary 2 of Theorem 3.3",
+      "summary": "A reduction from set disjointness gives graphs whose degeneracies a factor-(2 − ε) estimate must distinguish.",
+      "verification": "primary",
+      "sourceUrl": "https://arxiv.org/html/2611.21511v1#Thmcorollary2",
+      "year": 2026,
+      "proofSketch": "A reduction from set disjointness gives graphs whose degeneracies a factor-(2 − ε) estimate must distinguish.",
+      "problemScope": {
+        "node": "graph-degeneracy"
+      },
+      "graphScope": {
+        "node": "constant-diameter"
+      },
+      "approximationDisplay": "2 − ε",
+      "roundsDisplay": "Ω((n / log n)^(1/3))",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "Ω((n / log n)^(1/3))",
+        "tex": "\\Omega((n/\\log n)^{1/3})",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/html/2611.21511v1#Thmcorollary2",
+            "title": "Lower Bounds for the Distributed Computation of Degeneracy and k-Core",
+            "location": "Corollary 2 of Theorem 3.3"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-unweighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-06c4f0f833a08b81e922",
+          "weights-unweighted"
+        ],
+        "parameters": [
+          "auto-parameter-03d9c97231a654739101"
+        ],
+        "assumptions": [
+          "auto-assumption-42562102d60d7e788fa6"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-42562102d60d7e788fa6",
+          "auto-graph-06c4f0f833a08b81e922",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-1d72c12c67569fdd4c74",
+          "auto-parameter-03d9c97231a654739101",
+          "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "css19-coreness-local-budget",
+      "problem": "Vertex coreness",
+      "variant": "Weighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "LOCAL",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "2n^(1/T)",
+      "rounds": "T",
+      "roundClass": "other",
+      "parameters": "T is a positive integer.",
+      "assumptions": "Vertices know their incident edge weights and neighbors. The size bound used by the algorithm is n or a supplied upper bound.",
+      "paperId": "chan-sozio-sun-2019",
+      "theorem": "Theorem I.1 and Section II",
+      "summary": "Each vertex updates the largest peeling threshold at which it survives, using the values sent by its neighbors. Its estimate is an upper bound on its coreness.",
+      "verification": "primary",
+      "sourceUrl": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=2",
+      "year": 2019,
+      "algorithm": "Each vertex updates the largest peeling threshold at which it survives, using the values sent by its neighbors. Its estimate is an upper bound on its coreness.",
+      "problemScope": {
+        "node": "coreness"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "2n^(1/T)",
+      "roundsDisplay": "T",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "T",
+        "tex": "T",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=2",
+            "title": "Distributed Approximate k-Core Decomposition and Min-Max Edge Orientation: Breaking the Diameter Barrier",
+            "location": "Theorem I.1 and Section II"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "css19-real-weights",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "T",
+          "description": "Number of rounds of the elimination procedure",
+          "tex": "T"
+        },
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "css19-real-weights"
+        ],
+        "parameters": [
+          "auto-parameter-8f5c46ca514a6c944673"
+        ],
+        "assumptions": [
+          "auto-assumption-0ea193b09964a13727b3"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-0ea193b09964a13727b3",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-0109be7e98692221e7ec",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-output-daf43b40976ac4e616bd",
+          "auto-parameter-8f5c46ca514a6c944673",
+          "css19-real-weights",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "css19-coreness-local-accuracy",
+      "problem": "Vertex coreness",
+      "variant": "Weighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "LOCAL",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "2(1 + ε)",
+      "rounds": "⌈log_(1+ε) n⌉",
+      "roundClass": "logarithmic",
+      "parameters": "For any ε > 0. Using an upper bound on n in the round formula suffices.",
+      "assumptions": "Vertices know their incident edge weights and neighbors. The size bound used by the algorithm is n or a supplied upper bound.",
+      "paperId": "chan-sozio-sun-2019",
+      "theorem": "Theorem I.1 and Section II",
+      "summary": "Each vertex updates the largest peeling threshold at which it survives, using the values sent by its neighbors. Its estimate is an upper bound on its coreness.",
+      "verification": "primary",
+      "sourceUrl": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=2",
+      "year": 2019,
+      "algorithm": "Each vertex updates the largest peeling threshold at which it survives, using the values sent by its neighbors. Its estimate is an upper bound on its coreness.",
+      "problemScope": {
+        "node": "coreness"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "2(1 + ε)",
+      "roundsDisplay": "⌈log_(1+ε) n⌉",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "⌈log_(1+ε) n⌉",
+        "tex": "\\lceil\\log_{1+\\varepsilon}n\\rceil",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=2",
+            "title": "Distributed Approximate k-Core Decomposition and Min-Max Edge Orientation: Breaking the Diameter Barrier",
+            "location": "Theorem I.1 and Section II"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "css19-real-weights",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "css19-real-weights"
+        ],
+        "parameters": [
+          "auto-parameter-f8e8bbc992021514fec7"
+        ],
+        "assumptions": [
+          "auto-assumption-0ea193b09964a13727b3"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-0ea193b09964a13727b3",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-0109be7e98692221e7ec",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-output-daf43b40976ac4e616bd",
+          "auto-parameter-f8e8bbc992021514fec7",
+          "css19-real-weights",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "css19-coreness-congest-budget",
+      "problem": "Vertex coreness",
+      "variant": "Weighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "2n^(1/T)",
+      "rounds": "T",
+      "roundClass": "other",
+      "parameters": "T is a positive integer.",
+      "assumptions": "Vertices know their incident edge weights and neighbors. The size bound used by the algorithm is n or a supplied upper bound.",
+      "paperId": "chan-sozio-sun-2019",
+      "theorem": "Theorem I.1 and Section II",
+      "summary": "Each vertex updates the largest peeling threshold at which it survives, using the values sent by its neighbors. Its estimate is an upper bound on its coreness.",
+      "verification": "primary",
+      "sourceUrl": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=2",
+      "year": 2019,
+      "algorithm": "Each vertex updates the largest peeling threshold at which it survives, using the values sent by its neighbors. Its estimate is an upper bound on its coreness.",
+      "problemScope": {
+        "node": "coreness"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "2n^(1/T)",
+      "roundsDisplay": "T",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "T",
+        "tex": "T",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=2",
+            "title": "Distributed Approximate k-Core Decomposition and Min-Max Edge Orientation: Breaking the Diameter Barrier",
+            "location": "Theorem I.1 and Section II"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "css19-integer-weights",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "T",
+          "description": "Number of rounds of the elimination procedure",
+          "tex": "T"
+        },
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "css19-integer-weights"
+        ],
+        "parameters": [
+          "auto-parameter-8f5c46ca514a6c944673"
+        ],
+        "assumptions": [
+          "auto-assumption-0ea193b09964a13727b3"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-0ea193b09964a13727b3",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-daf43b40976ac4e616bd",
+          "auto-parameter-8f5c46ca514a6c944673",
+          "css19-integer-weights",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "css19-coreness-congest-accuracy",
+      "problem": "Vertex coreness",
+      "variant": "Weighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "2(1 + ε)",
+      "rounds": "⌈log_(1+ε) n⌉",
+      "roundClass": "logarithmic",
+      "parameters": "For any ε > 0. Using an upper bound on n in the round formula suffices.",
+      "assumptions": "Vertices know their incident edge weights and neighbors. The size bound used by the algorithm is n or a supplied upper bound.",
+      "paperId": "chan-sozio-sun-2019",
+      "theorem": "Theorem I.1 and Section II",
+      "summary": "Each vertex updates the largest peeling threshold at which it survives, using the values sent by its neighbors. Its estimate is an upper bound on its coreness.",
+      "verification": "primary",
+      "sourceUrl": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=2",
+      "year": 2019,
+      "algorithm": "Each vertex updates the largest peeling threshold at which it survives, using the values sent by its neighbors. Its estimate is an upper bound on its coreness.",
+      "problemScope": {
+        "node": "coreness"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "2(1 + ε)",
+      "roundsDisplay": "⌈log_(1+ε) n⌉",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "⌈log_(1+ε) n⌉",
+        "tex": "\\lceil\\log_{1+\\varepsilon}n\\rceil",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=2",
+            "title": "Distributed Approximate k-Core Decomposition and Min-Max Edge Orientation: Breaking the Diameter Barrier",
+            "location": "Theorem I.1 and Section II"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "css19-integer-weights",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "css19-integer-weights"
+        ],
+        "parameters": [
+          "auto-parameter-f8e8bbc992021514fec7"
+        ],
+        "assumptions": [
+          "auto-assumption-0ea193b09964a13727b3"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-0ea193b09964a13727b3",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-daf43b40976ac4e616bd",
+          "auto-parameter-f8e8bbc992021514fec7",
+          "css19-integer-weights",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "css19-orientation-local-budget",
+      "problem": "Min-max edge orientation",
+      "variant": "Weighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "LOCAL",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "2n^(1/T)",
+      "rounds": "T",
+      "roundClass": "other",
+      "parameters": "T is a positive integer.",
+      "assumptions": "Vertices know their incident edge weights and neighbors. The size bound used by the algorithm is n or a supplied upper bound.",
+      "paperId": "chan-sozio-sun-2019",
+      "theorem": "Theorem I.2 and Section II",
+      "summary": "During peeling, each vertex keeps track of incoming edges to construct an orientation.",
+      "verification": "primary",
+      "sourceUrl": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=3",
+      "year": 2019,
+      "algorithm": "During peeling, each vertex keeps track of incoming edges to construct an orientation.",
+      "problemScope": {
+        "node": "min-max-orientation"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "2n^(1/T)",
+      "roundsDisplay": "T",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "T",
+        "tex": "T",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=3",
+            "title": "Distributed Approximate k-Core Decomposition and Min-Max Edge Orientation: Breaking the Diameter Barrier",
+            "location": "Theorem I.2 and Section II"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "css19-real-weights",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "T",
+          "description": "Number of rounds of the elimination procedure",
+          "tex": "T"
+        },
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "css19-real-weights"
+        ],
+        "parameters": [
+          "auto-parameter-8f5c46ca514a6c944673"
+        ],
+        "assumptions": [
+          "auto-assumption-0ea193b09964a13727b3"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-0ea193b09964a13727b3",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-0109be7e98692221e7ec",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-output-9de2ab05011b9f95f062",
+          "auto-parameter-8f5c46ca514a6c944673",
+          "css19-real-weights",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "css19-orientation-local-accuracy",
+      "problem": "Min-max edge orientation",
+      "variant": "Weighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "LOCAL",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "2(1 + ε)",
+      "rounds": "⌈log_(1+ε) n⌉",
+      "roundClass": "logarithmic",
+      "parameters": "For any ε > 0. Using an upper bound on n in the round formula suffices.",
+      "assumptions": "Vertices know their incident edge weights and neighbors. The size bound used by the algorithm is n or a supplied upper bound.",
+      "paperId": "chan-sozio-sun-2019",
+      "theorem": "Theorem I.2 and Section II",
+      "summary": "During peeling, each vertex keeps track of incoming edges to construct an orientation.",
+      "verification": "primary",
+      "sourceUrl": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=3",
+      "year": 2019,
+      "algorithm": "During peeling, each vertex keeps track of incoming edges to construct an orientation.",
+      "problemScope": {
+        "node": "min-max-orientation"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "2(1 + ε)",
+      "roundsDisplay": "⌈log_(1+ε) n⌉",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "⌈log_(1+ε) n⌉",
+        "tex": "\\lceil\\log_{1+\\varepsilon}n\\rceil",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=3",
+            "title": "Distributed Approximate k-Core Decomposition and Min-Max Edge Orientation: Breaking the Diameter Barrier",
+            "location": "Theorem I.2 and Section II"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "css19-real-weights",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "css19-real-weights"
+        ],
+        "parameters": [
+          "auto-parameter-f8e8bbc992021514fec7"
+        ],
+        "assumptions": [
+          "auto-assumption-0ea193b09964a13727b3"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-0ea193b09964a13727b3",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-0109be7e98692221e7ec",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-output-9de2ab05011b9f95f062",
+          "auto-parameter-f8e8bbc992021514fec7",
+          "css19-real-weights",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "css19-orientation-congest-budget",
+      "problem": "Min-max edge orientation",
+      "variant": "Weighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "2n^(1/T)",
+      "rounds": "T",
+      "roundClass": "other",
+      "parameters": "T is a positive integer.",
+      "assumptions": "Vertices know their incident edge weights and neighbors. The size bound used by the algorithm is n or a supplied upper bound.",
+      "paperId": "chan-sozio-sun-2019",
+      "theorem": "Theorem I.2 and Section II",
+      "summary": "During peeling, each vertex keeps track of incoming edges to construct an orientation.",
+      "verification": "primary",
+      "sourceUrl": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=3",
+      "year": 2019,
+      "algorithm": "During peeling, each vertex keeps track of incoming edges to construct an orientation.",
+      "problemScope": {
+        "node": "min-max-orientation"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "2n^(1/T)",
+      "roundsDisplay": "T",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "T",
+        "tex": "T",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=3",
+            "title": "Distributed Approximate k-Core Decomposition and Min-Max Edge Orientation: Breaking the Diameter Barrier",
+            "location": "Theorem I.2 and Section II"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "css19-integer-weights",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "T",
+          "description": "Number of rounds of the elimination procedure",
+          "tex": "T"
+        },
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "css19-integer-weights"
+        ],
+        "parameters": [
+          "auto-parameter-8f5c46ca514a6c944673"
+        ],
+        "assumptions": [
+          "auto-assumption-0ea193b09964a13727b3"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-0ea193b09964a13727b3",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-9de2ab05011b9f95f062",
+          "auto-parameter-8f5c46ca514a6c944673",
+          "css19-integer-weights",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "css19-orientation-congest-accuracy",
+      "problem": "Min-max edge orientation",
+      "variant": "Weighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "2(1 + ε)",
+      "rounds": "⌈log_(1+ε) n⌉",
+      "roundClass": "logarithmic",
+      "parameters": "For any ε > 0. Using an upper bound on n in the round formula suffices.",
+      "assumptions": "Vertices know their incident edge weights and neighbors. The size bound used by the algorithm is n or a supplied upper bound.",
+      "paperId": "chan-sozio-sun-2019",
+      "theorem": "Theorem I.2 and Section II",
+      "summary": "During peeling, each vertex keeps track of incoming edges to construct an orientation.",
+      "verification": "primary",
+      "sourceUrl": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=3",
+      "year": 2019,
+      "algorithm": "During peeling, each vertex keeps track of incoming edges to construct an orientation.",
+      "problemScope": {
+        "node": "min-max-orientation"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "2(1 + ε)",
+      "roundsDisplay": "⌈log_(1+ε) n⌉",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "⌈log_(1+ε) n⌉",
+        "tex": "\\lceil\\log_{1+\\varepsilon}n\\rceil",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=3",
+            "title": "Distributed Approximate k-Core Decomposition and Min-Max Edge Orientation: Breaking the Diameter Barrier",
+            "location": "Theorem I.2 and Section II"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "css19-integer-weights",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "css19-integer-weights"
+        ],
+        "parameters": [
+          "auto-parameter-f8e8bbc992021514fec7"
+        ],
+        "assumptions": [
+          "auto-assumption-0ea193b09964a13727b3"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-0ea193b09964a13727b3",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-9de2ab05011b9f95f062",
+          "auto-parameter-f8e8bbc992021514fec7",
+          "css19-integer-weights",
+          "weights-weighted"
         ]
       }
     },
@@ -33496,13 +35415,13 @@
       "approximation": "O(log Δ) in expectation",
       "rounds": "O(log² Δ) total; O(log Δ) awake",
       "roundClass": "degree",
-      "parameters": "Δ is maximum degree.",
-      "assumptions": "Sleeping CONGEST: a sleeping node cannot compute, send, or receive. Awake bound is per node.",
+      "parameters": "The paper uses the maximum closed-neighborhood size, one plus the maximum degree. Degrees at most one can be handled directly.",
+      "assumptions": "Vertices initially know n and the maximum degree. An awake vertex has access to the current round number.",
       "paperId": "gen-jpp26",
-      "theorem": "Abstract",
+      "theorem": "Theorem 1",
       "summary": "Elapsed rounds and awake complexity are separate resources.",
       "verification": "primary",
-      "sourceUrl": "https://arxiv.org/abs/2608.19096",
+      "sourceUrl": "https://arxiv.org/html/2608.19096v2#Thmtheorem1",
       "year": 2026,
       "problemScope": {
         "node": "dominating-set"
@@ -33520,9 +35439,9 @@
         "explanation": "",
         "evidence": [
           {
-            "url": "https://arxiv.org/abs/2608.19096",
+            "url": "https://arxiv.org/html/2608.19096v2#Thmtheorem1",
             "title": "Approximating Minimum Dominating Set with Few Awake Rounds",
-            "location": "Abstract"
+            "location": "Theorem 1"
           }
         ],
         "parameters": [],
@@ -33534,8 +35453,13 @@
       "constantApproximation": false,
       "parameterDefinitions": [
         {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
           "symbol": "Δ",
-          "description": "Maximum degree of the input graph",
+          "description": "Maximum degree",
           "tex": "\\Delta"
         }
       ],
@@ -33545,19 +35469,19 @@
           "weights-unweighted"
         ],
         "parameters": [
-          "auto-parameter-086b33ba1d8d93f63191"
+          "auto-parameter-b5b5700939ef0c0562fa"
         ],
         "assumptions": [
-          "auto-assumption-cd9841afbab6ff0511ce"
+          "auto-assumption-8c82189816fb648055a3"
         ],
         "detail": [],
         "covered": [
-          "auto-assumption-cd9841afbab6ff0511ce",
+          "auto-assumption-8c82189816fb648055a3",
           "auto-graph-a3136e606c6eb1327041",
           "auto-model-8c23ea8df7a704e9d465",
           "auto-model-a7eb1105eb53acec3508",
           "auto-output-b321139eea50286d2951",
-          "auto-parameter-086b33ba1d8d93f63191",
+          "auto-parameter-b5b5700939ef0c0562fa",
           "model-sleeping-congest",
           "weights-unweighted"
         ]
@@ -37239,6 +39163,1849 @@
           "auto-output-ab712eb7289cb4e80614",
           "auto-parameter-78972c734af3d5cde3e5",
           "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "gen-jpp26-awake-basic",
+      "problem": "Dominating set",
+      "variant": "Unweighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "upper",
+      "approximation": "O(α(L + log_α log n)) in expectation",
+      "rounds": "O(L(log d + log log n)) total; O(L log log n) awake",
+      "roundClass": "polylog",
+      "parameters": "d = Δ + 1 and L = log_α d. The parameter satisfies 1 < α ≤ min{d, log n}.",
+      "assumptions": "Vertices know n and the maximum closed-neighborhood size d. A vertex can read the current round number when it wakes.",
+      "paperId": "gen-jpp26",
+      "theorem": "Theorem 15 · arXiv v2",
+      "summary": "Candidates sample their wake times. A two-phase schedule controls how often each vertex must receive an update.",
+      "verification": "primary",
+      "sourceUrl": "https://arxiv.org/html/2608.19096v2#Thmtheorem15",
+      "year": 2026,
+      "algorithm": "Candidates sample their wake times. A two-phase schedule controls how often each vertex must receive an update.",
+      "sleeping": true,
+      "problemScope": {
+        "node": "dominating-set"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "O(α(L + log_α log n)) in expectation",
+      "roundsDisplay": "O(L(log d + log log n)) total; O(L log log n) awake",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O(L(log d + log log n)) total; O(L log log n) awake",
+        "tex": "O(L(\\log d+\\log\\log n))\\text{ total};\\quad O(L\\log\\log n)\\text{ awake}",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/html/2608.19096v2#Thmtheorem15",
+            "title": "Approximating Minimum Dominating Set with Few Awake Rounds",
+            "location": "Theorem 15 · arXiv v2"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-unweighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "L",
+          "description": "Logarithm of d to base α",
+          "tex": "L"
+        },
+        {
+          "symbol": "d",
+          "description": "Maximum closed-neighborhood size, one plus the maximum degree",
+          "tex": "d"
+        },
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "Δ",
+          "description": "Maximum degree",
+          "tex": "\\Delta"
+        },
+        {
+          "symbol": "α",
+          "description": "Parameter trading approximation quality for awake complexity",
+          "tex": "\\alpha"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-unweighted"
+        ],
+        "parameters": [
+          "auto-parameter-1a362311a5df0e6b7b9e"
+        ],
+        "assumptions": [
+          "auto-assumption-f44edfd77083a7963bed"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-f44edfd77083a7963bed",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-b321139eea50286d2951",
+          "auto-parameter-1a362311a5df0e6b7b9e",
+          "model-sleeping-congest",
+          "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "gen-jpp26-awake-large-degree",
+      "problem": "Dominating set",
+      "variant": "Unweighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "upper",
+      "approximation": "O(αL) in expectation",
+      "rounds": "O(L log d) total; O(L log log n / log log d + log log d) awake",
+      "roundClass": "degree",
+      "parameters": "d = Δ + 1 and L = log_α d. The parameter satisfies 1 < α ≤ min{d, log n}.",
+      "assumptions": "Vertices know n and the maximum closed-neighborhood size d. A vertex can read the current round number when it wakes.",
+      "paperId": "gen-jpp26",
+      "theorem": "Theorem 15 (first refinement) · arXiv v2",
+      "summary": "Candidates sample their wake times. A two-phase schedule controls how often each vertex must receive an update.",
+      "verification": "primary",
+      "sourceUrl": "https://arxiv.org/html/2608.19096v2#Thmtheorem15",
+      "year": 2026,
+      "algorithm": "Candidates sample their wake times. A two-phase schedule controls how often each vertex must receive an update.",
+      "sleeping": true,
+      "problemScope": {
+        "node": "dominating-set"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "O(αL) in expectation",
+      "roundsDisplay": "O(L log d) total; O(L log log n / log log d + log log d) awake",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O(L log d) total; O(L log log n / log log d + log log d) awake",
+        "tex": "O(L\\log d)\\text{ total};\\quad O(L\\frac{\\log\\log n}{\\log\\log d}+\\log\\log d)\\text{ awake}",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/html/2608.19096v2#Thmtheorem15",
+            "title": "Approximating Minimum Dominating Set with Few Awake Rounds",
+            "location": "Theorem 15 (first refinement) · arXiv v2"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-unweighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "L",
+          "description": "Logarithm of d to base α",
+          "tex": "L"
+        },
+        {
+          "symbol": "d",
+          "description": "Maximum closed-neighborhood size, one plus the maximum degree",
+          "tex": "d"
+        },
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "Δ",
+          "description": "Maximum degree",
+          "tex": "\\Delta"
+        },
+        {
+          "symbol": "α",
+          "description": "Parameter trading approximation quality for awake complexity",
+          "tex": "\\alpha"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-unweighted",
+          "jpp-large-degree"
+        ],
+        "parameters": [
+          "auto-parameter-1a362311a5df0e6b7b9e"
+        ],
+        "assumptions": [
+          "auto-assumption-f44edfd77083a7963bed"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-f44edfd77083a7963bed",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-b321139eea50286d2951",
+          "auto-parameter-1a362311a5df0e6b7b9e",
+          "jpp-large-degree",
+          "model-sleeping-congest",
+          "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "gen-jpp26-awake-polynomial-log-degree",
+      "problem": "Dominating set",
+      "variant": "Unweighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "upper",
+      "approximation": "O(αL) in expectation",
+      "rounds": "O(L log d) total; O(L + log log d) awake",
+      "roundClass": "degree",
+      "parameters": "d = Δ + 1 and L = log_α d. The parameter satisfies 1 < α ≤ min{d, log n}. Fix 0 < c < 1.",
+      "assumptions": "Vertices know n and the maximum closed-neighborhood size d. A vertex can read the current round number when it wakes.",
+      "paperId": "gen-jpp26",
+      "theorem": "Theorem 15 (second refinement) · arXiv v2",
+      "summary": "Candidates sample their wake times. A two-phase schedule controls how often each vertex must receive an update.",
+      "verification": "primary",
+      "sourceUrl": "https://arxiv.org/html/2608.19096v2#Thmtheorem15",
+      "year": 2026,
+      "algorithm": "Candidates sample their wake times. A two-phase schedule controls how often each vertex must receive an update.",
+      "sleeping": true,
+      "problemScope": {
+        "node": "dominating-set"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "O(αL) in expectation",
+      "roundsDisplay": "O(L log d) total; O(L + log log d) awake",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O(L log d) total; O(L + log log d) awake",
+        "tex": "O(L\\log d)\\text{ total};\\quad O(L+\\log\\log d)\\text{ awake}",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/html/2608.19096v2#Thmtheorem15",
+            "title": "Approximating Minimum Dominating Set with Few Awake Rounds",
+            "location": "Theorem 15 (second refinement) · arXiv v2"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-unweighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "L",
+          "description": "Logarithm of d to base α",
+          "tex": "L"
+        },
+        {
+          "symbol": "c",
+          "description": "Fixed exponent in the degree assumption, strictly between zero and one",
+          "tex": "c"
+        },
+        {
+          "symbol": "d",
+          "description": "Maximum closed-neighborhood size, one plus the maximum degree",
+          "tex": "d"
+        },
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "Δ",
+          "description": "Maximum degree",
+          "tex": "\\Delta"
+        },
+        {
+          "symbol": "α",
+          "description": "Parameter trading approximation quality for awake complexity",
+          "tex": "\\alpha"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-unweighted",
+          "jpp-power-degree"
+        ],
+        "parameters": [
+          "auto-parameter-15fa390d7fa44bf58721"
+        ],
+        "assumptions": [
+          "auto-assumption-f44edfd77083a7963bed"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-f44edfd77083a7963bed",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-b321139eea50286d2951",
+          "auto-parameter-15fa390d7fa44bf58721",
+          "jpp-power-degree",
+          "model-sleeping-congest",
+          "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "gen-jpp26-base",
+      "problem": "Dominating set",
+      "variant": "Unweighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "upper",
+      "approximation": "O(pq log_p(Δ + 1)) in expectation",
+      "rounds": "O(log_p(Δ + 1) · log_q(Δ + 1))",
+      "roundClass": "degree",
+      "parameters": "1 < p, q ≤ Δ + 1. The paper writes Δ for the maximum closed-neighborhood size.",
+      "assumptions": "Vertices initially know n and the maximum degree.",
+      "paperId": "gen-jpp26",
+      "theorem": "Theorem 3",
+      "summary": "Within each stage the algorithm samples candidate vertices and reduces the threshold for the number of undominated neighbors.",
+      "verification": "primary",
+      "sourceUrl": "https://arxiv.org/html/2608.19096v2#Thmtheorem3",
+      "year": 2026,
+      "algorithm": "Within each stage the algorithm samples candidate vertices and reduces the threshold for the number of undominated neighbors.",
+      "problemScope": {
+        "node": "dominating-set"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "O(pq log_p(Δ + 1)) in expectation",
+      "roundsDisplay": "O(log_p(Δ + 1) · log_q(Δ + 1))",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O(log_p(Δ + 1) · log_q(Δ + 1))",
+        "tex": "O(\\log_p(\\Delta+1)\\cdot\\log_q(\\Delta+1))",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/html/2608.19096v2#Thmtheorem3",
+            "title": "Approximating Minimum Dominating Set with Few Awake Rounds",
+            "location": "Theorem 3"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-unweighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices in the communication network",
+          "tex": "n"
+        },
+        {
+          "symbol": "p",
+          "description": "Base of the degree thresholds across stages",
+          "tex": "p"
+        },
+        {
+          "symbol": "q",
+          "description": "Base governing the number of iterations per stage",
+          "tex": "q"
+        },
+        {
+          "symbol": "Δ",
+          "description": "Maximum degree",
+          "tex": "\\Delta"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-unweighted"
+        ],
+        "parameters": [
+          "auto-parameter-a3fdc2a7c75bd4f060a2"
+        ],
+        "assumptions": [
+          "auto-assumption-2de0efc29aa96a0424db"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-2de0efc29aa96a0424db",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-b321139eea50286d2951",
+          "auto-parameter-a3fdc2a7c75bd4f060a2",
+          "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "gp22-matching",
+      "problem": "Maximum matching",
+      "variant": "Unweighted",
+      "objective": "max",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "upper",
+      "approximation": "1/(1 + ε) in expectation",
+      "rounds": "O_ε(log n) total; f(ε) awake on average",
+      "roundClass": "logarithmic",
+      "parameters": "Fix a constant ε > 0. The hidden constants can depend on ε.",
+      "assumptions": "Both round bounds hold with high probability. The awake bound is the average over all vertices of the number of rounds each is awake.",
+      "paperId": "ghaffari-portmann-2022",
+      "theorem": "Theorem 1.2 and the probability guarantees immediately following it",
+      "summary": "Round a fractional matching and use augmenting paths to improve the integral matching.",
+      "verification": "primary",
+      "sourceUrl": "https://arxiv.org/pdf/2305.06120#page=4",
+      "year": 2022,
+      "algorithm": "Round a fractional matching and use augmenting paths to improve the integral matching.",
+      "sleeping": true,
+      "problemScope": {
+        "node": "maximum-matching"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "1/(1 + ε) in expectation",
+      "roundsDisplay": "O_ε(log n) total; f(ε) awake on average",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O_ε(log n) total; f(ε) awake on average",
+        "tex": "O_{\\varepsilon}(\\log n)\\text{ total};\\quad f(\\varepsilon)\\text{ awake on average}",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/pdf/2305.06120#page=4",
+            "title": "Average Awake Complexity of MIS and Matching",
+            "location": "Theorem 1.2 and the probability guarantees immediately following it"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-unweighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-unweighted"
+        ],
+        "parameters": [
+          "auto-parameter-87def1de282a86a00f6f"
+        ],
+        "assumptions": [
+          "auto-assumption-b8f113839cea150ce728"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-b8f113839cea150ce728",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-d95ef193bcfe270b3957",
+          "auto-parameter-87def1de282a86a00f6f",
+          "model-sleeping-congest",
+          "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "gp22-cover",
+      "problem": "Vertex cover",
+      "variant": "Unweighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "upper",
+      "approximation": "2 + ε in expectation",
+      "rounds": "O_ε(log n) total; f(ε) awake on average",
+      "roundClass": "logarithmic",
+      "parameters": "Fix a constant ε > 0. The hidden constants can depend on ε.",
+      "assumptions": "Both round bounds hold with high probability. The awake bound is the average over all vertices of the number of rounds each is awake.",
+      "paperId": "ghaffari-portmann-2022",
+      "theorem": "Theorem 1.2 and the probability guarantees immediately following it",
+      "summary": "A distributed fractional matching procedure identifies vertices for the cover.",
+      "verification": "primary",
+      "sourceUrl": "https://arxiv.org/pdf/2305.06120#page=4",
+      "year": 2022,
+      "algorithm": "A distributed fractional matching procedure identifies vertices for the cover.",
+      "sleeping": true,
+      "problemScope": {
+        "node": "vertex-cover"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "2 + ε in expectation",
+      "roundsDisplay": "O_ε(log n) total; f(ε) awake on average",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O_ε(log n) total; f(ε) awake on average",
+        "tex": "O_{\\varepsilon}(\\log n)\\text{ total};\\quad f(\\varepsilon)\\text{ awake on average}",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/pdf/2305.06120#page=4",
+            "title": "Average Awake Complexity of MIS and Matching",
+            "location": "Theorem 1.2 and the probability guarantees immediately following it"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-unweighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-unweighted"
+        ],
+        "parameters": [
+          "auto-parameter-87def1de282a86a00f6f"
+        ],
+        "assumptions": [
+          "auto-assumption-b8f113839cea150ce728"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-b8f113839cea150ce728",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-7f07455ff69b3b347e9b",
+          "auto-parameter-87def1de282a86a00f6f",
+          "model-sleeping-congest",
+          "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "ks18-k-cut",
+      "problem": "Maximum k-cut",
+      "variant": "Weighted",
+      "objective": "max",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "1 − 1/k − ε",
+      "rounds": "O(log* n)",
+      "roundClass": "logstar",
+      "parameters": "Fix k ≥ 2 and 0 < ε < 1 − 1/k.",
+      "assumptions": "Each edge has a positive weight known to its endpoints.",
+      "paperId": "kawarabayashi-schwartzman-2018",
+      "theorem": "Theorem 9",
+      "summary": "Process the colors of a weighted defective coloring in order and assign each vertex a part by conditional expectation.",
+      "verification": "primary",
+      "sourceUrl": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol121-disc2018/LIPIcs.DISC.2018.35/LIPIcs.DISC.2018.35.pdf#page=15",
+      "year": 2018,
+      "algorithm": "Process the colors of a weighted defective coloring in order and assign each vertex a part by conditional expectation.",
+      "problemScope": {
+        "node": "maximum-k-cut"
+      },
+      "problemParameter": "k",
+      "problemParameterName": "number of parts",
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "1 − 1/k − ε",
+      "roundsDisplay": "O(log* n)",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O(log* n)",
+        "tex": "O(\\log^* n)",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol121-disc2018/LIPIcs.DISC.2018.35/LIPIcs.DISC.2018.35.pdf#page=15",
+            "title": "Adapting Local Sequential Algorithms to the Distributed Setting",
+            "location": "Theorem 9"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-weighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "k",
+          "description": "Number of parts in the cut",
+          "tex": "k"
+        },
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-weighted"
+        ],
+        "parameters": [
+          "auto-parameter-2030c6631468a18194f4"
+        ],
+        "assumptions": [
+          "auto-assumption-29bde28652ecce564f5d"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-29bde28652ecce564f5d",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-82f376ef0c1844fd0434",
+          "auto-parameter-2030c6631468a18194f4",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "ks18-dicut-det",
+      "problem": "Maximum directed cut",
+      "variant": "Weighted",
+      "objective": "max",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "1/3 − ε",
+      "rounds": "O(log* n)",
+      "roundClass": "logstar",
+      "parameters": "Fix 0 < ε < 1/3.",
+      "assumptions": "Each endpoint knows the direction and weight of its incident arcs. Communication on the underlying graph is bidirectional.",
+      "paperId": "kawarabayashi-schwartzman-2018",
+      "theorem": "Theorem 10",
+      "summary": "Discard monochromatic arcs of a defective coloring, then process the color classes in order.",
+      "verification": "primary",
+      "sourceUrl": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol121-disc2018/LIPIcs.DISC.2018.35/LIPIcs.DISC.2018.35.pdf#page=15",
+      "year": 2018,
+      "algorithm": "Discard monochromatic arcs of a defective coloring, then process the color classes in order.",
+      "problemScope": {
+        "node": "maximum-directed-cut"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "1/3 − ε",
+      "roundsDisplay": "O(log* n)",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O(log* n)",
+        "tex": "O(\\log^* n)",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol121-disc2018/LIPIcs.DISC.2018.35/LIPIcs.DISC.2018.35.pdf#page=15",
+            "title": "Adapting Local Sequential Algorithms to the Distributed Setting",
+            "location": "Theorem 10"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-weighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-weighted"
+        ],
+        "parameters": [
+          "auto-parameter-154d2f09cf673170a04a"
+        ],
+        "assumptions": [
+          "auto-assumption-f5ea33da15e1638fa9db"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-f5ea33da15e1638fa9db",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-852674cbd8bb9cb5d8e3",
+          "auto-parameter-154d2f09cf673170a04a",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "ks18-dicut-rand",
+      "problem": "Maximum directed cut",
+      "variant": "Weighted",
+      "objective": "max",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "upper",
+      "approximation": "1/2 − ε in expectation",
+      "rounds": "O(1/ε)",
+      "roundClass": "parameter",
+      "parameters": "0 < ε < 1/2.",
+      "assumptions": "Each endpoint knows the direction and weight of its incident arcs. Communication on the underlying graph is bidirectional.",
+      "paperId": "kawarabayashi-schwartzman-2018",
+      "theorem": "Theorem 11",
+      "summary": "Choose random colors, discard monochromatic arcs, and run randomized submodular maximization on the remaining arcs.",
+      "verification": "primary",
+      "sourceUrl": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol121-disc2018/LIPIcs.DISC.2018.35/LIPIcs.DISC.2018.35.pdf#page=15",
+      "year": 2018,
+      "algorithm": "Choose random colors, discard monochromatic arcs, and run randomized submodular maximization on the remaining arcs.",
+      "problemScope": {
+        "node": "maximum-directed-cut"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "1/2 − ε in expectation",
+      "roundsDisplay": "O(1/ε)",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O(1/ε)",
+        "tex": "O(1/\\varepsilon)",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol121-disc2018/LIPIcs.DISC.2018.35/LIPIcs.DISC.2018.35.pdf#page=15",
+            "title": "Adapting Local Sequential Algorithms to the Distributed Setting",
+            "location": "Theorem 11"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-weighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-weighted"
+        ],
+        "parameters": [
+          "auto-parameter-154df5a2f3f02b9a0420"
+        ],
+        "assumptions": [
+          "auto-assumption-f5ea33da15e1638fa9db"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-f5ea33da15e1638fa9db",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-852674cbd8bb9cb5d8e3",
+          "auto-parameter-154df5a2f3f02b9a0420",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "ks18-agreements",
+      "problem": "Correlation clustering (max-agree)",
+      "variant": "Weighted",
+      "objective": "max",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "1/2 − ε",
+      "rounds": "O(log* n)",
+      "roundClass": "logstar",
+      "parameters": "Fix 0 < ε < 1/2.",
+      "assumptions": "Edges have a sign and a positive weight. The optimum may use any number of clusters.",
+      "paperId": "kawarabayashi-schwartzman-2018",
+      "theorem": "Theorem 12",
+      "summary": "The algorithm constructs two clusters and derandomizes the assignment using a defective coloring.",
+      "verification": "primary",
+      "sourceUrl": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol121-disc2018/LIPIcs.DISC.2018.35/LIPIcs.DISC.2018.35.pdf#page=16",
+      "year": 2018,
+      "algorithm": "The algorithm constructs two clusters and derandomizes the assignment using a defective coloring.",
+      "problemScope": {
+        "node": "correlation-clustering"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "1/2 − ε",
+      "roundsDisplay": "O(log* n)",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O(log* n)",
+        "tex": "O(\\log^* n)",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol121-disc2018/LIPIcs.DISC.2018.35/LIPIcs.DISC.2018.35.pdf#page=16",
+            "title": "Adapting Local Sequential Algorithms to the Distributed Setting",
+            "location": "Theorem 12"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-weighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-weighted"
+        ],
+        "parameters": [
+          "auto-parameter-7fb84940f52f224017b9"
+        ],
+        "assumptions": [
+          "auto-assumption-feaeafea6eef6487e0b6"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-feaeafea6eef6487e0b6",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-5ba07d0ca0f8aaebca2a",
+          "auto-parameter-7fb84940f52f224017b9",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "ks18-max-2-sat",
+      "problem": "Maximum 2-SAT",
+      "variant": "Weighted",
+      "objective": "max",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "upper",
+      "approximation": "3/4 − ε in expectation",
+      "rounds": "O(1/ε)",
+      "roundClass": "parameter",
+      "parameters": "0 < ε < 3/4.",
+      "assumptions": "Each vertex represents a variable and knows its clauses and their weights. Variables in a common clause can communicate directly.",
+      "paperId": "kawarabayashi-schwartzman-2018",
+      "theorem": "Table 1 and Theorem 18 (full version)",
+      "summary": "Randomly color the variables and process color classes to assign their truth values.",
+      "verification": "primary",
+      "sourceUrl": "https://arxiv.org/pdf/1711.10155v3#page=22",
+      "year": 2018,
+      "algorithm": "Randomly color the variables and process color classes to assign their truth values.",
+      "problemScope": {
+        "node": "maximum-2-sat"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "3/4 − ε in expectation",
+      "roundsDisplay": "O(1/ε)",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O(1/ε)",
+        "tex": "O(1/\\varepsilon)",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/pdf/1711.10155v3#page=22",
+            "title": "Adapting Local Sequential Algorithms to the Distributed Setting",
+            "location": "Table 1 and Theorem 18 (full version)"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-weighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-weighted"
+        ],
+        "parameters": [
+          "auto-parameter-50df8dfbe177d698274e"
+        ],
+        "assumptions": [
+          "auto-assumption-01fea3ec5e4ce772f7b7"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-01fea3ec5e4ce772f7b7",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-733b393851dbe6180cea",
+          "auto-parameter-50df8dfbe177d698274e",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "blin26-log-diameter",
+      "problem": "Graph degeneracy",
+      "variant": "Unweighted",
+      "objective": "min",
+      "graphClass": "Diameter O(log n)",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "lower",
+      "approximation": "2 − ε",
+      "rounds": "Ω(√n / log n)",
+      "roundClass": "other",
+      "parameters": "Fix 0 < ε < 1 independently of n.",
+      "assumptions": "Every vertex must output an upper estimate of the graph degeneracy. The algorithm must succeed with probability at least 2/3.",
+      "paperId": "blin-et-al-2026-degeneracy",
+      "theorem": "Corollary 2 of Theorem 3.3",
+      "summary": "A reduction from set disjointness gives graphs whose degeneracies a factor-(2 − ε) estimate must distinguish.",
+      "verification": "primary",
+      "sourceUrl": "https://arxiv.org/html/2611.21511v1#Thmcorollary2",
+      "year": 2026,
+      "proofSketch": "A reduction from set disjointness gives graphs whose degeneracies a factor-(2 − ε) estimate must distinguish.",
+      "problemScope": {
+        "node": "graph-degeneracy"
+      },
+      "graphScope": {
+        "node": "logarithmic-diameter"
+      },
+      "approximationDisplay": "2 − ε",
+      "roundsDisplay": "Ω(√n / log n)",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "Ω(√n / log n)",
+        "tex": "\\Omega(\\sqrt{n}/\\log n)",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/html/2611.21511v1#Thmcorollary2",
+            "title": "Lower Bounds for the Distributed Computation of Degeneracy and k-Core",
+            "location": "Corollary 2 of Theorem 3.3"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-unweighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-df2426f2ab0325584544",
+          "weights-unweighted"
+        ],
+        "parameters": [
+          "auto-parameter-03d9c97231a654739101"
+        ],
+        "assumptions": [
+          "auto-assumption-42562102d60d7e788fa6"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-42562102d60d7e788fa6",
+          "auto-graph-df2426f2ab0325584544",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-1d72c12c67569fdd4c74",
+          "auto-parameter-03d9c97231a654739101",
+          "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "blin26-constant-diameter",
+      "problem": "Graph degeneracy",
+      "variant": "Unweighted",
+      "objective": "min",
+      "graphClass": "Constant diameter",
+      "model": "CONGEST",
+      "randomization": "Randomized",
+      "bound": "lower",
+      "approximation": "2 − ε",
+      "rounds": "Ω((n / log n)^(1/3))",
+      "roundClass": "other",
+      "parameters": "Fix 0 < ε < 1 independently of n.",
+      "assumptions": "Every vertex must output an upper estimate of the graph degeneracy. The algorithm must succeed with probability at least 2/3.",
+      "paperId": "blin-et-al-2026-degeneracy",
+      "theorem": "Corollary 2 of Theorem 3.3",
+      "summary": "A reduction from set disjointness gives graphs whose degeneracies a factor-(2 − ε) estimate must distinguish.",
+      "verification": "primary",
+      "sourceUrl": "https://arxiv.org/html/2611.21511v1#Thmcorollary2",
+      "year": 2026,
+      "proofSketch": "A reduction from set disjointness gives graphs whose degeneracies a factor-(2 − ε) estimate must distinguish.",
+      "problemScope": {
+        "node": "graph-degeneracy"
+      },
+      "graphScope": {
+        "node": "constant-diameter"
+      },
+      "approximationDisplay": "2 − ε",
+      "roundsDisplay": "Ω((n / log n)^(1/3))",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "Ω((n / log n)^(1/3))",
+        "tex": "\\Omega((n/\\log n)^{1/3})",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/html/2611.21511v1#Thmcorollary2",
+            "title": "Lower Bounds for the Distributed Computation of Degeneracy and k-Core",
+            "location": "Corollary 2 of Theorem 3.3"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "weights-unweighted",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-06c4f0f833a08b81e922",
+          "weights-unweighted"
+        ],
+        "parameters": [
+          "auto-parameter-03d9c97231a654739101"
+        ],
+        "assumptions": [
+          "auto-assumption-42562102d60d7e788fa6"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-42562102d60d7e788fa6",
+          "auto-graph-06c4f0f833a08b81e922",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-1d72c12c67569fdd4c74",
+          "auto-parameter-03d9c97231a654739101",
+          "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "css19-coreness-local-budget",
+      "problem": "Vertex coreness",
+      "variant": "Weighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "LOCAL",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "2n^(1/T)",
+      "rounds": "T",
+      "roundClass": "other",
+      "parameters": "T is a positive integer.",
+      "assumptions": "Vertices know their incident edge weights and neighbors. The size bound used by the algorithm is n or a supplied upper bound.",
+      "paperId": "chan-sozio-sun-2019",
+      "theorem": "Theorem I.1 and Section II",
+      "summary": "Each vertex updates the largest peeling threshold at which it survives, using the values sent by its neighbors. Its estimate is an upper bound on its coreness.",
+      "verification": "primary",
+      "sourceUrl": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=2",
+      "year": 2019,
+      "algorithm": "Each vertex updates the largest peeling threshold at which it survives, using the values sent by its neighbors. Its estimate is an upper bound on its coreness.",
+      "problemScope": {
+        "node": "coreness"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "2n^(1/T)",
+      "roundsDisplay": "T",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "T",
+        "tex": "T",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=2",
+            "title": "Distributed Approximate k-Core Decomposition and Min-Max Edge Orientation: Breaking the Diameter Barrier",
+            "location": "Theorem I.1 and Section II"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "css19-real-weights",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "T",
+          "description": "Number of rounds of the elimination procedure",
+          "tex": "T"
+        },
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "css19-real-weights"
+        ],
+        "parameters": [
+          "auto-parameter-8f5c46ca514a6c944673"
+        ],
+        "assumptions": [
+          "auto-assumption-0ea193b09964a13727b3"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-0ea193b09964a13727b3",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-0109be7e98692221e7ec",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-output-daf43b40976ac4e616bd",
+          "auto-parameter-8f5c46ca514a6c944673",
+          "css19-real-weights",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "css19-coreness-local-accuracy",
+      "problem": "Vertex coreness",
+      "variant": "Weighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "LOCAL",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "2(1 + ε)",
+      "rounds": "⌈log_(1+ε) n⌉",
+      "roundClass": "logarithmic",
+      "parameters": "For any ε > 0. Using an upper bound on n in the round formula suffices.",
+      "assumptions": "Vertices know their incident edge weights and neighbors. The size bound used by the algorithm is n or a supplied upper bound.",
+      "paperId": "chan-sozio-sun-2019",
+      "theorem": "Theorem I.1 and Section II",
+      "summary": "Each vertex updates the largest peeling threshold at which it survives, using the values sent by its neighbors. Its estimate is an upper bound on its coreness.",
+      "verification": "primary",
+      "sourceUrl": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=2",
+      "year": 2019,
+      "algorithm": "Each vertex updates the largest peeling threshold at which it survives, using the values sent by its neighbors. Its estimate is an upper bound on its coreness.",
+      "problemScope": {
+        "node": "coreness"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "2(1 + ε)",
+      "roundsDisplay": "⌈log_(1+ε) n⌉",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "⌈log_(1+ε) n⌉",
+        "tex": "\\lceil\\log_{1+\\varepsilon}n\\rceil",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=2",
+            "title": "Distributed Approximate k-Core Decomposition and Min-Max Edge Orientation: Breaking the Diameter Barrier",
+            "location": "Theorem I.1 and Section II"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "css19-real-weights",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "css19-real-weights"
+        ],
+        "parameters": [
+          "auto-parameter-f8e8bbc992021514fec7"
+        ],
+        "assumptions": [
+          "auto-assumption-0ea193b09964a13727b3"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-0ea193b09964a13727b3",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-0109be7e98692221e7ec",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-output-daf43b40976ac4e616bd",
+          "auto-parameter-f8e8bbc992021514fec7",
+          "css19-real-weights",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "css19-coreness-congest-budget",
+      "problem": "Vertex coreness",
+      "variant": "Weighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "2n^(1/T)",
+      "rounds": "T",
+      "roundClass": "other",
+      "parameters": "T is a positive integer.",
+      "assumptions": "Vertices know their incident edge weights and neighbors. The size bound used by the algorithm is n or a supplied upper bound.",
+      "paperId": "chan-sozio-sun-2019",
+      "theorem": "Theorem I.1 and Section II",
+      "summary": "Each vertex updates the largest peeling threshold at which it survives, using the values sent by its neighbors. Its estimate is an upper bound on its coreness.",
+      "verification": "primary",
+      "sourceUrl": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=2",
+      "year": 2019,
+      "algorithm": "Each vertex updates the largest peeling threshold at which it survives, using the values sent by its neighbors. Its estimate is an upper bound on its coreness.",
+      "problemScope": {
+        "node": "coreness"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "2n^(1/T)",
+      "roundsDisplay": "T",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "T",
+        "tex": "T",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=2",
+            "title": "Distributed Approximate k-Core Decomposition and Min-Max Edge Orientation: Breaking the Diameter Barrier",
+            "location": "Theorem I.1 and Section II"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "css19-integer-weights",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "T",
+          "description": "Number of rounds of the elimination procedure",
+          "tex": "T"
+        },
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "css19-integer-weights"
+        ],
+        "parameters": [
+          "auto-parameter-8f5c46ca514a6c944673"
+        ],
+        "assumptions": [
+          "auto-assumption-0ea193b09964a13727b3"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-0ea193b09964a13727b3",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-daf43b40976ac4e616bd",
+          "auto-parameter-8f5c46ca514a6c944673",
+          "css19-integer-weights",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "css19-coreness-congest-accuracy",
+      "problem": "Vertex coreness",
+      "variant": "Weighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "2(1 + ε)",
+      "rounds": "⌈log_(1+ε) n⌉",
+      "roundClass": "logarithmic",
+      "parameters": "For any ε > 0. Using an upper bound on n in the round formula suffices.",
+      "assumptions": "Vertices know their incident edge weights and neighbors. The size bound used by the algorithm is n or a supplied upper bound.",
+      "paperId": "chan-sozio-sun-2019",
+      "theorem": "Theorem I.1 and Section II",
+      "summary": "Each vertex updates the largest peeling threshold at which it survives, using the values sent by its neighbors. Its estimate is an upper bound on its coreness.",
+      "verification": "primary",
+      "sourceUrl": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=2",
+      "year": 2019,
+      "algorithm": "Each vertex updates the largest peeling threshold at which it survives, using the values sent by its neighbors. Its estimate is an upper bound on its coreness.",
+      "problemScope": {
+        "node": "coreness"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "2(1 + ε)",
+      "roundsDisplay": "⌈log_(1+ε) n⌉",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "⌈log_(1+ε) n⌉",
+        "tex": "\\lceil\\log_{1+\\varepsilon}n\\rceil",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=2",
+            "title": "Distributed Approximate k-Core Decomposition and Min-Max Edge Orientation: Breaking the Diameter Barrier",
+            "location": "Theorem I.1 and Section II"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "css19-integer-weights",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "css19-integer-weights"
+        ],
+        "parameters": [
+          "auto-parameter-f8e8bbc992021514fec7"
+        ],
+        "assumptions": [
+          "auto-assumption-0ea193b09964a13727b3"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-0ea193b09964a13727b3",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-daf43b40976ac4e616bd",
+          "auto-parameter-f8e8bbc992021514fec7",
+          "css19-integer-weights",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "css19-orientation-local-budget",
+      "problem": "Min-max edge orientation",
+      "variant": "Weighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "LOCAL",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "2n^(1/T)",
+      "rounds": "T",
+      "roundClass": "other",
+      "parameters": "T is a positive integer.",
+      "assumptions": "Vertices know their incident edge weights and neighbors. The size bound used by the algorithm is n or a supplied upper bound.",
+      "paperId": "chan-sozio-sun-2019",
+      "theorem": "Theorem I.2 and Section II",
+      "summary": "During peeling, each vertex keeps track of incoming edges to construct an orientation.",
+      "verification": "primary",
+      "sourceUrl": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=3",
+      "year": 2019,
+      "algorithm": "During peeling, each vertex keeps track of incoming edges to construct an orientation.",
+      "problemScope": {
+        "node": "min-max-orientation"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "2n^(1/T)",
+      "roundsDisplay": "T",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "T",
+        "tex": "T",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=3",
+            "title": "Distributed Approximate k-Core Decomposition and Min-Max Edge Orientation: Breaking the Diameter Barrier",
+            "location": "Theorem I.2 and Section II"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "css19-real-weights",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "T",
+          "description": "Number of rounds of the elimination procedure",
+          "tex": "T"
+        },
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "css19-real-weights"
+        ],
+        "parameters": [
+          "auto-parameter-8f5c46ca514a6c944673"
+        ],
+        "assumptions": [
+          "auto-assumption-0ea193b09964a13727b3"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-0ea193b09964a13727b3",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-0109be7e98692221e7ec",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-output-9de2ab05011b9f95f062",
+          "auto-parameter-8f5c46ca514a6c944673",
+          "css19-real-weights",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "css19-orientation-local-accuracy",
+      "problem": "Min-max edge orientation",
+      "variant": "Weighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "LOCAL",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "2(1 + ε)",
+      "rounds": "⌈log_(1+ε) n⌉",
+      "roundClass": "logarithmic",
+      "parameters": "For any ε > 0. Using an upper bound on n in the round formula suffices.",
+      "assumptions": "Vertices know their incident edge weights and neighbors. The size bound used by the algorithm is n or a supplied upper bound.",
+      "paperId": "chan-sozio-sun-2019",
+      "theorem": "Theorem I.2 and Section II",
+      "summary": "During peeling, each vertex keeps track of incoming edges to construct an orientation.",
+      "verification": "primary",
+      "sourceUrl": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=3",
+      "year": 2019,
+      "algorithm": "During peeling, each vertex keeps track of incoming edges to construct an orientation.",
+      "problemScope": {
+        "node": "min-max-orientation"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "2(1 + ε)",
+      "roundsDisplay": "⌈log_(1+ε) n⌉",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "⌈log_(1+ε) n⌉",
+        "tex": "\\lceil\\log_{1+\\varepsilon}n\\rceil",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=3",
+            "title": "Distributed Approximate k-Core Decomposition and Min-Max Edge Orientation: Breaking the Diameter Barrier",
+            "location": "Theorem I.2 and Section II"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "css19-real-weights",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "css19-real-weights"
+        ],
+        "parameters": [
+          "auto-parameter-f8e8bbc992021514fec7"
+        ],
+        "assumptions": [
+          "auto-assumption-0ea193b09964a13727b3"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-0ea193b09964a13727b3",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-0109be7e98692221e7ec",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-output-9de2ab05011b9f95f062",
+          "auto-parameter-f8e8bbc992021514fec7",
+          "css19-real-weights",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "css19-orientation-congest-budget",
+      "problem": "Min-max edge orientation",
+      "variant": "Weighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "2n^(1/T)",
+      "rounds": "T",
+      "roundClass": "other",
+      "parameters": "T is a positive integer.",
+      "assumptions": "Vertices know their incident edge weights and neighbors. The size bound used by the algorithm is n or a supplied upper bound.",
+      "paperId": "chan-sozio-sun-2019",
+      "theorem": "Theorem I.2 and Section II",
+      "summary": "During peeling, each vertex keeps track of incoming edges to construct an orientation.",
+      "verification": "primary",
+      "sourceUrl": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=3",
+      "year": 2019,
+      "algorithm": "During peeling, each vertex keeps track of incoming edges to construct an orientation.",
+      "problemScope": {
+        "node": "min-max-orientation"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "2n^(1/T)",
+      "roundsDisplay": "T",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "T",
+        "tex": "T",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=3",
+            "title": "Distributed Approximate k-Core Decomposition and Min-Max Edge Orientation: Breaking the Diameter Barrier",
+            "location": "Theorem I.2 and Section II"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "css19-integer-weights",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "T",
+          "description": "Number of rounds of the elimination procedure",
+          "tex": "T"
+        },
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "css19-integer-weights"
+        ],
+        "parameters": [
+          "auto-parameter-8f5c46ca514a6c944673"
+        ],
+        "assumptions": [
+          "auto-assumption-0ea193b09964a13727b3"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-0ea193b09964a13727b3",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-9de2ab05011b9f95f062",
+          "auto-parameter-8f5c46ca514a6c944673",
+          "css19-integer-weights",
+          "weights-weighted"
+        ]
+      }
+    },
+    {
+      "id": "css19-orientation-congest-accuracy",
+      "problem": "Min-max edge orientation",
+      "variant": "Weighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "CONGEST",
+      "randomization": "Deterministic",
+      "bound": "upper",
+      "approximation": "2(1 + ε)",
+      "rounds": "⌈log_(1+ε) n⌉",
+      "roundClass": "logarithmic",
+      "parameters": "For any ε > 0. Using an upper bound on n in the round formula suffices.",
+      "assumptions": "Vertices know their incident edge weights and neighbors. The size bound used by the algorithm is n or a supplied upper bound.",
+      "paperId": "chan-sozio-sun-2019",
+      "theorem": "Theorem I.2 and Section II",
+      "summary": "During peeling, each vertex keeps track of incoming edges to construct an orientation.",
+      "verification": "primary",
+      "sourceUrl": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=3",
+      "year": 2019,
+      "algorithm": "During peeling, each vertex keeps track of incoming edges to construct an orientation.",
+      "problemScope": {
+        "node": "min-max-orientation"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "2(1 + ε)",
+      "roundsDisplay": "⌈log_(1+ε) n⌉",
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "⌈log_(1+ε) n⌉",
+        "tex": "\\lceil\\log_{1+\\varepsilon}n\\rceil",
+        "basis": "recorded",
+        "explanation": "",
+        "evidence": [
+          {
+            "url": "https://i.cs.hku.hk/~hubert/ipdps_2019.pdf#page=3",
+            "title": "Distributed Approximate k-Core Decomposition and Min-Max Edge Orientation: Breaking the Diameter Barrier",
+            "location": "Theorem I.2 and Section II"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false
+      },
+      "frontierStatus": "unreviewed",
+      "weightCondition": "css19-integer-weights",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "n",
+          "description": "Number of vertices",
+          "tex": "n"
+        },
+        {
+          "symbol": "ε",
+          "description": "Approximation accuracy",
+          "tex": "\\varepsilon"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "css19-integer-weights"
+        ],
+        "parameters": [
+          "auto-parameter-f8e8bbc992021514fec7"
+        ],
+        "assumptions": [
+          "auto-assumption-0ea193b09964a13727b3"
+        ],
+        "detail": [],
+        "covered": [
+          "auto-assumption-0ea193b09964a13727b3",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-557b5d489bacf2f8f758",
+          "auto-model-a7eb1105eb53acec3508",
+          "auto-output-9de2ab05011b9f95f062",
+          "auto-parameter-f8e8bbc992021514fec7",
+          "css19-integer-weights",
+          "weights-weighted"
         ]
       }
     },
@@ -56584,6 +60351,396 @@
       }
     },
     {
+      "id": "derived-gen-jpp26-base--edge-domination-to-domination",
+      "problem": "Edge dominating set",
+      "variant": "Source algorithm: Unweighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "LOCAL",
+      "randomization": "Randomized",
+      "bound": "upper",
+      "approximation": "O(pq log_p((Δ_L) + 1)) in expectation",
+      "rounds": "O((O(log_p((Δ_L) + 1) · log_q((Δ_L) + 1))) + 1)",
+      "roundClass": "degree",
+      "parameters": "Source result (gen-jpp26-base), evaluated on its transformed instance: 1 < p, q ≤ Δ + 1. The paper writes Δ for the maximum closed-neighborhood size.\n\nSymbols not instantiated by a reduction retain their source meaning on the transformed input instance; they are not silently identified with parameters of the resulting physical graph.\n\nDomination on the line graph: exact instance substitutions n=m, Δ=Δ_L, m=m_L.",
+      "assumptions": "Source result (gen-jpp26-base), evaluated on its transformed instance: Vertices initially know n and the maximum degree.\n\nDomination on the line graph: A selected vertex of L(G) corresponds to the original edge. Feasibility and cardinality OPT agree; weighted transfer additionally requires an algorithm accepting the corresponding vertex weights. Assign each virtual edge-node to an endpoint. With unrestricted LOCAL messages, a virtual round routes through shared endpoints in at most two physical rounds; constant setup and output notification give O(T+1). The source algorithm must accept the line graph’s n′, Δ′, IDs and any supplied parameters. Obtaining global information is not free. A line graph can be much denser and need not preserve planarity: the line graph of a star is a clique. This recipe claims LOCAL only. Arbitrary different messages along virtual adjacencies can create congestion at physical edges, so an O(T) CONGEST simulation is not inferred. Exact algorithm substitutions use n′=m and Δ′=Δ_L, where Δ_L=max_{uv∈E(G)}(deg(u)+deg(v)−2). The displayed 2Δ−2 is an upper bound, not an exact substitution in a nonmonotone theorem. For simple G, m_L=sum_v binom(deg(v),2) is the exact number of edges of L(G). It is retained symbolically rather than replaced by a monotone upper bound. Apply the dominating-set algorithm to L(G); generic transfer is certified only from unrestricted general-graph LOCAL algorithms. Virtual line-graph rounds route through shared endpoints in at most two physical rounds. Retain global-input assumptions; setup and output notification are included. Here m=|E(G)| and Δ_L=max over uv∈E(G) of (deg(u)+deg(v)−2), the exact maximum degree of L(G); Δ_L≤2Δ−2. If m=0, return the empty edge set locally. For simple G, m_L=sum_v binom(deg(v),2) is the exact number of edges of L(G). It is retained symbolically rather than replaced by a monotone upper bound.\n\nThe source CONGEST algorithm is simulated in LOCAL; this reduction claims the resulting LOCAL bound only.",
+      "paperId": "gen-jpp26",
+      "theorem": "Theorem 3; derived via edge-domination-to-domination",
+      "summary": "Derived upper bound via Domination on the line graph. Original source: Within each stage the algorithm samples candidate vertices and reduces the threshold for the number of undominated neighbors.",
+      "verification": "derived",
+      "sourceUrl": "https://arxiv.org/html/2608.19096v2#Thmtheorem3",
+      "year": 2026,
+      "problemScope": {
+        "node": "edge-dominating-set"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "O(pq log_p((Δ_L) + 1)) in expectation",
+      "roundsDisplay": "O((O(log_p((Δ_L) + 1) · log_q((Δ_L) + 1))) + 1)",
+      "weightCondition": "weights-unweighted",
+      "sourceVariant": "Unweighted",
+      "sourceVerification": "primary",
+      "sourceResultId": "gen-jpp26-base",
+      "parentResultId": "gen-jpp26-base",
+      "sourceProblem": "Dominating set",
+      "sourceGraphClass": "General",
+      "sourceMath": {
+        "rounds": "O(log_p(Δ + 1) · log_q(Δ + 1))",
+        "roundsDisplay": "O(log_p(Δ + 1) · log_q(Δ + 1))",
+        "roundsTex": "O(\\log_p(\\Delta+1)\\cdot\\log_q(\\Delta+1))",
+        "roundsDisplayTex": "O(\\log_p(\\Delta+1)\\cdot\\log_q(\\Delta+1))",
+        "approximation": "O(pq log_p(Δ + 1)) in expectation",
+        "approximationDisplay": "O(pq log_p(Δ + 1)) in expectation",
+        "approximationTex": "O(pq\\log_p(\\Delta+1))\\;\\text{in expectation}",
+        "approximationDisplayTex": "O(pq\\log_p(\\Delta+1))\\;\\text{in expectation}",
+        "approximationBenchmark": null
+      },
+      "reductionPath": [
+        "edge-domination-to-domination"
+      ],
+      "reductionDirection": "upper",
+      "reductionSteps": [
+        {
+          "id": "edge-domination-to-domination",
+          "title": "Domination on the line graph",
+          "inputResultId": "gen-jpp26-base",
+          "outputProblem": "edge-dominating-set",
+          "outputGraph": "general",
+          "from": "edge-dominating-set",
+          "to": "dominating-set",
+          "direction": "upper",
+          "substitutions": {
+            "n": "m",
+            "Δ": "Δ_L",
+            "m": "m_L"
+          },
+          "cost": "O(T+1)",
+          "factor": "identity",
+          "conditions": [
+            "A selected vertex of L(G) corresponds to the original edge. Feasibility and cardinality OPT agree; weighted transfer additionally requires an algorithm accepting the corresponding vertex weights.",
+            "Assign each virtual edge-node to an endpoint. With unrestricted LOCAL messages, a virtual round routes through shared endpoints in at most two physical rounds; constant setup and output notification give O(T+1).",
+            "The source algorithm must accept the line graph’s n′, Δ′, IDs and any supplied parameters. Obtaining global information is not free.",
+            "A line graph can be much denser and need not preserve planarity: the line graph of a star is a clique.",
+            "This recipe claims LOCAL only. Arbitrary different messages along virtual adjacencies can create congestion at physical edges, so an O(T) CONGEST simulation is not inferred.",
+            "Exact algorithm substitutions use n′=m and Δ′=Δ_L, where Δ_L=max_{uv∈E(G)}(deg(u)+deg(v)−2). The displayed 2Δ−2 is an upper bound, not an exact substitution in a nonmonotone theorem.",
+            "For simple G, m_L=sum_v binom(deg(v),2) is the exact number of edges of L(G). It is retained symbolically rather than replaced by a monotone upper bound."
+          ],
+          "assumptions": [
+            "Apply the dominating-set algorithm to L(G); generic transfer is certified only from unrestricted general-graph LOCAL algorithms.",
+            "Virtual line-graph rounds route through shared endpoints in at most two physical rounds. Retain global-input assumptions; setup and output notification are included.",
+            "Here m=|E(G)| and Δ_L=max over uv∈E(G) of (deg(u)+deg(v)−2), the exact maximum degree of L(G); Δ_L≤2Δ−2. If m=0, return the empty edge set locally.",
+            "For simple G, m_L=sum_v binom(deg(v),2) is the exact number of edges of L(G). It is retained symbolically rather than replaced by a monotone upper bound."
+          ],
+          "source": {
+            "title": "Suomela, Distributed Algorithms for Edge Dominating Sets",
+            "url": "https://jukkasuomela.fi/doc/eds.pdf#page=1",
+            "location": "Section 1.1 (line-graph correspondence); LOCAL simulation specified here"
+          },
+          "modelConversion": "The source CONGEST algorithm is simulated in LOCAL; this reduction claims the resulting LOCAL bound only."
+        }
+      ],
+      "derivedMath": {
+        "rounds": "O\\!\\left(\\bigl(O(\\log_p(\\Delta_L+1)\\cdot\\log_q(\\Delta_L+1))\\bigr)+1\\right)",
+        "approximation": "O(pq\\log_p(\\Delta_L+1))\\;\\text{in expectation}"
+      },
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "O((O(log_p((Δ_L) + 1) · log_q((Δ_L) + 1))) + 1)",
+        "tex": "O\\!\\left(\\bigl(O(\\log_p(\\Delta_L+1)\\cdot\\log_q(\\Delta_L+1))\\bigr)+1\\right)",
+        "basis": "reduction",
+        "explanation": "The atlas applies the exact instance substitutions and communication cost of the reduction: Domination on the line graph.",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/html/2608.19096v2#Thmtheorem3",
+            "title": "Approximating Minimum Dominating Set with Few Awake Rounds",
+            "location": "Theorem 3"
+          },
+          {
+            "url": "https://jukkasuomela.fi/doc/eds.pdf#page=1",
+            "title": "Suomela, Distributed Algorithms for Edge Dominating Sets",
+            "location": "Section 1.1 (line-graph correspondence); LOCAL simulation specified here"
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false,
+        "sourceBasis": "recorded",
+        "derivedFrom": "gen-jpp26-base"
+      },
+      "frontierStatus": "unreviewed",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "m_L",
+          "description": "Number of edges of the line graph L(G)",
+          "tex": "m_L"
+        },
+        {
+          "symbol": "Δ_L",
+          "description": "Maximum degree of the line graph L(G)",
+          "tex": "\\Delta_L"
+        },
+        {
+          "symbol": "m",
+          "description": "Number of edges in the original communication graph",
+          "tex": "m"
+        },
+        {
+          "symbol": "n",
+          "description": "Number of vertices in the original communication graph",
+          "tex": "n"
+        },
+        {
+          "symbol": "p",
+          "description": "Base of the degree thresholds across stages",
+          "tex": "p"
+        },
+        {
+          "symbol": "q",
+          "description": "Base governing the number of iterations per stage",
+          "tex": "q"
+        },
+        {
+          "symbol": "Δ",
+          "description": "Maximum degree of the original communication graph",
+          "tex": "\\Delta"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-unweighted"
+        ],
+        "parameters": [
+          "auto-parameter-d70d146102b1dd115cf7"
+        ],
+        "assumptions": [
+          "auto-assumption-84f9bac5c5ad82e67a75"
+        ],
+        "detail": [
+          "auto-detail-f3b5d7665a7f0847c453"
+        ],
+        "covered": [
+          "auto-assumption-84f9bac5c5ad82e67a75",
+          "auto-detail-f3b5d7665a7f0847c453",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-0109be7e98692221e7ec",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-output-c9185b7551a9732c9cf5",
+          "auto-parameter-d70d146102b1dd115cf7",
+          "weights-unweighted"
+        ]
+      }
+    },
+    {
+      "id": "derived-gen-jpp26-base--connected-domination-via-mds",
+      "problem": "Connected dominating set",
+      "variant": "Unweighted",
+      "objective": "min",
+      "graphClass": "General",
+      "model": "LOCAL",
+      "randomization": "Randomized",
+      "bound": "upper",
+      "approximation": "(1 + 2∇₁) · (O(pq log_p(Δ + 1)) in expectation)",
+      "rounds": "(O(log_p(Δ + 1) · log_q(Δ + 1))) + 4",
+      "roundClass": "degree",
+      "parameters": "Source result (gen-jpp26-base), evaluated on its transformed instance: 1 < p, q ≤ Δ + 1. The paper writes Δ for the maximum closed-neighborhood size.\n\nSymbols not instantiated by a reduction retain their source meaning on the transformed input instance; they are not silently identified with parameters of the resulting physical graph.",
+      "assumptions": "Source result (gen-jpp26-base), evaluated on its transformed instance: Vertices initially know n and the maximum degree.\n\nConnect a dominating set locally: The input is nonempty, connected and unweighted, and nodes have distinct identifiers. Run the source MDS algorithm on this same graph first. Three LOCAL rounds reveal radius-three neighborhoods including dominating-set flags. Nearest-dominator clusters, with identifier tie-breaking, have radius one; contracting them produces a connected depth-one minor H with |D| vertices. For each adjacent cluster pair choose one canonical dominator-to-dominator path of length at most three. In one more round its endpoints notify its at most two internal vertices. Return D and all selected internal vertices. The checked size count is |D′|≤|D|+2|E(H)|≤(1+2∇₁)|D|. As OPT_f(MDS)≤OPT_MDS≤OPT_CDS, integral or fractional MDS benchmarks can seed an integral-OPT_CDS guarantee; the original benchmark stays in source provenance. Planar shallow minors have density at most 3, giving multiplier 7. Forest and pseudoforest shallow minors have density at most 1, giving multiplier 3. These bounds also apply through the graph-class inclusion network. This connector uses unrestricted LOCAL messages. A CONGEST or Anonymous source algorithm can seed it in LOCAL with the necessary identifiers; the derived algorithm is labelled LOCAL. No four-round CONGEST/anonymous connector or lower-bound transfer is inferred. Clarification pending: preprint Lemma 16 states the stronger size bound 2d|D|. On P9, D={2,5,8} and valid depth-one density bound d=1 give 6, but every connected dominating set has size at least 7. The atlas therefore uses the independently checked 1+2∇₁ count. This example concerns the size lemma and does not itself refute Theorem 17’s approximation ratio. Connected unweighted input. Preserve source randomness, identifiers, parameter knowledge and initial-input conventions. The displayed target benchmark is integral OPT.\n\nThe source CONGEST algorithm is simulated in LOCAL; this reduction claims the resulting LOCAL bound only.",
+      "paperId": "gen-jpp26",
+      "theorem": "Theorem 3; derived via connected-domination-via-mds",
+      "summary": "Derived upper bound via Connect a dominating set locally. Original source: Within each stage the algorithm samples candidate vertices and reduces the threshold for the number of undominated neighbors.",
+      "verification": "derived",
+      "sourceUrl": "https://arxiv.org/html/2608.19096v2#Thmtheorem3",
+      "year": 2026,
+      "problemScope": {
+        "node": "connected-dominating-set"
+      },
+      "graphScope": {
+        "node": "general"
+      },
+      "approximationDisplay": "(1 + 2∇₁) · (O(pq log_p(Δ + 1)) in expectation)",
+      "roundsDisplay": "(O(log_p(Δ + 1) · log_q(Δ + 1))) + 4",
+      "weightCondition": "weights-unweighted",
+      "approximationBenchmark": "integral",
+      "inputConditions": [
+        "input-connected",
+        "input-distinct-ids"
+      ],
+      "sourceVariant": "Unweighted",
+      "sourceVerification": "primary",
+      "sourceResultId": "gen-jpp26-base",
+      "parentResultId": "gen-jpp26-base",
+      "sourceProblem": "Dominating set",
+      "sourceGraphClass": "General",
+      "sourceMath": {
+        "rounds": "O(log_p(Δ + 1) · log_q(Δ + 1))",
+        "roundsDisplay": "O(log_p(Δ + 1) · log_q(Δ + 1))",
+        "roundsTex": "O(\\log_p(\\Delta+1)\\cdot\\log_q(\\Delta+1))",
+        "roundsDisplayTex": "O(\\log_p(\\Delta+1)\\cdot\\log_q(\\Delta+1))",
+        "approximation": "O(pq log_p(Δ + 1)) in expectation",
+        "approximationDisplay": "O(pq log_p(Δ + 1)) in expectation",
+        "approximationTex": "O(pq\\log_p(\\Delta+1))\\;\\text{in expectation}",
+        "approximationDisplayTex": "O(pq\\log_p(\\Delta+1))\\;\\text{in expectation}",
+        "approximationBenchmark": null
+      },
+      "reductionPath": [
+        "connected-domination-via-mds"
+      ],
+      "reductionDirection": "upper",
+      "reductionSteps": [
+        {
+          "id": "connected-domination-via-mds",
+          "title": "Connect a dominating set locally",
+          "inputResultId": "gen-jpp26-base",
+          "outputProblem": "connected-dominating-set",
+          "outputGraph": "general",
+          "from": "connected-dominating-set",
+          "to": "dominating-set",
+          "direction": "upper",
+          "substitutions": {},
+          "cost": "T+4",
+          "factor": "multiply",
+          "conditions": [
+            "The input is nonempty, connected and unweighted, and nodes have distinct identifiers. Run the source MDS algorithm on this same graph first.",
+            "Three LOCAL rounds reveal radius-three neighborhoods including dominating-set flags. Nearest-dominator clusters, with identifier tie-breaking, have radius one; contracting them produces a connected depth-one minor H with |D| vertices.",
+            "For each adjacent cluster pair choose one canonical dominator-to-dominator path of length at most three. In one more round its endpoints notify its at most two internal vertices. Return D and all selected internal vertices.",
+            "The checked size count is |D′|≤|D|+2|E(H)|≤(1+2∇₁)|D|. As OPT_f(MDS)≤OPT_MDS≤OPT_CDS, integral or fractional MDS benchmarks can seed an integral-OPT_CDS guarantee; the original benchmark stays in source provenance.",
+            "Planar shallow minors have density at most 3, giving multiplier 7. Forest and pseudoforest shallow minors have density at most 1, giving multiplier 3. These bounds also apply through the graph-class inclusion network.",
+            "This connector uses unrestricted LOCAL messages. A CONGEST or Anonymous source algorithm can seed it in LOCAL with the necessary identifiers; the derived algorithm is labelled LOCAL. No four-round CONGEST/anonymous connector or lower-bound transfer is inferred.",
+            "Clarification pending: preprint Lemma 16 states the stronger size bound 2d|D|. On P9, D={2,5,8} and valid depth-one density bound d=1 give 6, but every connected dominating set has size at least 7. The atlas therefore uses the independently checked 1+2∇₁ count. This example concerns the size lemma and does not itself refute Theorem 17’s approximation ratio."
+          ],
+          "assumptions": [
+            "Connected unweighted input. Preserve source randomness, identifiers, parameter knowledge and initial-input conventions. The displayed target benchmark is integral OPT."
+          ],
+          "source": {
+            "title": "Amiri, Ossona de Mendez, Rabinovich and Siebertz, Distributed Domination on Graph Classes of Bounded Expansion",
+            "url": "https://arxiv.org/html/1702.02848v2#S5",
+            "location": "Section 5, Lemmas 14–16 and Theorem 17. Construction and 3r+1 schedule at r=1; conservative size count independently checked."
+          },
+          "modelConversion": "The source CONGEST algorithm is simulated in LOCAL; this reduction claims the resulting LOCAL bound only.",
+          "multiplier": {
+            "label": "1 + 2∇₁",
+            "tex": "1+2\\nabla_1"
+          },
+          "multiplierCertificate": {
+            "source": {
+              "title": "Amiri, Ossona de Mendez, Rabinovich and Siebertz, Distributed Domination on Graph Classes of Bounded Expansion",
+              "url": "https://arxiv.org/html/1702.02848v2#S5",
+              "location": "Section 5, Lemmas 14–16 and Theorem 17. Construction and 3r+1 schedule at r=1; conservative size count independently checked."
+            },
+            "graphPath": {
+              "nodes": [
+                "general"
+              ],
+              "edges": []
+            },
+            "bound": {
+              "label": "1 + 2∇₁",
+              "tex": "1+2\\nabla_1"
+            }
+          },
+          "targetBenchmark": "integral",
+          "targetInputConditions": [
+            "input-connected",
+            "input-distinct-ids"
+          ]
+        }
+      ],
+      "derivedMath": {
+        "rounds": "\\bigl(O(\\log_p(\\Delta+1)\\cdot\\log_q(\\Delta+1))\\bigr)+4",
+        "approximation": "\\bigl(1+2\\nabla_1\\bigr)\\cdot\\bigl(O(pq\\log_p(\\Delta+1))\\;\\text{in expectation}\\bigr)"
+      },
+      "roundComplexityDetails": {
+        "status": "explicit",
+        "formula": "(O(log_p(Δ + 1) · log_q(Δ + 1))) + 4",
+        "tex": "\\bigl(O(\\log_p(\\Delta+1)\\cdot\\log_q(\\Delta+1))\\bigr)+4",
+        "basis": "reduction",
+        "explanation": "The atlas applies the exact instance substitutions and communication cost of the reduction: Connect a dominating set locally.",
+        "evidence": [
+          {
+            "url": "https://arxiv.org/html/2608.19096v2#Thmtheorem3",
+            "title": "Approximating Minimum Dominating Set with Few Awake Rounds",
+            "location": "Theorem 3"
+          },
+          {
+            "url": "https://arxiv.org/html/1702.02848v2#S5",
+            "title": "Amiri, Ossona de Mendez, Rabinovich and Siebertz, Distributed Domination on Graph Classes of Bounded Expansion",
+            "location": "Section 5, Lemmas 14–16 and Theorem 17. Construction and 3r+1 schedule at r=1; conservative size count independently checked."
+          }
+        ],
+        "parameters": [],
+        "checked": "2026-11-16",
+        "audited": false,
+        "sourceBasis": "recorded",
+        "derivedFrom": "gen-jpp26-base"
+      },
+      "frontierStatus": "unreviewed",
+      "constantApproximation": false,
+      "parameterDefinitions": [
+        {
+          "symbol": "∇₁",
+          "description": "Maximum |E(H)|/|V(H)| over depth-one shallow minors H of the input graph; needed only for the size analysis",
+          "tex": "\\nabla_1"
+        },
+        {
+          "symbol": "m",
+          "description": "Number of edges in the original communication graph",
+          "tex": "m"
+        },
+        {
+          "symbol": "n",
+          "description": "Number of vertices in the original communication graph",
+          "tex": "n"
+        },
+        {
+          "symbol": "p",
+          "description": "Base of the degree thresholds across stages",
+          "tex": "p"
+        },
+        {
+          "symbol": "q",
+          "description": "Base governing the number of iterations per stage",
+          "tex": "q"
+        },
+        {
+          "symbol": "Δ",
+          "description": "Maximum degree of the original communication graph",
+          "tex": "\\Delta"
+        }
+      ],
+      "setting": {
+        "summary": [
+          "auto-graph-a3136e606c6eb1327041",
+          "weights-unweighted",
+          "input-connected",
+          "input-distinct-ids"
+        ],
+        "parameters": [
+          "auto-parameter-e8da9aaf5d9d66e6ba8e"
+        ],
+        "assumptions": [
+          "auto-assumption-05717cf14e62e0b6255d"
+        ],
+        "detail": [
+          "auto-detail-f3b5d7665a7f0847c453"
+        ],
+        "covered": [
+          "auto-assumption-05717cf14e62e0b6255d",
+          "auto-detail-f3b5d7665a7f0847c453",
+          "auto-graph-a3136e606c6eb1327041",
+          "auto-model-0109be7e98692221e7ec",
+          "auto-model-8c23ea8df7a704e9d465",
+          "auto-output-c3aa2eb288e53d5419d5",
+          "auto-parameter-e8da9aaf5d9d66e6ba8e",
+          "detail-integral-benchmark",
+          "input-connected",
+          "input-distinct-ids",
+          "weights-unweighted"
+        ]
+      }
+    },
+    {
       "id": "derived-pic-large-50-dom--connected-domination-via-mds",
       "paperId": "pic-bgpw-large-2025",
       "problem": "Connected dominating set",
@@ -60975,6 +65132,31 @@
     "3 < α < 100": "3<\\alpha<100",
     "2/3 < 1/α ≤ 1": "2/3 < 1/\\alpha \\leq 1",
     "1/3 < 1/α ≤ 2/3": "1/3 < 1/\\alpha \\leq 2/3",
+    "O(α(L + log_α log n)) in expectation": "O(\\alpha(L+\\log_{\\alpha}\\log n))\\;\\text{in expectation}",
+    "O(αL) in expectation": "O(\\alpha L)\\;\\text{in expectation}",
+    "log d ≥ (log log n)²": "\\log d\\geq(\\log\\log n)^2",
+    "log d ≥ (log n)^c": "\\log d\\geq(\\log n)^c",
+    "O(L(log d + log log n)) total; O(L log log n) awake": "O(L(\\log d+\\log\\log n))\\text{ total};\\quad O(L\\log\\log n)\\text{ awake}",
+    "O(L log d) total; O(L log log n / log log d + log log d) awake": "O(L\\log d)\\text{ total};\\quad O(L\\frac{\\log\\log n}{\\log\\log d}+\\log\\log d)\\text{ awake}",
+    "O(L log d) total; O(L + log log d) awake": "O(L\\log d)\\text{ total};\\quad O(L+\\log\\log d)\\text{ awake}",
+    "1/(1 + ε) in expectation": "1/(1+\\varepsilon)\\;\\text{in expectation}",
+    "2 + ε in expectation": "2+\\varepsilon\\;\\text{in expectation}",
+    "O_ε(log n) total; f(ε) awake on average": "O_{\\varepsilon}(\\log n)\\text{ total};\\quad f(\\varepsilon)\\text{ awake on average}",
+    "O(1/ε)": "O(1/\\varepsilon)",
+    "1 − 1/k − ε": "1-1/k-\\varepsilon",
+    "1/3 − ε": "1/3-\\varepsilon",
+    "1/2 − ε in expectation": "1/2-\\varepsilon\\;\\text{in expectation}",
+    "1/2 − ε": "1/2-\\varepsilon",
+    "3/4 − ε in expectation": "3/4-\\varepsilon\\;\\text{in expectation}",
+    "Ω(√n / log n)": "\\Omega(\\sqrt{n}/\\log n)",
+    "Ω((n / log n)^(1/3))": "\\Omega((n/\\log n)^{1/3})",
+    "2n^(1/T)": "2n^{1/T}",
+    "T": "T",
+    "2(1 + ε)": "2(1+\\varepsilon)",
+    "⌈log_(1+ε) n⌉": "\\lceil\\log_{1+\\varepsilon}n\\rceil",
+    "O(pq log_p(Δ + 1)) in expectation": "O(pq\\log_p(\\Delta+1))\\;\\text{in expectation}",
+    "O(log_p(Δ + 1) · log_q(Δ + 1))": "O(\\log_p(\\Delta+1)\\cdot\\log_q(\\Delta+1))",
+    "2 − ε": "2-\\varepsilon",
     "∇₁": "\\nabla_1",
     "H": "H",
     "c": "c",
@@ -60982,7 +65164,6 @@
     "h": "h",
     "r": "r",
     "f(n)": "f(n)",
-    "T": "T",
     "T(n)": "T(n)",
     "T_MIS": "T_{\\mathrm{MIS}}",
     "D(k)": "D(k)",
@@ -61024,6 +65205,7 @@
     "L": "L",
     "pw(H)": "\\operatorname{pw}(H)",
     "p": "p",
+    "q": "q",
     "Constant": "\\text{Constant}",
     "Constant rounds ruled out": "\\text{Constant rounds ruled out}",
     "Constant-round impossibility": "\\text{Constant-round impossibility}",
@@ -61190,6 +65372,10 @@
     "(O_ε(log* n)) + 4": "\\bigl(O_{\\varepsilon}(\\log^* n)\\bigr)+4",
     "4": "4",
     "7 · (3)": "7\\cdot\\bigl(3\\bigr)",
+    "O((O(log_p((Δ_L) + 1) · log_q((Δ_L) + 1))) + 1)": "O\\!\\left(\\bigl(O(\\log_p(\\Delta_L+1)\\cdot\\log_q(\\Delta_L+1))\\bigr)+1\\right)",
+    "O(pq log_p((Δ_L) + 1)) in expectation": "O(pq\\log_p(\\Delta_L+1))\\;\\text{in expectation}",
+    "(O(log_p(Δ + 1) · log_q(Δ + 1))) + 4": "\\bigl(O(\\log_p(\\Delta+1)\\cdot\\log_q(\\Delta+1))\\bigr)+4",
+    "(1 + 2∇₁) · (O(pq log_p(Δ + 1)) in expectation)": "\\bigl(1+2\\nabla_1\\bigr)\\cdot\\bigl(O(pq\\log_p(\\Delta+1))\\;\\text{in expectation}\\bigr)",
     "(O(t)) + 4": "\\bigl(O(t)\\bigr)+4",
     "(1 + 2∇₁) · (50)": "\\bigl(1+2\\nabla_1\\bigr)\\cdot\\bigl(50\\bigr)",
     "(1 + 2∇₁) · (2t − 1)": "\\bigl(1+2\\nabla_1\\bigr)\\cdot\\bigl(2t - 1\\bigr)",
@@ -61910,6 +66096,24 @@
         ],
         "description": "Simple cycles with a consistent orientation supplied to the vertices. Messages may travel in either direction.",
         "search": true
+      },
+      {
+        "id": "logarithmic-diameter",
+        "label": "Diameter O(log n)",
+        "aliases": [
+          "Logarithmic diameter"
+        ],
+        "description": "Connected graphs whose diameter is at most logarithmic in the number of vertices.",
+        "search": true
+      },
+      {
+        "id": "constant-diameter",
+        "label": "Constant diameter",
+        "aliases": [
+          "Bounded diameter"
+        ],
+        "description": "Connected graphs whose diameter is bounded by a constant independent of the number of vertices.",
+        "search": true
       }
     ],
     "edges": [
@@ -62595,6 +66799,18 @@
         "reason": "Forgetting the input orientation gives a cycle. A cycle algorithm may ignore it. A lower bound that holds even with the orientation also applies without it.",
         "lower": true,
         "reference": "boudier-cycle-model"
+      },
+      {
+        "subset": "constant-diameter",
+        "superset": "logarithmic-diameter",
+        "reason": "A constant upper bound on the diameter is also logarithmic.",
+        "lower": true
+      },
+      {
+        "subset": "logarithmic-diameter",
+        "superset": "general",
+        "reason": "Graphs of logarithmic diameter are a subclass of general graphs.",
+        "lower": true
       }
     ],
     "references": {
@@ -63401,6 +67617,93 @@
         "description": "Minimize the sum of the edge costs in Example 1.5. Three disjoint palettes allow proper two-colorings, proper three-colorings, or three-colorings with one permitted monochromatic pair.",
         "outputKind": "vertex-labeling",
         "benchmarkKind": "integral-optimum"
+      },
+      {
+        "id": "maximum-k-cut",
+        "label": "Maximum k-cut",
+        "aliases": [
+          "Max k-Cut",
+          "Max Cut",
+          "Maximum cut"
+        ],
+        "description": "Partition the vertices into k parts to maximize the total weight of edges between different parts.",
+        "outputKind": "vertex-partition",
+        "benchmarkKind": "integral-optimum",
+        "parameter": {
+          "symbol": "k",
+          "name": "number of parts",
+          "template": "Maximum {parameter}-cut",
+          "values": [
+            "k"
+          ]
+        }
+      },
+      {
+        "id": "maximum-directed-cut",
+        "label": "Maximum directed cut",
+        "aliases": [
+          "Max-DiCut",
+          "Max Dicut"
+        ],
+        "description": "Choose a vertex set to maximize the weight of arcs from the set to its complement.",
+        "outputKind": "vertex-partition",
+        "benchmarkKind": "integral-optimum"
+      },
+      {
+        "id": "correlation-clustering",
+        "label": "Correlation clustering (max-agree)",
+        "aliases": [
+          "Maximum agreements",
+          "Max-agree correlation clustering"
+        ],
+        "description": "Partition the vertices to maximize the weight of positive edges within parts and negative edges between parts.",
+        "outputKind": "vertex-partition",
+        "benchmarkKind": "integral-optimum"
+      },
+      {
+        "id": "maximum-2-sat",
+        "label": "Maximum 2-SAT",
+        "aliases": [
+          "Max 2-SAT",
+          "Max-2SAT"
+        ],
+        "description": "Choose truth values to maximize the total weight of satisfied clauses, each with at most two literals.",
+        "outputKind": "vertex-labeling",
+        "benchmarkKind": "integral-optimum"
+      },
+      {
+        "id": "graph-degeneracy",
+        "label": "Graph degeneracy",
+        "aliases": [
+          "Degeneracy estimation",
+          "ApproxDegeneracy"
+        ],
+        "description": "Every vertex estimates the degeneracy of the whole graph. The estimate must be at least the true degeneracy and at most the stated factor times it.",
+        "outputKind": "estimate",
+        "benchmarkKind": "result-specific"
+      },
+      {
+        "id": "coreness",
+        "label": "Vertex coreness",
+        "aliases": [
+          "Core values",
+          "k-core decomposition",
+          "Core numbers"
+        ],
+        "description": "Estimate the coreness of each vertex. With edge weights, its coreness is the largest minimum weighted degree of a subgraph containing it.",
+        "outputKind": "estimate",
+        "benchmarkKind": "result-specific"
+      },
+      {
+        "id": "min-max-orientation",
+        "label": "Min-max edge orientation",
+        "aliases": [
+          "Minimum maximum indegree",
+          "Minimum maximum weighted indegree"
+        ],
+        "description": "Orient the edges to minimize the maximum total weight of edges directed into any vertex.",
+        "outputKind": "edge-orientation",
+        "benchmarkKind": "integral-optimum"
       }
     ],
     "edges": [
@@ -63823,7 +68126,14 @@
       "Connected distance-r vertex cover": "connected-distance-vertex-cover",
       "Minimum vertex coloring": "vertex-coloring",
       "Maximum domatic partition": "domatic-partition",
-      "Sloppy coloring": "sloppy-coloring"
+      "Sloppy coloring": "sloppy-coloring",
+      "Maximum k-cut": "maximum-k-cut",
+      "Maximum directed cut": "maximum-directed-cut",
+      "Correlation clustering (max-agree)": "correlation-clustering",
+      "Maximum 2-SAT": "maximum-2-sat",
+      "Graph degeneracy": "graph-degeneracy",
+      "Vertex coreness": "coreness",
+      "Min-max edge orientation": "min-max-orientation"
     },
     "overrides": {
       "alipour-trianglefree-total-16": "total-dominating-set",
@@ -68198,6 +72508,13 @@
       "label": "Distinct O(log n)-bit identifiers",
       "implies": [
         "input-distinct-ids"
+      ],
+      "parts": [
+        "Distinct ",
+        {
+          "math": "O(log n)"
+        },
+        "-bit identifiers"
       ]
     },
     "input-ids-one-to-n": {
@@ -68275,7 +72592,13 @@
     },
     "strength-log-n-bits": {
       "kind": "strength",
-      "label": "O(log n)-bit messages"
+      "label": "O(log n)-bit messages",
+      "parts": [
+        {
+          "math": "O(log n)"
+        },
+        "-bit messages"
+      ]
     },
     "strength-no-f-knowledge": {
       "kind": "strength",
@@ -69106,6 +73429,38 @@
         }
       ]
     },
+    "jpp-large-degree": {
+      "kind": "parameter",
+      "label": "log d ≥ (log log n)²",
+      "parts": [
+        {
+          "math": "log d ≥ (log log n)²"
+        }
+      ]
+    },
+    "jpp-power-degree": {
+      "kind": "parameter",
+      "label": "log d ≥ (log n)^c",
+      "parts": [
+        {
+          "math": "log d ≥ (log n)^c"
+        }
+      ]
+    },
+    "css19-real-weights": {
+      "kind": "weights",
+      "label": "Nonnegative real edge weights",
+      "implies": [
+        "weights-weighted"
+      ]
+    },
+    "css19-integer-weights": {
+      "kind": "weights",
+      "label": "Polynomially bounded nonnegative integer edge weights",
+      "implies": [
+        "weights-weighted"
+      ]
+    },
     "auto-graph-18d80e24949ad78541c0": {
       "kind": "graph",
       "label": "Bounded expansion"
@@ -69758,7 +74113,14 @@
     },
     "auto-assumption-4b3fdcd87cdd0a2f66b9": {
       "kind": "assumption",
-      "label": "Weights and their maximum/minimum ratio have O(log n)-bit encodings."
+      "label": "Weights and their maximum/minimum ratio have O(log n)-bit encodings.",
+      "parts": [
+        "Weights and their maximum/minimum ratio have ",
+        {
+          "math": "O(log n)"
+        },
+        "-bit encodings."
+      ]
     },
     "auto-parameter-7fd648ba359d62bdb633": {
       "kind": "parameter",
@@ -70477,9 +74839,13 @@
       "kind": "output",
       "label": "Local density"
     },
-    "auto-assumption-cd9841afbab6ff0511ce": {
+    "auto-parameter-b5b5700939ef0c0562fa": {
+      "kind": "parameter",
+      "label": "The paper uses the maximum closed-neighborhood size, one plus the maximum degree. Degrees at most one can be handled directly."
+    },
+    "auto-assumption-8c82189816fb648055a3": {
       "kind": "assumption",
-      "label": "Sleeping CONGEST: a sleeping node cannot compute, send, or receive. Awake bound is per node."
+      "label": "Vertices initially know n and the maximum degree. An awake vertex has access to the current round number."
     },
     "auto-graph-29f2223ddd7a0e79d30b": {
       "kind": "graph",
@@ -70828,6 +75194,236 @@
       "kind": "assumption",
       "label": "Each vertex knows its predecessor and successor and has a unique identifier. Communication is bidirectional. The three palettes are disjoint. Proper edges cost 1, 2 or 3 according to the palette; the pair aa costs 100. All other pairs are forbidden. The solution must be feasible and meet the ratio with probability at least 1 − 1/n."
     },
+    "auto-parameter-1a362311a5df0e6b7b9e": {
+      "kind": "parameter",
+      "label": "d = Δ + 1 and L = log_α d. The parameter satisfies 1 < α ≤ min{d, log n}.",
+      "parts": [
+        "d = ",
+        {
+          "math": "Δ"
+        },
+        " + 1 and L = log_",
+        {
+          "math": "α"
+        },
+        " d. The parameter satisfies 1 < ",
+        {
+          "math": "α"
+        },
+        " ≤ min{d, log n}."
+      ]
+    },
+    "auto-assumption-f44edfd77083a7963bed": {
+      "kind": "assumption",
+      "label": "Vertices know n and the maximum closed-neighborhood size d. A vertex can read the current round number when it wakes."
+    },
+    "auto-parameter-15fa390d7fa44bf58721": {
+      "kind": "parameter",
+      "label": "d = Δ + 1 and L = log_α d. The parameter satisfies 1 < α ≤ min{d, log n}. Fix 0 < c < 1.",
+      "parts": [
+        "d = ",
+        {
+          "math": "Δ"
+        },
+        " + 1 and L = log_",
+        {
+          "math": "α"
+        },
+        " d. The parameter satisfies 1 < ",
+        {
+          "math": "α"
+        },
+        " ≤ min{d, log n}. Fix 0 < c < 1."
+      ]
+    },
+    "auto-parameter-a3fdc2a7c75bd4f060a2": {
+      "kind": "parameter",
+      "label": "1 < p, q ≤ Δ + 1. The paper writes Δ for the maximum closed-neighborhood size.",
+      "parts": [
+        "1 < p, q ",
+        {
+          "math": "≤ Δ"
+        },
+        " + 1. The paper writes ",
+        {
+          "math": "Δ"
+        },
+        " for the maximum closed-neighborhood size."
+      ]
+    },
+    "auto-assumption-2de0efc29aa96a0424db": {
+      "kind": "assumption",
+      "label": "Vertices initially know n and the maximum degree."
+    },
+    "auto-parameter-87def1de282a86a00f6f": {
+      "kind": "parameter",
+      "label": "Fix a constant ε > 0. The hidden constants can depend on ε.",
+      "parts": [
+        "Fix a constant ",
+        {
+          "math": "ε > 0"
+        },
+        ". The hidden constants can depend on ",
+        {
+          "math": "ε"
+        },
+        "."
+      ]
+    },
+    "auto-assumption-b8f113839cea150ce728": {
+      "kind": "assumption",
+      "label": "Both round bounds hold with high probability. The awake bound is the average over all vertices of the number of rounds each is awake."
+    },
+    "auto-parameter-2030c6631468a18194f4": {
+      "kind": "parameter",
+      "label": "Fix k ≥ 2 and 0 < ε < 1 − 1/k.",
+      "parts": [
+        "Fix ",
+        {
+          "math": "k ≥ 2"
+        },
+        " and ",
+        {
+          "math": "0 < ε < 1"
+        },
+        " − 1/k."
+      ]
+    },
+    "auto-assumption-29bde28652ecce564f5d": {
+      "kind": "assumption",
+      "label": "Each edge has a positive weight known to its endpoints."
+    },
+    "auto-output-82f376ef0c1844fd0434": {
+      "kind": "output",
+      "label": "Maximum k-cut"
+    },
+    "auto-parameter-154d2f09cf673170a04a": {
+      "kind": "parameter",
+      "label": "Fix 0 < ε < 1/3.",
+      "parts": [
+        "Fix ",
+        {
+          "math": "0 < ε < 1"
+        },
+        "/3."
+      ]
+    },
+    "auto-assumption-f5ea33da15e1638fa9db": {
+      "kind": "assumption",
+      "label": "Each endpoint knows the direction and weight of its incident arcs. Communication on the underlying graph is bidirectional."
+    },
+    "auto-output-852674cbd8bb9cb5d8e3": {
+      "kind": "output",
+      "label": "Maximum directed cut"
+    },
+    "auto-parameter-154df5a2f3f02b9a0420": {
+      "kind": "parameter",
+      "label": "0 < ε < 1/2.",
+      "parts": [
+        {
+          "math": "0 < ε < 1/2"
+        },
+        "."
+      ]
+    },
+    "auto-parameter-7fb84940f52f224017b9": {
+      "kind": "parameter",
+      "label": "Fix 0 < ε < 1/2.",
+      "parts": [
+        "Fix ",
+        {
+          "math": "0 < ε < 1/2"
+        },
+        "."
+      ]
+    },
+    "auto-assumption-feaeafea6eef6487e0b6": {
+      "kind": "assumption",
+      "label": "Edges have a sign and a positive weight. The optimum may use any number of clusters."
+    },
+    "auto-output-5ba07d0ca0f8aaebca2a": {
+      "kind": "output",
+      "label": "Correlation clustering (max-agree)"
+    },
+    "auto-parameter-50df8dfbe177d698274e": {
+      "kind": "parameter",
+      "label": "0 < ε < 3/4.",
+      "parts": [
+        "0 < ",
+        {
+          "math": "ε"
+        },
+        " < 3/4."
+      ]
+    },
+    "auto-assumption-01fea3ec5e4ce772f7b7": {
+      "kind": "assumption",
+      "label": "Each vertex represents a variable and knows its clauses and their weights. Variables in a common clause can communicate directly."
+    },
+    "auto-output-733b393851dbe6180cea": {
+      "kind": "output",
+      "label": "Maximum 2-SAT"
+    },
+    "auto-graph-df2426f2ab0325584544": {
+      "kind": "graph",
+      "label": "Diameter O(log n)",
+      "parts": [
+        "Diameter ",
+        {
+          "math": "O(log n)"
+        }
+      ]
+    },
+    "auto-parameter-03d9c97231a654739101": {
+      "kind": "parameter",
+      "label": "Fix 0 < ε < 1 independently of n.",
+      "parts": [
+        "Fix ",
+        {
+          "math": "0 < ε < 1"
+        },
+        " independently of n."
+      ]
+    },
+    "auto-assumption-42562102d60d7e788fa6": {
+      "kind": "assumption",
+      "label": "Every vertex must output an upper estimate of the graph degeneracy. The algorithm must succeed with probability at least 2/3."
+    },
+    "auto-output-1d72c12c67569fdd4c74": {
+      "kind": "output",
+      "label": "Graph degeneracy"
+    },
+    "auto-graph-06c4f0f833a08b81e922": {
+      "kind": "graph",
+      "label": "Constant diameter"
+    },
+    "auto-parameter-8f5c46ca514a6c944673": {
+      "kind": "parameter",
+      "label": "T is a positive integer."
+    },
+    "auto-assumption-0ea193b09964a13727b3": {
+      "kind": "assumption",
+      "label": "Vertices know their incident edge weights and neighbors. The size bound used by the algorithm is n or a supplied upper bound."
+    },
+    "auto-output-daf43b40976ac4e616bd": {
+      "kind": "output",
+      "label": "Vertex coreness"
+    },
+    "auto-parameter-f8e8bbc992021514fec7": {
+      "kind": "parameter",
+      "label": "For any ε > 0. Using an upper bound on n in the round formula suffices.",
+      "parts": [
+        "For any ",
+        {
+          "math": "ε > 0"
+        },
+        ". Using an upper bound on n in the round formula suffices."
+      ]
+    },
+    "auto-output-9de2ab05011b9f95f062": {
+      "kind": "output",
+      "label": "Min-max edge orientation"
+    },
     "auto-graph-bb37704c123e99aa335b": {
       "kind": "graph",
       "label": "K₂,t-minor-free",
@@ -70941,7 +75537,14 @@
     },
     "auto-assumption-6b02bb84a23eb80caedf": {
       "kind": "assumption",
-      "label": "CONGEST_BC: each vertex broadcasts the same O(log n)-bit message to neighbors."
+      "label": "CONGEST_BC: each vertex broadcasts the same O(log n)-bit message to neighbors.",
+      "parts": [
+        "CONGEST_BC: each vertex broadcasts the same ",
+        {
+          "math": "O(log n)"
+        },
+        "-bit message to neighbors."
+      ]
     },
     "auto-graph-2c2b44d50352f53722f0": {
       "kind": "graph",
@@ -72312,6 +76915,22 @@
       "kind": "assumption",
       "label": "Source result (bkms26-dominating-set-all), evaluated on its transformed instance: Each vertex knows its predecessor and successor and has a unique identifier. Communication is bidirectional.\n\nConnect a dominating set locally: The input is nonempty, connected and unweighted, and nodes have distinct identifiers. Run the source MDS algorithm on this same graph first. Three LOCAL rounds reveal radius-three neighborhoods including dominating-set flags. Nearest-dominator clusters, with identifier tie-breaking, have radius one; contracting them produces a connected depth-one minor H with |D| vertices. For each adjacent cluster pair choose one canonical dominator-to-dominator path of length at most three. In one more round its endpoints notify its at most two internal vertices. Return D and all selected internal vertices. The checked size count is |D′|≤|D|+2|E(H)|≤(1+2∇₁)|D|. As OPT_f(MDS)≤OPT_MDS≤OPT_CDS, integral or fractional MDS benchmarks can seed an integral-OPT_CDS guarantee; the original benchmark stays in source provenance. Planar shallow minors have density at most 3, giving multiplier 7. Forest and pseudoforest shallow minors have density at most 1, giving multiplier 3. These bounds also apply through the graph-class inclusion network. This connector uses unrestricted LOCAL messages. A CONGEST or Anonymous source algorithm can seed it in LOCAL with the necessary identifiers; the derived algorithm is labelled LOCAL. No four-round CONGEST/anonymous connector or lower-bound transfer is inferred. Clarification pending: preprint Lemma 16 states the stronger size bound 2d|D|. On P9, D={2,5,8} and valid depth-one density bound d=1 give 6, but every connected dominating set has size at least 7. The atlas therefore uses the independently checked 1+2∇₁ count. This example concerns the size lemma and does not itself refute Theorem 17’s approximation ratio. Connected unweighted input. Preserve source randomness, identifiers, parameter knowledge and initial-input conventions. The displayed target benchmark is integral OPT."
     },
+    "auto-parameter-d70d146102b1dd115cf7": {
+      "kind": "parameter",
+      "label": "Source result (gen-jpp26-base), evaluated on its transformed instance: 1 < p, q ≤ Δ + 1. The paper writes Δ for the maximum closed-neighborhood size.\n\nSymbols not instantiated by a reduction retain their source meaning on the transformed input instance; they are not silently identified with parameters of the resulting physical graph.\n\nDomination on the line graph: exact instance substitutions n=m, Δ=Δ_L, m=m_L."
+    },
+    "auto-assumption-84f9bac5c5ad82e67a75": {
+      "kind": "assumption",
+      "label": "Source result (gen-jpp26-base), evaluated on its transformed instance: Vertices initially know n and the maximum degree.\n\nDomination on the line graph: A selected vertex of L(G) corresponds to the original edge. Feasibility and cardinality OPT agree; weighted transfer additionally requires an algorithm accepting the corresponding vertex weights. Assign each virtual edge-node to an endpoint. With unrestricted LOCAL messages, a virtual round routes through shared endpoints in at most two physical rounds; constant setup and output notification give O(T+1). The source algorithm must accept the line graph’s n′, Δ′, IDs and any supplied parameters. Obtaining global information is not free. A line graph can be much denser and need not preserve planarity: the line graph of a star is a clique. This recipe claims LOCAL only. Arbitrary different messages along virtual adjacencies can create congestion at physical edges, so an O(T) CONGEST simulation is not inferred. Exact algorithm substitutions use n′=m and Δ′=Δ_L, where Δ_L=max_{uv∈E(G)}(deg(u)+deg(v)−2). The displayed 2Δ−2 is an upper bound, not an exact substitution in a nonmonotone theorem. For simple G, m_L=sum_v binom(deg(v),2) is the exact number of edges of L(G). It is retained symbolically rather than replaced by a monotone upper bound. Apply the dominating-set algorithm to L(G); generic transfer is certified only from unrestricted general-graph LOCAL algorithms. Virtual line-graph rounds route through shared endpoints in at most two physical rounds. Retain global-input assumptions; setup and output notification are included. Here m=|E(G)| and Δ_L=max over uv∈E(G) of (deg(u)+deg(v)−2), the exact maximum degree of L(G); Δ_L≤2Δ−2. If m=0, return the empty edge set locally. For simple G, m_L=sum_v binom(deg(v),2) is the exact number of edges of L(G). It is retained symbolically rather than replaced by a monotone upper bound.\n\nThe source CONGEST algorithm is simulated in LOCAL; this reduction claims the resulting LOCAL bound only."
+    },
+    "auto-parameter-e8da9aaf5d9d66e6ba8e": {
+      "kind": "parameter",
+      "label": "Source result (gen-jpp26-base), evaluated on its transformed instance: 1 < p, q ≤ Δ + 1. The paper writes Δ for the maximum closed-neighborhood size.\n\nSymbols not instantiated by a reduction retain their source meaning on the transformed input instance; they are not silently identified with parameters of the resulting physical graph."
+    },
+    "auto-assumption-05717cf14e62e0b6255d": {
+      "kind": "assumption",
+      "label": "Source result (gen-jpp26-base), evaluated on its transformed instance: Vertices initially know n and the maximum degree.\n\nConnect a dominating set locally: The input is nonempty, connected and unweighted, and nodes have distinct identifiers. Run the source MDS algorithm on this same graph first. Three LOCAL rounds reveal radius-three neighborhoods including dominating-set flags. Nearest-dominator clusters, with identifier tie-breaking, have radius one; contracting them produces a connected depth-one minor H with |D| vertices. For each adjacent cluster pair choose one canonical dominator-to-dominator path of length at most three. In one more round its endpoints notify its at most two internal vertices. Return D and all selected internal vertices. The checked size count is |D′|≤|D|+2|E(H)|≤(1+2∇₁)|D|. As OPT_f(MDS)≤OPT_MDS≤OPT_CDS, integral or fractional MDS benchmarks can seed an integral-OPT_CDS guarantee; the original benchmark stays in source provenance. Planar shallow minors have density at most 3, giving multiplier 7. Forest and pseudoforest shallow minors have density at most 1, giving multiplier 3. These bounds also apply through the graph-class inclusion network. This connector uses unrestricted LOCAL messages. A CONGEST or Anonymous source algorithm can seed it in LOCAL with the necessary identifiers; the derived algorithm is labelled LOCAL. No four-round CONGEST/anonymous connector or lower-bound transfer is inferred. Clarification pending: preprint Lemma 16 states the stronger size bound 2d|D|. On P9, D={2,5,8} and valid depth-one density bound d=1 give 6, but every connected dominating set has size at least 7. The atlas therefore uses the independently checked 1+2∇₁ count. This example concerns the size lemma and does not itself refute Theorem 17’s approximation ratio. Connected unweighted input. Preserve source randomness, identifiers, parameter knowledge and initial-input conventions. The displayed target benchmark is integral OPT.\n\nThe source CONGEST algorithm is simulated in LOCAL; this reduction claims the resulting LOCAL bound only."
+    },
     "auto-parameter-9dbb947b6d84ae7a6543": {
       "kind": "parameter",
       "label": "Source result (pic-large-50-dom), evaluated on its transformed instance: Fixed integer t ≥ 2.\n\nSymbols not instantiated by a reduction retain their source meaning on the transformed input instance; they are not silently identified with parameters of the resulting physical graph.",
@@ -72583,6 +77202,12 @@
         "math": "0 < ε < 1/2"
       }
     ],
+    "0 < ε < 1/2.": [
+      {
+        "math": "0 < ε < 1/2"
+      },
+      "."
+    ],
     "0 < ε < 1/4": [
       {
         "math": "0 < ε < 1/4"
@@ -72642,6 +77267,13 @@
       },
       " is the maximum degree."
     ],
+    "0 < ε < 3/4.": [
+      "0 < ",
+      {
+        "math": "ε"
+      },
+      " < 3/4."
+    ],
     "0 < ε < ε₀ for a positive constant ε₀.": [
       "0 < ",
       {
@@ -72676,6 +77308,17 @@
       {
         "math": "0 < ε ≤ 1"
       }
+    ],
+    "1 < p, q ≤ Δ + 1. The paper writes Δ for the maximum closed-neighborhood size.": [
+      "1 < p, q ",
+      {
+        "math": "≤ Δ"
+      },
+      " + 1. The paper writes ",
+      {
+        "math": "Δ"
+      },
+      " for the maximum closed-neighborhood size."
     ],
     "A fixed Euler-genus bound g, including nonorientable surfaces.": [
       "A fixed Euler-genus bound ",
@@ -72943,6 +77586,13 @@
       },
       ",k,t known; includes bounded-degree minor-free classes."
     ],
+    "CONGEST_BC: each vertex broadcasts the same O(log n)-bit message to neighbors.": [
+      "CONGEST_BC: each vertex broadcasts the same ",
+      {
+        "math": "O(log n)"
+      },
+      "-bit message to neighbors."
+    ],
     "Choose H=K2,t as the fixed excluded minor.": [
       "Choose ",
       {
@@ -73042,11 +77692,24 @@
       },
       " bipartite"
     ],
+    "Diameter O(log n)": [
+      "Diameter ",
+      {
+        "math": "O(log n)"
+      }
+    ],
     "Diameter ≥ 4k": [
       "Diameter ",
       {
         "math": "≥ 4k"
       }
+    ],
+    "Distinct O(log n)-bit identifiers": [
+      "Distinct ",
+      {
+        "math": "O(log n)"
+      },
+      "-bit identifiers"
     ],
     "Distinct identifiers. The excluded graph H is fixed, and the proof chooses H-dependent structural diameter thresholds.": [
       "Distinct identifiers. The excluded graph ",
@@ -73192,6 +77855,13 @@
       },
       "(r) ⊆ N[r]"
     ],
+    "Fix 0 < ε < 1 independently of n.": [
+      "Fix ",
+      {
+        "math": "0 < ε < 1"
+      },
+      " independently of n."
+    ],
     "Fix 0 < ε < 1. This is the paper’s loss factor α = 1/(1 − ε).": [
       "Fix ",
       {
@@ -73206,6 +77876,20 @@
         "math": "ε"
       },
       ")."
+    ],
+    "Fix 0 < ε < 1/2.": [
+      "Fix ",
+      {
+        "math": "0 < ε < 1/2"
+      },
+      "."
+    ],
+    "Fix 0 < ε < 1/3.": [
+      "Fix ",
+      {
+        "math": "0 < ε < 1"
+      },
+      "/3."
     ],
     "Fix 0 < ε < 2. This is the paper’s factor α = 1 + ε.": [
       "Fix 0 < ",
@@ -73274,6 +77958,28 @@
         "math": "≤ α"
       },
       " < 3, giving a fraction greater than 1/3 and at most 2/3."
+    ],
+    "Fix a constant ε > 0. The hidden constants can depend on ε.": [
+      "Fix a constant ",
+      {
+        "math": "ε > 0"
+      },
+      ". The hidden constants can depend on ",
+      {
+        "math": "ε"
+      },
+      "."
+    ],
+    "Fix k ≥ 2 and 0 < ε < 1 − 1/k.": [
+      "Fix ",
+      {
+        "math": "k ≥ 2"
+      },
+      " and ",
+      {
+        "math": "0 < ε < 1"
+      },
+      " − 1/k."
     ],
     "Fix α ≥ 3/2 within the three-color output alphabet.": [
       "Fix ",
@@ -73815,6 +78521,13 @@
         "math": "ε"
       },
       ")²) and independent of n and maximum degree"
+    ],
+    "For any ε > 0. Using an upper bound on n in the round formula suffices.": [
+      "For any ",
+      {
+        "math": "ε > 0"
+      },
+      ". Using an upper bound on n in the round formula suffices."
     ],
     "For every vertex, its induced radius-r ball becomes a graph of Euler genus at most g after deleting at most a vertices. The bound is for a class of asymptotic dimension at most d; its control function is fixed.": [
       "For every vertex, its induced radius-",
@@ -74425,6 +79138,12 @@
         "math": "Aᵢⱼ ≥ 1"
       }
     ],
+    "O(log n)-bit messages": [
+      {
+        "math": "O(log n)"
+      },
+      "-bit messages"
+    ],
     "One may take c=⌈∇₁(G)⌉ if this value is supplied. A larger known integer upper bound is also allowed; the guarantee uses the supplied c.": [
       "One may take ",
       {
@@ -75010,6 +79729,13 @@
       },
       "-colored"
     ],
+    "Weights and their maximum/minimum ratio have O(log n)-bit encodings.": [
+      "Weights and their maximum/minimum ratio have ",
+      {
+        "math": "O(log n)"
+      },
+      "-bit encodings."
+    ],
     "Witnesses allow extra degree-one vertices attached at one endpoint. Distinct identifiers in {1,…,|V(G)|}.": [
       "Witnesses allow extra degree-one vertices attached at one endpoint. Distinct identifiers in {1,…,|V(",
       {
@@ -75021,6 +79747,36 @@
       {
         "math": "a=3"
       }
+    ],
+    "d = Δ + 1 and L = log_α d. The parameter satisfies 1 < α ≤ min{d, log n}.": [
+      "d = ",
+      {
+        "math": "Δ"
+      },
+      " + 1 and L = log_",
+      {
+        "math": "α"
+      },
+      " d. The parameter satisfies 1 < ",
+      {
+        "math": "α"
+      },
+      " ≤ min{d, log n}."
+    ],
+    "d = Δ + 1 and L = log_α d. The parameter satisfies 1 < α ≤ min{d, log n}. Fix 0 < c < 1.": [
+      "d = ",
+      {
+        "math": "Δ"
+      },
+      " + 1 and L = log_",
+      {
+        "math": "α"
+      },
+      " d. The parameter satisfies 1 < ",
+      {
+        "math": "α"
+      },
+      " ≤ min{d, log n}. Fix 0 < c < 1."
     ],
     "f ≤ k": [
       {
@@ -76511,6 +81267,11 @@
       "large ",
       {
         "math": "s"
+      }
+    ],
+    "O(log n)": [
+      {
+        "math": "O(log n)"
       }
     ]
   }
