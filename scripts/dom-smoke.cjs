@@ -88,7 +88,7 @@ function assertProblemRegions(state={},label='problem regions'){
     assert.ok(!cell.querySelector('[data-tex]').dataset.tex.includes('expectation'), 'qualification stays outside the formula, including on derived results');
   }
   const coveredProblems=Array.from(w.AtlasCore.catalogProblemNodes);
-  assert.equal(coveredProblems.length,25);
+  assert.equal(coveredProblems.length,new Set(data.results.map(r=>r.problemScope.node)).size);
   assert.equal($$('#problem-filters [data-problem]').length,coveredProblems.length+1,'sidebar lists covered problems and All');
   assert.equal($('#problem-focus').options.length,w.AtlasCore.problemNodes.length,'network focus keeps all problem classes');
   for(const id of ['fractional-set-cover','integral-covering','integral-packing']){
@@ -96,7 +96,7 @@ function assertProblemRegions(state={},label='problem regions'){
     assert.equal($$('#problem-filters [data-problem]').some(button=>button.dataset.problem===node.label),false,'empty problem omitted from catalog choices: '+id);
     assert.ok(Array.from($('#problem-focus').options).some(option=>option.value===node.label),'empty class remains browsable in the network: '+id);
   }
-  assert.ok($('#catalog-stats').textContent.includes('25 problems'),'coverage reports the covered problem total');
+  assert.ok($('#catalog-stats').textContent.includes(coveredProblems.length+' problems'),'coverage reports the covered problem total');
   for(const result of data.results.filter(r=>r.roundParameters)){
     const bound=$('.problem-button[data-result="'+result.id+'"]').closest('tr').querySelector('.round-bound');
     assert.equal(bound.getAttribute('aria-label'),result.roundsDisplay,'symbol-only function labels match the compiled expression: '+result.id);

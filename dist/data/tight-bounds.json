@@ -1049,6 +1049,690 @@
           ]
         }
       ]
+    },
+    {
+      "id": "bkms26-independent-set-exact-rounds",
+      "axis": "rounds",
+      "precision": "asymptotic",
+      "scopeLabel": "Rounds · directed cycles",
+      "parameterDomain": "Factor 1 (exact optimization).",
+      "statement": "Θ(n) rounds for each fixed ratio in the stated range, with or without randomness.",
+      "upper": {
+        "resultIds": [
+          "bkms26-independent-set-exact"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.1",
+        "statement": "Gather the labeled cycle and compute an optimal solution, with a common tie-breaking order on identifiers."
+      },
+      "lower": {
+        "resultIds": [
+          "bkms26-independent-set-exact-lower"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.1",
+        "statement": "An exact solution requires linear time, even with randomization."
+      },
+      "applications": [
+        {
+          "resultId": "bkms26-independent-set-exact",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "independent-set"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        },
+        {
+          "resultId": "bkms26-independent-set-exact-lower",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "independent-set"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bkms26-independent-set-scheme-det-rounds",
+      "axis": "rounds",
+      "precision": "asymptotic",
+      "scopeLabel": "Rounds · directed cycles",
+      "parameterDomain": "Fix 0 < ε < 1. This is the paper’s loss factor α = 1/(1 − ε).",
+      "statement": "Θ(log* n) rounds for each fixed ratio in the stated range, in deterministic LOCAL.",
+      "upper": {
+        "resultIds": [
+          "bkms26-independent-set-scheme-det"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.1",
+        "statement": "Compute a ruling set and complete the labeling on each segment. The segment lengths may depend on the accuracy."
+      },
+      "lower": {
+        "resultIds": [
+          "bkms26-independent-set-scheme-det-lower"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.1",
+        "statement": "At each fixed accuracy in this range, deterministic symmetry breaking requires Ω(log* n) rounds."
+      },
+      "applications": [
+        {
+          "resultId": "bkms26-independent-set-scheme-det",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "independent-set"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        },
+        {
+          "resultId": "bkms26-independent-set-scheme-det-lower",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "independent-set"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bkms26-dominating-set-exact-rounds",
+      "axis": "rounds",
+      "precision": "asymptotic",
+      "scopeLabel": "Rounds · directed cycles",
+      "parameterDomain": "Factor 1 (exact optimization).",
+      "statement": "Θ(n) rounds for each fixed ratio in the stated range, with or without randomness.",
+      "upper": {
+        "resultIds": [
+          "bkms26-dominating-set-exact"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.2",
+        "statement": "Gather the labeled cycle and compute an optimal solution, with a common tie-breaking order on identifiers."
+      },
+      "lower": {
+        "resultIds": [
+          "bkms26-dominating-set-exact-lower"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.2",
+        "statement": "An exact solution requires linear time, even with randomization."
+      },
+      "applications": [
+        {
+          "resultId": "bkms26-dominating-set-exact",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "dominating-set"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        },
+        {
+          "resultId": "bkms26-dominating-set-exact-lower",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "dominating-set"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bkms26-dominating-set-scheme-det-rounds",
+      "axis": "rounds",
+      "precision": "asymptotic",
+      "scopeLabel": "Rounds · directed cycles",
+      "parameterDomain": "Fix 0 < ε < 2. This is the paper’s factor α = 1 + ε.",
+      "statement": "Θ(log* n) rounds for each fixed ratio in the stated range, in deterministic LOCAL.",
+      "upper": {
+        "resultIds": [
+          "bkms26-dominating-set-scheme-det"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.2",
+        "statement": "Compute a ruling set and complete the labeling on each segment. The segment lengths may depend on the accuracy."
+      },
+      "lower": {
+        "resultIds": [
+          "bkms26-dominating-set-scheme-det-lower"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.2",
+        "statement": "At each fixed accuracy in this range, deterministic symmetry breaking requires Ω(log* n) rounds."
+      },
+      "applications": [
+        {
+          "resultId": "bkms26-dominating-set-scheme-det",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "dominating-set"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        },
+        {
+          "resultId": "bkms26-dominating-set-scheme-det-lower",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "dominating-set"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bkms26-vertex-coloring-exact-rounds",
+      "axis": "rounds",
+      "precision": "asymptotic",
+      "scopeLabel": "Rounds · directed cycles",
+      "parameterDomain": "Fix 1 ≤ α < 3/2.",
+      "statement": "Θ(n) rounds for each fixed ratio in the stated range, with or without randomness.",
+      "upper": {
+        "resultIds": [
+          "bkms26-vertex-coloring-exact"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.3",
+        "statement": "Gather the cycle and find a proper coloring with the fewest colors."
+      },
+      "lower": {
+        "resultIds": [
+          "bkms26-vertex-coloring-exact-lower"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.3",
+        "statement": "Every fixed factor strictly below 3/2 requires linear time, even with randomization."
+      },
+      "applications": [
+        {
+          "resultId": "bkms26-vertex-coloring-exact",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "vertex-coloring"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        },
+        {
+          "resultId": "bkms26-vertex-coloring-exact-lower",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "vertex-coloring"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bkms26-vertex-coloring-three-colors-rounds",
+      "axis": "rounds",
+      "precision": "asymptotic",
+      "scopeLabel": "Rounds · directed cycles",
+      "parameterDomain": "Fix α ≥ 3/2 within the three-color output alphabet.",
+      "statement": "Θ(log* n) rounds for each fixed ratio in the stated range, with or without randomness.",
+      "upper": {
+        "resultIds": [
+          "bkms26-vertex-coloring-three-colors"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.3",
+        "statement": "A proper three-coloring uses at most 3/2 times the optimum on a cycle."
+      },
+      "lower": {
+        "resultIds": [
+          "bkms26-vertex-coloring-three-colors-lower"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.3",
+        "statement": "For every fixed factor in this regime, producing a valid coloring with the specified palette takes Ω(log* n) rounds."
+      },
+      "applications": [
+        {
+          "resultId": "bkms26-vertex-coloring-three-colors",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "vertex-coloring"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        },
+        {
+          "resultId": "bkms26-vertex-coloring-three-colors-lower",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "vertex-coloring"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bkms26-domatic-partition-exact-rounds",
+      "axis": "rounds",
+      "precision": "asymptotic",
+      "scopeLabel": "Rounds · directed cycles",
+      "parameterDomain": "Fix 1 ≤ α < 3/2, giving a fraction strictly greater than 2/3.",
+      "statement": "Θ(n) rounds for each fixed ratio in the stated range, with or without randomness.",
+      "upper": {
+        "resultIds": [
+          "bkms26-domatic-partition-exact"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.4",
+        "statement": "Gather the cycle and compute a maximum domatic partition."
+      },
+      "lower": {
+        "resultIds": [
+          "bkms26-domatic-partition-exact-lower"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.4",
+        "statement": "Guaranteeing a fraction strictly greater than 2/3 requires linear time, even with randomization."
+      },
+      "applications": [
+        {
+          "resultId": "bkms26-domatic-partition-exact",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "domatic-partition"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        },
+        {
+          "resultId": "bkms26-domatic-partition-exact-lower",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "domatic-partition"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bkms26-domatic-partition-two-parts-rounds",
+      "axis": "rounds",
+      "precision": "asymptotic",
+      "scopeLabel": "Rounds · directed cycles",
+      "parameterDomain": "Fix 3/2 ≤ α < 3, giving a fraction greater than 1/3 and at most 2/3.",
+      "statement": "Θ(log* n) rounds for each fixed ratio in the stated range, with or without randomness.",
+      "upper": {
+        "resultIds": [
+          "bkms26-domatic-partition-two-parts"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.4",
+        "statement": "Example 1.4 admits a partition into two dominating sets in O(log* n) rounds. A cycle has at most three disjoint dominating sets."
+      },
+      "lower": {
+        "resultIds": [
+          "bkms26-domatic-partition-two-parts-lower"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.4",
+        "statement": "Every fixed factor in this range requires symmetry breaking in Ω(log* n) rounds, even with randomization."
+      },
+      "applications": [
+        {
+          "resultId": "bkms26-domatic-partition-two-parts",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "domatic-partition"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        },
+        {
+          "resultId": "bkms26-domatic-partition-two-parts-lower",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "domatic-partition"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bkms26-sloppy-coloring-exact-rounds",
+      "axis": "rounds",
+      "precision": "asymptotic",
+      "scopeLabel": "Rounds · directed cycles",
+      "parameterDomain": "Fix 1 ≤ α < 2.",
+      "statement": "Θ(n) rounds for each fixed ratio in the stated range, with or without randomness.",
+      "upper": {
+        "resultIds": [
+          "bkms26-sloppy-coloring-exact"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.5",
+        "statement": "Determine whether the cycle has even length and choose a cheapest proper coloring in the corresponding palette."
+      },
+      "lower": {
+        "resultIds": [
+          "bkms26-sloppy-coloring-exact-lower"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.5",
+        "statement": "A fixed factor below 2 requires linear time, even with randomization."
+      },
+      "applications": [
+        {
+          "resultId": "bkms26-sloppy-coloring-exact",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "sloppy-coloring"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        },
+        {
+          "resultId": "bkms26-sloppy-coloring-exact-lower",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "sloppy-coloring"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bkms26-sloppy-coloring-three-colors-rounds",
+      "axis": "rounds",
+      "precision": "asymptotic",
+      "scopeLabel": "Rounds · directed cycles",
+      "parameterDomain": "Fix 2 ≤ α ≤ 3.",
+      "statement": "Θ(log* n) rounds for each fixed ratio in the stated range, with or without randomness.",
+      "upper": {
+        "resultIds": [
+          "bkms26-sloppy-coloring-three-colors"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.5",
+        "statement": "Use the proper three-color palette of edge cost 2. This gives factor 2 on every cycle."
+      },
+      "lower": {
+        "resultIds": [
+          "bkms26-sloppy-coloring-three-colors-lower"
+        ],
+        "title": "Boudier et al.",
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.5",
+        "statement": "For factors up to and including 3 in this regime, randomization still requires Ω(log* n) rounds."
+      },
+      "applications": [
+        {
+          "resultId": "bkms26-sloppy-coloring-three-colors",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "sloppy-coloring"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        },
+        {
+          "resultId": "bkms26-sloppy-coloring-three-colors-lower",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "sloppy-coloring"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bkms26-dominating-set-all-zero-round-ratio",
+      "axis": "ratio",
+      "precision": "exact",
+      "scopeLabel": "Zero rounds · deterministic LOCAL",
+      "parameterDomain": "Unweighted directed cycles of arbitrary length, deterministic LOCAL, zero rounds.",
+      "statement": "The optimal worst-case zero-round guarantee is 3.",
+      "upper": {
+        "resultIds": [
+          "bkms26-dominating-set-all"
+        ],
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.2",
+        "title": "Boudier et al.",
+        "statement": "Every vertex selects itself. A vertex dominates at most three vertices of a cycle, so this gives factor 3 without communication."
+      },
+      "lower": {
+        "resultIds": [
+          "bkms26-dominating-set-scheme-det-lower",
+          "bkms26-dominating-set-exact-lower"
+        ],
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.2",
+        "title": "Boudier et al.",
+        "statement": "Every strictly better fixed guarantee takes at least Ω(log* n) deterministic rounds."
+      },
+      "applications": [
+        {
+          "resultId": "bkms26-dominating-set-all",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "dominating-set"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bkms26-domatic-partition-one-part-zero-round-ratio",
+      "axis": "ratio",
+      "precision": "exact",
+      "scopeLabel": "Zero rounds · deterministic LOCAL",
+      "parameterDomain": "Unweighted directed cycles of arbitrary length, deterministic LOCAL, zero rounds.",
+      "statement": "The optimal worst-case zero-round guarantee is 1/3.",
+      "upper": {
+        "resultIds": [
+          "bkms26-domatic-partition-one-part"
+        ],
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.4",
+        "title": "Boudier et al.",
+        "statement": "Put every vertex in the same part. This gives one dominating set and the optimum is at most three."
+      },
+      "lower": {
+        "resultIds": [
+          "bkms26-domatic-partition-two-parts-lower",
+          "bkms26-domatic-partition-exact-lower"
+        ],
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.4",
+        "title": "Boudier et al.",
+        "statement": "Every strictly better fixed guarantee takes at least Ω(log* n) deterministic rounds."
+      },
+      "applications": [
+        {
+          "resultId": "bkms26-domatic-partition-one-part",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "domatic-partition"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bkms26-sloppy-coloring-constant-label-zero-round-ratio",
+      "axis": "ratio",
+      "precision": "exact",
+      "scopeLabel": "Zero rounds · deterministic LOCAL",
+      "parameterDomain": "Unweighted directed cycles of arbitrary length, deterministic LOCAL, zero rounds.",
+      "statement": "The optimal worst-case zero-round guarantee is 100.",
+      "upper": {
+        "resultIds": [
+          "bkms26-sloppy-coloring-constant-label"
+        ],
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.5",
+        "title": "Boudier et al.",
+        "statement": "Output a at every vertex. Each edge then costs 100 and any feasible solution costs at least one per edge."
+      },
+      "lower": {
+        "resultIds": [
+          "bkms26-sloppy-coloring-above-three-lower",
+          "bkms26-sloppy-coloring-three-colors-lower",
+          "bkms26-sloppy-coloring-exact-lower"
+        ],
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.5",
+        "title": "Boudier et al.",
+        "statement": "Every strictly better fixed guarantee takes at least Ω(log* n) deterministic rounds."
+      },
+      "applications": [
+        {
+          "resultId": "bkms26-sloppy-coloring-constant-label",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "sloppy-coloring"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bkms26-sloppy-coloring-above-three-lower-rounds",
+      "axis": "rounds",
+      "precision": "asymptotic",
+      "scopeLabel": "Rounds · deterministic LOCAL",
+      "parameterDomain": "Fix 3 < α < 100.",
+      "statement": "At every fixed factor strictly between 3 and 100, deterministic sloppy coloring needs Θ(log* n) rounds.",
+      "upper": {
+        "resultIds": [
+          "bkms26-sloppy-coloring-three-colors"
+        ],
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.5",
+        "title": "Boudier et al.",
+        "statement": "Use the proper three-color palette of edge cost 2. This gives factor 2 on every cycle."
+      },
+      "lower": {
+        "resultIds": [
+          "bkms26-sloppy-coloring-above-three-lower"
+        ],
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+        "location": "Table 4, Example 1.5",
+        "title": "Boudier et al.",
+        "statement": "The deterministic lower bound continues up to, but excludes, factor 100. The deterministic factor-2 algorithm attains the matching order throughout this range."
+      },
+      "applications": [
+        {
+          "resultId": "bkms26-sloppy-coloring-above-three-lower",
+          "graphs": [
+            "directed-cycle"
+          ],
+          "problems": [
+            "sloppy-coloring"
+          ],
+          "models": [
+            "LOCAL"
+          ]
+        }
+      ]
     }
   ]
 }

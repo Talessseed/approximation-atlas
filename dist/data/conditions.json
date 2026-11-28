@@ -2212,6 +2212,172 @@
           ]
         }
       ]
+    },
+    {
+      "certificateId": "bkms26-independent-set-exact-rounds",
+      "applications": [
+        {
+          "resultId": "bkms26-independent-set-exact",
+          "conditionIds": []
+        },
+        {
+          "resultId": "bkms26-independent-set-exact-lower",
+          "conditionIds": []
+        }
+      ]
+    },
+    {
+      "certificateId": "bkms26-independent-set-scheme-det-rounds",
+      "applications": [
+        {
+          "resultId": "bkms26-independent-set-scheme-det",
+          "conditionIds": []
+        },
+        {
+          "resultId": "bkms26-independent-set-scheme-det-lower",
+          "conditionIds": []
+        }
+      ]
+    },
+    {
+      "certificateId": "bkms26-dominating-set-exact-rounds",
+      "applications": [
+        {
+          "resultId": "bkms26-dominating-set-exact",
+          "conditionIds": []
+        },
+        {
+          "resultId": "bkms26-dominating-set-exact-lower",
+          "conditionIds": []
+        }
+      ]
+    },
+    {
+      "certificateId": "bkms26-dominating-set-scheme-det-rounds",
+      "applications": [
+        {
+          "resultId": "bkms26-dominating-set-scheme-det",
+          "conditionIds": []
+        },
+        {
+          "resultId": "bkms26-dominating-set-scheme-det-lower",
+          "conditionIds": []
+        }
+      ]
+    },
+    {
+      "certificateId": "bkms26-vertex-coloring-exact-rounds",
+      "applications": [
+        {
+          "resultId": "bkms26-vertex-coloring-exact",
+          "conditionIds": []
+        },
+        {
+          "resultId": "bkms26-vertex-coloring-exact-lower",
+          "conditionIds": []
+        }
+      ]
+    },
+    {
+      "certificateId": "bkms26-vertex-coloring-three-colors-rounds",
+      "applications": [
+        {
+          "resultId": "bkms26-vertex-coloring-three-colors",
+          "conditionIds": []
+        },
+        {
+          "resultId": "bkms26-vertex-coloring-three-colors-lower",
+          "conditionIds": []
+        }
+      ]
+    },
+    {
+      "certificateId": "bkms26-domatic-partition-exact-rounds",
+      "applications": [
+        {
+          "resultId": "bkms26-domatic-partition-exact",
+          "conditionIds": []
+        },
+        {
+          "resultId": "bkms26-domatic-partition-exact-lower",
+          "conditionIds": []
+        }
+      ]
+    },
+    {
+      "certificateId": "bkms26-domatic-partition-two-parts-rounds",
+      "applications": [
+        {
+          "resultId": "bkms26-domatic-partition-two-parts",
+          "conditionIds": []
+        },
+        {
+          "resultId": "bkms26-domatic-partition-two-parts-lower",
+          "conditionIds": []
+        }
+      ]
+    },
+    {
+      "certificateId": "bkms26-sloppy-coloring-exact-rounds",
+      "applications": [
+        {
+          "resultId": "bkms26-sloppy-coloring-exact",
+          "conditionIds": []
+        },
+        {
+          "resultId": "bkms26-sloppy-coloring-exact-lower",
+          "conditionIds": []
+        }
+      ]
+    },
+    {
+      "certificateId": "bkms26-sloppy-coloring-three-colors-rounds",
+      "applications": [
+        {
+          "resultId": "bkms26-sloppy-coloring-three-colors",
+          "conditionIds": []
+        },
+        {
+          "resultId": "bkms26-sloppy-coloring-three-colors-lower",
+          "conditionIds": []
+        }
+      ]
+    },
+    {
+      "certificateId": "bkms26-dominating-set-all-zero-round-ratio",
+      "applications": [
+        {
+          "resultId": "bkms26-dominating-set-all",
+          "conditionIds": []
+        }
+      ]
+    },
+    {
+      "certificateId": "bkms26-domatic-partition-one-part-zero-round-ratio",
+      "applications": [
+        {
+          "resultId": "bkms26-domatic-partition-one-part",
+          "conditionIds": []
+        }
+      ]
+    },
+    {
+      "certificateId": "bkms26-sloppy-coloring-constant-label-zero-round-ratio",
+      "applications": [
+        {
+          "resultId": "bkms26-sloppy-coloring-constant-label",
+          "conditionIds": []
+        }
+      ]
+    },
+    {
+      "certificateId": "bkms26-sloppy-coloring-above-three-lower-rounds",
+      "applications": [
+        {
+          "resultId": "bkms26-sloppy-coloring-above-three-lower",
+          "conditionIds": []
+        }
+      ]
     }
   ]
 }

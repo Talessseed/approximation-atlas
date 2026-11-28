@@ -420,6 +420,39 @@
       "description": "Estimate a per-vertex density parameter. This estimation task is kept separate from covering and packing optimization problems.",
       "outputKind": "estimate",
       "benchmarkKind": "result-specific"
+    },
+    {
+      "id": "vertex-coloring",
+      "label": "Minimum vertex coloring",
+      "aliases": [
+        "Minimum vertex colouring",
+        "Chromatic number",
+        "Minimum coloring"
+      ],
+      "description": "Give adjacent vertices different colors while minimizing the number of colors used. The allowed palette is specified by the result.",
+      "outputKind": "vertex-coloring",
+      "benchmarkKind": "integral-optimum"
+    },
+    {
+      "id": "domatic-partition",
+      "label": "Maximum domatic partition",
+      "aliases": [
+        "Domatic number",
+        "Domatic partition"
+      ],
+      "description": "Partition the vertices into as many dominating sets as possible.",
+      "outputKind": "vertex-partition",
+      "benchmarkKind": "integral-optimum"
+    },
+    {
+      "id": "sloppy-coloring",
+      "label": "Sloppy coloring",
+      "aliases": [
+        "Sloppy colouring"
+      ],
+      "description": "Minimize the sum of the edge costs in Example 1.5. Three disjoint palettes allow proper two-colorings, proper three-colorings, or three-colorings with one permitted monochromatic pair.",
+      "outputKind": "vertex-labeling",
+      "benchmarkKind": "integral-optimum"
     }
   ],
   "edges": [
@@ -839,7 +872,10 @@
     "Local density": "local-density",
     "Distance-r vertex cover": "distance-vertex-cover",
     "Distance-r connected vertex cover": "connected-distance-vertex-cover",
-    "Connected distance-r vertex cover": "connected-distance-vertex-cover"
+    "Connected distance-r vertex cover": "connected-distance-vertex-cover",
+    "Minimum vertex coloring": "vertex-coloring",
+    "Maximum domatic partition": "domatic-partition",
+    "Sloppy coloring": "sloppy-coloring"
   },
   "overrides": {
     "alipour-trianglefree-total-16": "total-dominating-set",

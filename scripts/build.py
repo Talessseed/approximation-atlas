@@ -54,7 +54,9 @@ def compile_publication_dates(papers, registry):
             assert urlparse(event['url']).scheme == 'https', paper['id']
             assert isinstance(event.get('evidence'), str) and event['evidence'], paper['id']
         first = min(events, key=lambda event:event['date'])
-        paper['firstPublished'] = {key:first[key] for key in ('date','precision','kind','url','evidence')} | {'checked':registry['checked']}
+        checked = (entry or {}).get('checked', registry['checked'])
+        calendar_date.fromisoformat(checked)
+        paper['firstPublished'] = {key:first[key] for key in ('date','precision','kind','url','evidence')} | {'checked':checked}
     return len(entries)
 
 def symbol_is_introduced(symbol, text):
@@ -897,7 +899,7 @@ def build():
             assert application['problems'] and set(application['problems'])<=problem_nodes.keys(), (cid,rid)
             assert application['models'] and set(application['models'])<=enums['model'], (cid,rid)
             r.setdefault('tightness',[]).append({'certificateId':cid,**application})
-    catalog = {'updated':'2026-11-16','papers':papers,'sourceResults':source_results,'results':results,'notation':notation,'graphNetwork':graph_network,'problemNetwork':problem_network,'reductions':reductions,'sotaFrontier':frontier,'tightBounds':tight_bounds}
+    catalog = {'updated':'2026-11-28','papers':papers,'sourceResults':source_results,'results':results,'notation':notation,'graphNetwork':graph_network,'problemNetwork':problem_network,'reductions':reductions,'sotaFrontier':frontier,'tightBounds':tight_bounds}
     compile_parameters(catalog, parameter_registry)
     compile_conditions(catalog, condition_registry)
     compile_graph_notation(catalog, json.loads((ROOT/'dist/data/graph-notation.json').read_text()))

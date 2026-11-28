@@ -1295,6 +1295,19 @@
           "evidence": "Publisher publication metadata: published-print."
         }
       ]
+    },
+    {
+      "paperId": "boudier-cycles-2026",
+      "events": [
+        {
+          "date": "2026-02-13",
+          "precision": "day",
+          "kind": "arxiv",
+          "url": "https://arxiv.org/abs/2602.13046",
+          "evidence": "arXiv submission history, first version (v1)."
+        }
+      ],
+      "checked": "2026-11-28"
     }
   ]
 }

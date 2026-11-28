@@ -314,7 +314,7 @@ test('accuracy and approximation slack use epsilon without rewriting unrelated p
 test('every catalog factor has an explicit classification and the global constant filter selects exactly those guarantees',()=>{
   const catalog=require('../dist/data/catalog.json');
   assert.ok(catalog.results.every(r=>typeof r.constantApproximation==='boolean'),'source and derived guarantees are both classified');
-  assert.equal(catalog.sourceResults.filter(r=>r.constantApproximation).length,32);
+  assert.equal(catalog.sourceResults.filter(r=>r.constantApproximation).length,45);
   const expected=catalog.results.filter(r=>r.constantApproximation).map(r=>r.id).sort();
   assert.ok(expected.length>catalog.sourceResults.filter(r=>r.constantApproximation).length,'classified reduction consequences are included');
   assert.deepEqual(core.filtered(catalog.results,{}, {constantRatio:true}).map(r=>r.id).sort(),expected);
@@ -527,14 +527,14 @@ test('problem prominence counts original publications supplying source or derive
     assert.equal(core.problemPublicationCount(node.id),applicable.size,node.label+': the counter agrees with all eligible source publications behind the displayed bounds');
   }
   assert.equal(core.problemPublicationCount(''),all.size,'All problems counts distinct publications across problems');
-  assert.equal(all.size,69,'computed consequences do not invent additional publications');
+  assert.deepEqual(all, new Set(catalog.sourceResults.filter(r=>r.attribution!=='folklore').map(r=>r.paperId)), 'computed consequences do not invent additional publications');
   assert.equal(core.problemPublicationCount('unknown problem'),0);
   assert.equal(core.problemPublicationCount('MDS'),core.problemPublicationCount('dominating-set'),'aliases share the canonical count');
   const expected=core.problemNodes.slice().sort((a,b)=>publications.get(b.id).size-publications.get(a.id).size||core.compareText(a.label,b.label));
   assert.deepEqual(core.problemNodes.slice().sort((a,b)=>core.compareProblems(a.label,b.label)).map(n=>n.id),expected.map(n=>n.id),'descending counts with alphabetical ties');
   assert.ok(catalog.results.some(r=>r.verification==='derived'&&r.problemScope.node==='fractional-vertex-cover'));
   assert.equal(core.problemPublicationCount('fractional-vertex-cover'),1,'a derived-only problem counts the publication that supplies its bound');
-  assert.equal(core.problemPublicationCount('connected-dominating-set'),31,'folklore-derived consequences are not counted as a new publication');
+  assert.equal(core.problemPublicationCount('connected-dominating-set'),32,'folklore-derived consequences are not counted as a new publication');
   assert.equal(core.problemPublicationCount('edge-dominating-set'),2,'attribution is checked at the original source, even when a derived row omits it');
   const before=expected.map(n=>core.problemPublicationCount(n.id));
   for(const state of [{model:'CONGEST'},{round:'logstar'},{sota:true}]){
@@ -546,8 +546,8 @@ test('catalog problem choices include source and derived bounds but omit globall
   const catalog=require('../dist/data/catalog.json'),papers=Object.fromEntries(catalog.papers.map(p=>[p.id,p]));
   const covered=new Set(catalog.results.map(result=>core.problemScope(result)?.node).filter(Boolean));
   assert.deepEqual(new Set(core.catalogProblemNodes.map(node=>node.id)),covered);
-  assert.equal(core.catalogProblemNodes.length,25);
-  assert.equal(core.problemNodes.length,28,'the complete inclusion network is preserved');
+  assert.equal(core.catalogProblemNodes.length,covered.size);
+  assert.equal(core.problemNodes.length,catalog.problemNetwork.nodes.length,'the complete inclusion network is preserved');
   for(const id of ['fractional-set-cover','integral-covering','integral-packing']){
     assert.ok(core.resolveProblem(id),'empty classes remain valid network and query targets');
     assert.equal(covered.has(id),false);
@@ -571,8 +571,8 @@ test('a future folklore-only bound makes its problem available even with zero co
   const fresh=context.window.AtlasCore;
   assert.equal(fresh.problemPublicationCount('fractional-set-cover'),0,'folklore does not acquire discovery credit');
   assert.ok(fresh.catalogProblemNodes.some(node=>node.id==='fractional-set-cover'),'coverage follows actual bounds, rather than publication counts');
-  assert.equal(fresh.catalogProblemNodes.length,26);
-  assert.equal(fresh.problemNodes.length,28);
+  assert.equal(fresh.catalogProblemNodes.length,core.catalogProblemNodes.length+1);
+  assert.equal(fresh.problemNodes.length,core.problemNodes.length);
 });
 
 test('every catalog sort is independent of source-file insertion order, including filtered views',()=>{

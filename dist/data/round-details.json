@@ -628,6 +628,48 @@
           "tex": "n"
         }
       ]
+    },
+    {
+      "resultId": "bkms26-independent-set-scheme-rand",
+      "status": "not-stated",
+      "basis": "source-asymptotic",
+      "checked": "2026-11-28",
+      "explanation": "Table 4 gives constant round complexity for each fixed approximation factor. The construction in Section 5.2 chooses its segment lengths to meet that factor. The paper does not give a round formula in ε.",
+      "evidence": [
+        {
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+          "title": "Boudier et al.",
+          "location": "Table 4 and Section 5.2"
+        }
+      ]
+    },
+    {
+      "resultId": "bkms26-dominating-set-scheme-rand",
+      "status": "not-stated",
+      "basis": "source-asymptotic",
+      "checked": "2026-11-28",
+      "explanation": "Table 4 gives constant round complexity for each fixed approximation factor. The construction in Section 5.2 chooses its segment lengths to meet that factor. The paper does not give a round formula in ε.",
+      "evidence": [
+        {
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+          "title": "Boudier et al.",
+          "location": "Table 4 and Section 5.2"
+        }
+      ]
+    },
+    {
+      "resultId": "bkms26-sloppy-coloring-above-three-rand",
+      "status": "not-stated",
+      "basis": "source-asymptotic",
+      "checked": "2026-11-28",
+      "explanation": "Table 4 gives constant round complexity for each fixed approximation factor. The construction in Section 5.2 chooses its segment lengths to meet that factor. The paper does not give a round formula in ε.",
+      "evidence": [
+        {
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S1.T4",
+          "title": "Boudier et al.",
+          "location": "Table 4 and Section 5.2"
+        }
+      ]
     }
   ]
 }

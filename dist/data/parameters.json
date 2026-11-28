@@ -2337,6 +2337,238 @@
         "description": "Minimum cardinality of a feasible solution",
         "tex": "\\mathrm{OPT}"
       }
+    ],
+    "bkms26-independent-set-exact": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      }
+    ],
+    "bkms26-independent-set-exact-lower": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      }
+    ],
+    "bkms26-independent-set-scheme-det": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      },
+      {
+        "symbol": "ε",
+        "description": "Fixed approximation accuracy in the stated range",
+        "tex": "\\varepsilon"
+      }
+    ],
+    "bkms26-independent-set-scheme-det-lower": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      },
+      {
+        "symbol": "ε",
+        "description": "Fixed approximation accuracy in the stated range",
+        "tex": "\\varepsilon"
+      }
+    ],
+    "bkms26-independent-set-scheme-rand": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      },
+      {
+        "symbol": "ε",
+        "description": "Fixed approximation accuracy in the stated range",
+        "tex": "\\varepsilon"
+      }
+    ],
+    "bkms26-dominating-set-exact": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      }
+    ],
+    "bkms26-dominating-set-exact-lower": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      }
+    ],
+    "bkms26-dominating-set-scheme-det": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      },
+      {
+        "symbol": "ε",
+        "description": "Fixed approximation accuracy in the stated range",
+        "tex": "\\varepsilon"
+      }
+    ],
+    "bkms26-dominating-set-scheme-det-lower": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      },
+      {
+        "symbol": "ε",
+        "description": "Fixed approximation accuracy in the stated range",
+        "tex": "\\varepsilon"
+      }
+    ],
+    "bkms26-dominating-set-scheme-rand": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      },
+      {
+        "symbol": "ε",
+        "description": "Fixed approximation accuracy in the stated range",
+        "tex": "\\varepsilon"
+      }
+    ],
+    "bkms26-dominating-set-all": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      }
+    ],
+    "bkms26-vertex-coloring-exact": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      }
+    ],
+    "bkms26-vertex-coloring-exact-lower": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      },
+      {
+        "symbol": "α",
+        "description": "Fixed approximation factor, at least one",
+        "tex": "\\alpha"
+      }
+    ],
+    "bkms26-vertex-coloring-three-colors": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      }
+    ],
+    "bkms26-vertex-coloring-three-colors-lower": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      },
+      {
+        "symbol": "α",
+        "description": "Fixed approximation factor, at least one",
+        "tex": "\\alpha"
+      }
+    ],
+    "bkms26-domatic-partition-exact": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      }
+    ],
+    "bkms26-domatic-partition-exact-lower": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      },
+      {
+        "symbol": "α",
+        "description": "Fixed loss factor, at least one; a maximization guarantee returns at least a 1/α fraction of the optimum",
+        "tex": "\\alpha"
+      }
+    ],
+    "bkms26-domatic-partition-two-parts": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      }
+    ],
+    "bkms26-domatic-partition-two-parts-lower": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      },
+      {
+        "symbol": "α",
+        "description": "Fixed loss factor, at least one; a maximization guarantee returns at least a 1/α fraction of the optimum",
+        "tex": "\\alpha"
+      }
+    ],
+    "bkms26-domatic-partition-one-part": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      }
+    ],
+    "bkms26-sloppy-coloring-exact": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      }
+    ],
+    "bkms26-sloppy-coloring-exact-lower": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      },
+      {
+        "symbol": "α",
+        "description": "Fixed approximation factor, at least one",
+        "tex": "\\alpha"
+      }
+    ],
+    "bkms26-sloppy-coloring-three-colors": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      }
+    ],
+    "bkms26-sloppy-coloring-three-colors-lower": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      },
+      {
+        "symbol": "α",
+        "description": "Fixed approximation factor, at least one",
+        "tex": "\\alpha"
+      }
+    ],
+    "bkms26-sloppy-coloring-above-three-lower": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      },
+      {
+        "symbol": "α",
+        "description": "Fixed approximation factor, at least one",
+        "tex": "\\alpha"
+      }
+    ],
+    "bkms26-sloppy-coloring-above-three-rand": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      },
+      {
+        "symbol": "ε",
+        "description": "Fixed approximation accuracy in the stated range",
+        "tex": "\\varepsilon"
+      }
+    ],
+    "bkms26-sloppy-coloring-constant-label": [
+      {
+        "symbol": "n",
+        "description": "Number of vertices in the cycle"
+      }
     ]
   }
 }

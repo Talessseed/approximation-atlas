@@ -502,6 +502,17 @@
       ],
       "description": "Every connected component has at most one cycle. Forests are a proper subclass; each pseudoforest is outerplanar.",
       "search": true
+    },
+    {
+      "id": "directed-cycle",
+      "label": "Directed cycles",
+      "aliases": [
+        "Directed cycle",
+        "Consistently oriented cycles",
+        "Oriented cycles"
+      ],
+      "description": "Simple cycles with a consistent orientation supplied to the vertices. Messages may travel in either direction.",
+      "search": true
     }
   ],
   "edges": [
@@ -1180,6 +1191,13 @@
       "superset": "general",
       "reason": "Every graph in this family is a finite graph.",
       "lower": true
+    },
+    {
+      "subset": "directed-cycle",
+      "superset": "cycle",
+      "reason": "Forgetting the input orientation gives a cycle. A cycle algorithm may ignore it. A lower bound that holds even with the orientation also applies without it.",
+      "lower": true,
+      "reference": "boudier-cycle-model"
     }
   ],
   "references": {
@@ -1222,6 +1240,10 @@
     "cuttable-local-apex": {
       "title": "Bonamy, Das, Gavoille, Picavet, Suomela and Wesolek, Corollary 4.4 and following apex extension (PDF p. 10)",
       "url": "https://jukkasuomela.fi/doc/cuttable-distributed-problems.pdf#page=10"
+    },
+    "boudier-cycle-model": {
+      "title": "Boudier et al., Section 2.2",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/html/LIPIcs.ICALP.2026.42/LIPIcs.ICALP.2026.42.html#S2.SS2"
     }
   },
   "scopes": {
@@ -1473,6 +1495,9 @@
     "Degeneracy ≤ d": {
       "node": "density",
       "note": "Retain the stated numerical degeneracy bound d. Boundedness is equivalent to bounded arboricity, but their numerical parameters are not identified."
+    },
+    "Directed cycles": {
+      "node": "directed-cycle"
     }
   },
   "prerequisites": {
