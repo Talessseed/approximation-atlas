@@ -13,15 +13,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
     steps:
       - name: Check out source
         uses: actions/checkout@v6
@@ -44,12 +39,39 @@ jobs:
           ATLAS_JSDOM="$RUNNER_TEMP/atlas-qa/node_modules/jsdom" node scripts/math-smoke.cjs
           ATLAS_JSDOM="$RUNNER_TEMP/atlas-qa/node_modules/jsdom" \
           ATLAS_TEST_URL="file://$PWD/dist/index.html" node scripts/math-smoke.cjs
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
       - name: Upload static files
-        uses: actions/upload-pages-artifact@v4
+        id: upload
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Wait for the uploaded Pages artifact to appear in this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+        run: |
+          for delay in 1 2 4 8 16 32; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" \
+              --jq '.artifacts[] | select(.expired == false) | .id' | grep -Fxq "$ARTIFACT_ID"; then
+              exit 0
+            fi
+            sleep "$delay"
+          done
+          echo "::error::Uploaded Pages artifact $ARTIFACT_ID did not appear in run $GITHUB_RUN_ID."
+          exit 1
       - name: Deploy GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
