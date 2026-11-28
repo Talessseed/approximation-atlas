@@ -487,10 +487,10 @@ async function audit(name) {
     await audit('mobile reductions');await page.screenshot({path:resolve(output,'reductions-mobile.png')});
     await page.locator('[data-view="catalog"]').click();
     assert.equal(await page.locator('#model').isVisible(),false);
-    await page.locator('#filters-toggle').click();assert.equal(await page.locator('#model').isVisible(),true);
+    await page.locator('#phone-filter-toggle').click();assert.equal(await page.locator('#model').isVisible(),true);
     await page.locator('#model').selectOption('CONGEST');
-    await page.locator('#filters-toggle').click();assert.ok((await page.locator('#filters-count').textContent()).includes('1 active'));
-    await reset();await audit('mobile catalog');
+    await page.locator('#phone-show-results').click();assert.equal((await page.locator('#phone-filter-count').textContent()).trim(),'(1)');
+    await page.locator('#phone-filter-toggle').click();await reset();await page.locator('#phone-show-results').click();await audit('mobile catalog');
     await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:resolve(output,'mobile.png')});
     await page.setViewportSize({width:1440,height:1100});await reset();await page.evaluate(()=>window.scrollTo(0,0));
     await page.screenshot({path:resolve(output,'desktop.png')});

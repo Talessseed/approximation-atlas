@@ -331,3 +331,125 @@
   .toolbar-controls {gap: .5rem;}
   .bound-toggles {column-gap: .65rem;}
 }
+
+.phone-only {display: none;}
+@media screen {
+  .phone-reference #phone-filter-toggle {
+    display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+    border: 1px solid var(--line); border-radius: .4rem; padding-inline: .7rem;
+    min-height: 44px; color: var(--text); font-size: .78rem;
+  }
+  #phone-filter-toggle svg {width: 1rem; height: 1rem; fill: none; stroke: var(--green); stroke-width: 1.65; stroke-linecap: round;}
+  #phone-filter-count:empty {display: none;}
+  #phone-filter-toggle[aria-expanded=true] {background: var(--surface2);}
+  .phone-reference .search-row {gap: .45rem;}
+  .phone-reference .search-box {min-height: 44px;}
+  .phone-reference .search-box input {font-size: 16px; padding-block: .5rem;}
+  .phone-reference #round-filters, .phone-reference #filters-toggle {display: none;}
+  #phone-filter-panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: .5rem;
+    margin-block: .55rem; padding: .8rem;
+  }
+  #phone-filter-panel .filters {border: 0; padding: 0; max-height: none; overflow: visible;}
+  #phone-filter-panel .filter-heading {margin: 0; gap: .5rem;}
+  #phone-filter-panel .filter-heading h2 {font-size: .92rem;}
+  #phone-filter-panel .filter-fields {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; padding-top: .5rem;}
+  #phone-filter-panel .filter-block {min-width: 0; margin: 0;}
+  #phone-filter-panel .filter-block:first-child {order: 1; grid-column: 1/-1;}
+  #phone-filter-panel .filter-block:first-child :is(h3,#problem-filters) {display: none;}
+  #phone-filter-panel .filter-help {order: 2; margin: 0;}
+  #phone-filter-panel .filter-block label {margin-bottom: .25rem;}
+  #phone-filter-panel .filter-block select, #phone-filter-panel .math-select {width: 100%;}
+  #phone-filter-panel .filter-block :is(select,.math-select-trigger) {min-height: 44px;}
+  #phone-filter-panel .reference-actions {display: flex; flex-direction: column-reverse; align-items: stretch; margin: .65rem 0;}
+  #phone-filter-panel .reference-actions .result-toolbar {display: block; padding: 0; border: 0;}
+  #phone-filter-panel #result-count {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);}
+  #phone-filter-panel .toolbar-controls {display: flex; flex-wrap: wrap; gap: .3rem .75rem; justify-content: flex-start;}
+  #phone-filter-panel .toolbar-controls :is(button,select), #phone-filter-panel .sota-toggle {min-height: 42px;}
+  #phone-filter-panel .sota-legend {margin: 0;}
+  #phone-show-results {width: 100%; min-height: 44px;}
+  .phone-reference #phone-nav {
+    display: block; position: sticky; top: 0; z-index: 5;
+    background: var(--bg); padding-top: .45rem; border-bottom: 1px solid var(--line);
+  }
+  .phone-pickers {display: grid; grid-template-columns: 1.25fr 1fr; gap: .45rem;}
+  .phone-pickers label {
+    position: relative; display: grid; align-content: center; min-width: 0;
+    border: 1px solid var(--line); border-radius: .4rem; background: var(--surface);
+  }
+  .phone-pickers label>span {position: absolute; top: .22rem; left: .65rem; color: var(--dim); pointer-events: none; font-size: .62rem; font-weight: 500;}
+  .phone-pickers label::after, .phone-page-choice::after {
+    content: ''; pointer-events: none; position: absolute; right: .6rem; width: .32rem; height: .32rem;
+    border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg);
+  }
+  .phone-pickers select {
+    appearance: none; width: 100%; min-width: 0; height: 2.65rem; min-height: 46px;
+    padding: .92rem 1.45rem .12rem .65rem; border: 0; background: transparent;
+    font: 500 .8rem/1.2 var(--font-ui); text-overflow: ellipsis;
+  }
+  .phone-pickers option,.phone-page-choice option {background: var(--surface); color: var(--text);}
+  .phone-pager,#phone-page-controls {display: flex; align-items: center; justify-content: space-between;}
+  .phone-pager {min-height: 44px; gap: .35rem;}
+  #phone-range {color: var(--muted); font-size: .73rem; font-variant-numeric: tabular-nums;}
+  #phone-page-controls {gap: .1rem;}
+  #phone-page-controls button,.phone-page-choice {min-height: 44px; min-width: 44px; display: inline-grid; place-items: center;}
+  #phone-page-controls button {font: 1.4rem/1 var(--font-ui); color: var(--green);}
+  #phone-page-controls button:disabled {color: var(--dim); opacity: .42;}
+  .phone-page-choice {position: relative; padding-inline: .4rem 1.15rem; font-size: .73rem; color: var(--text);}
+  .phone-page-choice::after {right: .4rem; top: calc(50% - .22rem);}
+  .phone-page-choice select {position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;}
+  .phone-page-choice:focus-within {outline: 2px solid var(--green); outline-offset: -2px;}
+  .phone-reference #phone-cards {display: grid; gap: .65rem; padding: 0; list-style: none; margin: .6rem 0;}
+  .phone-card {
+    min-width: 0; padding: .28rem .85rem 0; border: 1px solid var(--line); border-radius: .5rem;
+    background: var(--surface); color: var(--text); overflow-wrap: anywhere;
+  }
+  .phone-card.phone-sota {background: var(--sota-bg); border-color: var(--sota-border);}
+  .phone-title {
+    display: flex; align-items: center; justify-content: space-between; gap: .45rem;
+    width: 100%; min-height: 44px; text-align: left; font: 500 1.16rem/1.18 var(--font-display); color: var(--text);
+  }
+  .phone-title>span[aria-hidden] {flex: none; color: var(--green); font: 1.05rem var(--font-ui);}
+  .phone-setting {font-size: .76rem; color: var(--muted); line-height: 1.45;}
+  .phone-badges {display: flex; flex-wrap: wrap; align-items: center; gap: .28rem .45rem; margin-top: .3rem;}
+  .phone-badges :is(.folklore-badge,.caveat-badge) {margin: 0;}
+  .phone-metrics {display: flex; flex-wrap: wrap; gap: .55rem; margin: .55rem 0 .5rem;}
+  .phone-metrics>div,.phone-metrics dd {min-width: 0; margin: 0;}
+  .phone-metrics dt {color: var(--dim); font-size: .65rem; line-height: 1.5;}
+  .phone-metrics dt:has(+dd .formula-scrollable)::after {content: ' ↔'; color: var(--green);}
+  .phone-metrics .math,.phone-metrics .round-bound {font-size: .95rem; line-height: 1.45;}
+  .phone-metrics .math {max-width: 100%;}
+  .phone-metrics .benchmark-marker {display: block; font-size: .65rem;}
+  .phone-source {
+    position: relative; display: grid; grid-template-columns: auto minmax(0,1fr) 44px; align-items: center;
+    gap: .4rem; border-top: 1px solid var(--line); min-width: 0; min-height: 44px;
+  }
+  .phone-source .model-badge {font-size: .58rem;}
+  .phone-paper {font-size: .69rem; color: var(--muted); line-height: 1.4;}
+  .phone-more {display: contents;}
+  .phone-more summary {
+    display: grid; place-items: center; align-self: stretch; min-height: 44px; min-width: 44px;
+    color: var(--muted); cursor: pointer; list-style: none; letter-spacing: .12em;
+  }
+  .phone-more summary::-webkit-details-marker {display: none;}
+  .phone-more[open] summary {color: var(--green);}
+  .phone-card-actions {display: flex; align-items: center; gap: 1.2rem; grid-column: 1/-1; border-top: 1px solid var(--line);}
+  .phone-card-actions label,.phone-card-actions button {min-height: 44px; display: inline-flex; align-items: center; gap: .4rem; font-size: .75rem;}
+  .phone-card-actions button {color: var(--green);}
+  .phone-reference #phone-cards[hidden],#phone-page-controls[hidden] {display: none;}
+  .phone-reference .primary-nav {
+    width: 100%; display: grid; grid-template-columns: 1fr .94fr 1.06fr 1.2fr .72fr;
+    gap: 0; overflow: visible;
+  }
+  .phone-reference .primary-nav a, .phone-reference .primary-nav a:last-child {
+    display: flex; flex-direction: column; justify-content: center; gap: .05rem;
+    min-width: 0; min-height: 46px; padding: .18rem 0; font-size: clamp(10px,2.9vw,13px);
+  }
+  .phone-reference .primary-nav a span {line-height: 1.05;}
+  .phone-title {padding-inline: 0;}
+  .phone-pickers label::after {top: calc(50% - .22rem);}
+  .phone-metrics>div {flex: 1 1 max-content; min-width: calc(50% - .28rem); max-width: 100%;}
+}
+@media screen and (max-height: 500px) {
+  .phone-reference #phone-nav {position: static;}
+}

@@ -31,6 +31,12 @@
   let viewportFitQueued = false;
   let rowSettingKey = '';
   const rowCache = new Map();
+  const phoneScreen = window.matchMedia?.('(max-width: 760px), (pointer: coarse) and (max-width: 1020px)');
+  const phonePageSize = 5;
+  const controlPlaces = new Map();
+  let phoneLayout = false;
+  let phonePage = 1;
+  let locateLinkedCard = false;
 
   function revealCurrentNavigation() {
     const nav=$('.primary-nav'),current=nav.querySelector('[aria-current="page"]');
@@ -42,7 +48,7 @@
 
   function fitResultsViewport() {
     const frame=$('#result-scroll');
-    if (state.view !== 'catalog') return;
+    if (state.view !== 'catalog' || phoneLayout) return;
     const bottom = window.innerHeight - 12;
     const sidebar = $('.filters');
     // Measure the top of the grid in the document, even when the sidebar is sticky.
@@ -63,6 +69,8 @@
   function readLocation() {
     const [view, query = ''] = location.hash.slice(1).split('?');
     const params = new URLSearchParams(query);
+    const pageNumber = Number(params.get('page'));
+    phonePage = Number.isSafeInteger(pageNumber) && pageNumber > 0 ? pageNumber : 1;
     state = {...defaults,view:views.includes(view)?view:'catalog'};
     for (const key of Object.keys(defaults)) if (key !== 'view' && params.has(key)) state[key] = typeof defaults[key] === 'boolean' ? params.get(key) === '1' : params.get(key);
     if (state.round && !core.roundOrder.includes(state.round)) state.round = '';
@@ -74,22 +82,26 @@
     for(const [key,values] of Object.entries(options)) if(state[key] && !values.includes(state[key])) state[key]=defaults[key];
     if(state.reduction&&!core.reductions.some(r=>r.id===state.reduction))state.reduction='';
     activeResult = resultMap[params.get('result')] ? params.get('result') : '';
+    locateLinkedCard=Boolean(activeResult)&&!params.has('page');
     if(params.get('result')&&!activeResult)notify('This result link is unavailable. Showing the reference instead.');
   }
   function viewUrl(resultId = '') {
     const params = new URLSearchParams();
     for (const [key,value] of Object.entries(state)) if (key !== 'view' && value !== defaults[key]) params.set(key,typeof value==='boolean'?(value?'1':'0'):value);
+    if (phonePage > 1 && state.view === 'catalog') params.set('page',phonePage);
     if (resultId) params.set('result',resultId);
     const query=params.toString();
     return '#'+state.view+(query?'?'+query:'');
   }
-  function writeLocation(mode='replace') {
+  function writeLocation(mode='replace',entry=null) {
     const hash=viewUrl(activeResult);
     if(location.hash===hash)return;
-    try {history[mode+'State'](null,'',hash);}
+    try {history[mode+'State'](entry,'',hash);}
     catch {location.hash=hash;}
   }
   function setView(view) {
+    phonePage=1;
+    if(phoneLayout)setPhoneFilters(false);
     state.view=view;activeResult='';writeLocation('push');
     if($('#detail-dialog').open)$('#detail-dialog').close();
     render();
@@ -97,8 +109,8 @@
     // Start the new view with its header visible; deep links scroll to their own targets.
     window.scrollTo({top:0,left:0,behavior:'instant'});
   }
-  function updateFilter(key,value) {state[key]=value;activeResult='';writeLocation();render();}
-  function reset() {state={...defaults,bibq:state.bibq,explorerBound:state.explorerBound};$('#search').value='';writeLocation();render();}
+  function updateFilter(key,value) {phonePage=1;state[key]=value;activeResult='';writeLocation();render();}
+  function reset() {phonePage=1;state={...defaults,bibq:state.bibq,explorerBound:state.explorerBound};$('#search').value='';writeLocation();render();}
   function notify(message) {($('#detail-dialog').open?$('#detail-dialog'):document.body).append($('#toast'));clearTimeout(toastTimer);$('#toast').textContent=message;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,3200);}
   async function copy(text,message='Copied to clipboard',filename='atlas-link.txt') {
     try {await navigator.clipboard.writeText(text);notify(message);}
@@ -292,6 +304,8 @@
   function initFilters() {
     const problems = core.catalogProblemNodes.map(n=>n.label).sort(core.compareProblems);
     $('#problem-filters').innerHTML=['',...problems].map(p=>'<button type="button" data-problem="'+esc(p)+'" aria-pressed="false">'+esc(p||'All problems')+'<span>'+core.problemPublicationCount(p)+'</span></button>').join('');
+    $('#phone-problem').innerHTML='<option value="">All problems</option>'+problems.map(p=>'<option>'+esc(p)+'</option>').join('');
+    for(const key of core.roundOrder)$('#phone-round').add(new Option(core.roundLabels[key],key));
     const tags=core.graphNodes.map(n=>n.label).sort(core.compareText);
     for(const selector of ['#graph','#class-focus'])$(selector).insertAdjacentHTML('beforeend',tags.map(t=>'<option>'+esc(t)+'</option>').join(''));
     for(const selector of ['#graph','#class-focus'])window.AtlasMathSelect?.enhance($(selector));
@@ -473,6 +487,83 @@
     const marker=region.start?'<td class="problem-region-marker" rowspan="'+region.size+'" data-region-problem="'+esc(r.problem)+'" aria-hidden="true"><span class="problem-region-bracket"></span></td>':'';
     return '<tr class="result-row'+edges+(core.sotaApplies(r,state)?' sota-row':'')+'" data-problem-region="'+region.id+'" data-region-problem="'+esc(r.problem)+'">'+marker+'<td class="select-cell"><label class="select-target"><input type="checkbox" data-select="'+esc(r.id)+'" '+(selected.has(r.id)?'checked':'')+' aria-label="Compare '+esc(r.problem+', '+(core.effectiveApproximation(r,resultContext()).approximationDisplay||r.approximation)+', '+paperShort(p))+'"></label></td><td><button class="problem-button" data-result="'+esc(r.id)+'"'+parameterContextAttrs(r,r.problem)+'>'+parameterText(r,r.problem,false)+'</button>'+'<span class="result-statuses">'+resultBadges(r)+graphTransfer(r)+problemTransfer(r)+derivedBadge(r)+'</span><span class="cell-secondary result-setting">'+settingSummary(r)+'</span>'+'</td><td class="approx-cell">'+(r.bound==='lower'?'<span class="lower-badge">Lower bound</span><br>':'')+approxBound(r)+'</td><td class="round-cell">'+roundBound(r)+'</td><td>'+modelBadge(r)+'<span class="type-text">'+esc(r.randomization)+'</span></td><td><button class="reference-button" data-result="'+esc(r.id)+'">'+esc(paperShort(p))+'</button>'+folkloreBadge(r)+(r.dominatedBy?.length?'<button class="dominance-badge" data-result="'+esc(r.id)+'" >'+(coveredByTheorem(r)?'Covered by broader theorem':'Dominated bound')+' ↗</button>':'')+(isPreprint(p)?'<span class="preprint-mark">Preprint</span>':'')+(r.caveat?'<span class="caveat-badge">Source caveat</span>':'')+'</td><td><div class="result-actions"><button class="cite-button" type="button" data-cite="'+esc(p.id)+'" title="Copy BibTeX citation" aria-label="Copy BibTeX for '+esc(p.title)+'">BibTeX</button><button class="detail-arrow" data-result="'+esc(r.id)+'" aria-label="Details for '+esc(r.problem+', '+r.id)+'">↗</button></div></td></tr>';
   }
+  function setPhoneFilters(open) {
+    $('#phone-filter-panel').hidden=!open;
+    $('#phone-filter-toggle').setAttribute('aria-expanded',String(open));
+    if(!open)window.AtlasMathSelect?.close();
+  }
+
+  function setPhoneLayout(enabled) {
+    if(enabled===phoneLayout)return;
+    phoneLayout=enabled;
+    document.body.classList.toggle('phone-reference',enabled);
+    setPhoneFilters(false);
+    if(enabled){
+      const panel=$('#phone-filter-panel');
+      const moves=[[$('.filters'),panel],[$('.reference-actions'),panel],[$('#share'),$('.toolbar-controls')]];
+      for(const [control,destination] of moves){
+        const place=document.createComment('control position');
+        control.before(place);
+        controlPlaces.set(control,place);
+        destination.insertBefore(control,destination===panel?$('#phone-show-results'):null);
+      }
+    }else{
+      for(const [control,place] of controlPlaces)place.replaceWith(control);
+      controlPlaces.clear();
+      $('#phone-cards').replaceChildren();
+    }
+  }
+
+  function phoneCard(r) {
+    const paper=paperMap[r.paperId];
+    const badges=resultBadges(r)+graphTransfer(r)+problemTransfer(r)+derivedBadge(r)+folkloreBadge(r)
+      +(r.caveat?'<span class="caveat-badge">Source caveat</span>':'');
+    const title=esc(r.problem+', '+paperShort(paper));
+    return '<li class="phone-card'+(core.sotaApplies(r,state)?' phone-sota':'')+'">'
+      +'<div class="phone-card-heading"><button class="phone-title" data-result="'+esc(r.id)+'" aria-label="Details for '+title+'">'+parameterText(r,r.problem,false)+'<span aria-hidden="true">↗</span></button></div>'
+      +'<div class="phone-setting">'+settingSummary(r)+'</div>'
+      +(badges||r.bound==='lower'?'<div class="phone-badges">'+(r.bound==='lower'?'<span class="lower-badge">Lower bound</span>':'')+badges+'</div>':'')
+      +'<dl class="phone-metrics"><div><dt>Approximation</dt><dd class="approx-cell">'+approxBound(r)+'</dd></div>'
+      +'<div><dt>Rounds</dt><dd>'+roundBound(r)+'</dd></div></dl>'
+      +'<div class="phone-source">'+modelBadge(r)+'<span class="phone-paper">'+esc(paperShort(paper))+(isPreprint(paper)?' · preprint':'')+'</span>'
+      +'<details class="phone-more"><summary aria-label="Citation and comparison for '+title+'"><span aria-hidden="true">•••</span></summary>'
+      +'<div class="phone-card-actions"><label><input type="checkbox" data-select="'+esc(r.id)+'" '+(selected.has(r.id)?'checked ':'')+'aria-label="Compare '+title+'">Compare</label>'
+      +'<button type="button" data-cite="'+esc(paper.id)+'" aria-label="Copy BibTeX for '+esc(paper.title)+'">Copy BibTeX</button></div></details></div></li>';
+  }
+
+  function renderPhoneResults() {
+    const total=visible.length,pages=Math.max(1,Math.ceil(total/phonePageSize));
+    phonePage=Math.min(phonePage,pages);
+    const start=(phonePage-1)*phonePageSize,end=Math.min(total,start+phonePageSize);
+    $('#phone-range').textContent=pages===1?total+(total===1?' result':' results'):(start+1)+'–'+end+' of '+total+' results';
+    $('#phone-page-controls').hidden=pages===1;
+    const select=$('#phone-page');
+    if(select.options.length!==pages){
+      select.replaceChildren(...Array.from({length:pages},(_,i)=>new Option('Page '+(i+1),String(i+1))));
+    }
+    select.value=String(phonePage);
+    $('#phone-page-label').textContent=phonePage+' / '+pages;
+    $('#phone-prev').disabled=phonePage===1;
+    $('#phone-next').disabled=phonePage===pages;
+    $('#phone-cards').innerHTML=visible.slice(start,end).map(phoneCard).join('');
+    $('#phone-cards').hidden=!total;
+  }
+
+  function goToPhonePage(page) {
+    if(page===phonePage || page<1 || page>Math.ceil(visible.length/phonePageSize))return;
+    const trigger=document.activeElement;
+    phonePage=page;
+    writeLocation('push');
+    renderPhoneResults();
+    typeset($('#phone-cards'));
+    // The pager sticks while reading. Return to the first card of the new page.
+    const nav=$('#phone-nav');
+    const distance=$('#phone-cards').getBoundingClientRect().top-nav.offsetHeight;
+    if(distance<0)window.scrollBy({top:distance,behavior:'instant'});
+    // Reaching an endpoint disables the button that just received the tap.
+    if(trigger?.disabled)$('#phone-page').focus({preventScroll:true});
+  }
+
   function renderCatalog() {
     visible=core.filtered(results,paperMap,state);
     $('#search').value=state.q;
@@ -506,6 +597,25 @@
     $('#active-filters').innerHTML=tags.map(key=>'<button data-clear="'+key+'" aria-label="Clear '+esc(key==='constantRatio'?'constant ratio':key)+' filter">'+graphText(key==='sota'?'SOTA only':key==='constantRatio'?'Constant ratio only':key==='transfer'?'Model implications':key==='round'?core.roundLabels[state[key]]:key==='paper'?(paperMap[state[key]]?paperShort(paperMap[state[key]]):state[key]):key==='bound'?(state.bound==='upper'?'Algorithms':'Lower bounds'):state[key],null,false)+' ×</button>').join('');
     const advanced=['problem','paper','model','graph','randomization','bound','transfer'].filter(k=>state[k]).length;
     $('#filters-count').textContent=advanced?' · '+advanced+' active':'';
+    $('#empty').hidden=visible.length>0;
+    $('#result-scroll').hidden=phoneLayout||visible.length===0;
+    $('#export').disabled=!visible.length;
+    $('#export-bibtex').disabled=!visible.length;
+    renderCompareBar();
+    if(phoneLayout){
+      const secondary=['model','graph','randomization','bound','transfer','classTransfer','problemTransfer','sort','sota','tight','constantRatio'];
+      const count=secondary.filter(key=>state[key]!==defaults[key]).length;
+      $('#phone-filter-count').textContent=count?' ('+count+')':'';
+      $('#phone-show-results').textContent='Show '+visible.length+(visible.length===1?' result':' results');
+      $('#results-body').replaceChildren();
+      if(locateLinkedCard && activeResult){
+        const index=visible.findIndex(result=>result.id===activeResult);
+        if(index>=0)phonePage=Math.floor(index/phonePageSize)+1;
+      }
+      locateLinkedCard=false;
+      renderPhoneResults();
+      return;
+    }
     // Filtering and sorting do not change a result's formulas. Keep its DOM
     // (including MathJax SVGs) until the graph/problem setting or model changes.
     const settingKey=JSON.stringify([graphContext.target?.id,graphContext.problemTarget?.id,state.classTransfer,state.problemTransfer,state.model]);
@@ -547,11 +657,6 @@
       fragment.append(row);
     }
     $('#results-body').replaceChildren(fragment);
-    $('#empty').hidden=visible.length>0;
-    $('#result-scroll').hidden=visible.length===0;
-    $('#export').disabled=visible.length===0;
-    $('#export-bibtex').disabled=visible.length===0;
-    renderCompareBar();
   }
   function renderCompareBar() {
     $('#compare-bar').hidden=selected.size===0;
@@ -609,7 +714,10 @@
   }
   function openResult(id) {
     const r=resultMap[id];if(!r)return;
-    const p=paperMap[r.paperId];activeResult=id;writeLocation();document.title=r.problem+' · Distributed approximation atlas';
+    const phoneEntry=phoneLayout&&state.view==='catalog'&&!activeResult&&!$('#detail-dialog').open;
+    const p=paperMap[r.paperId];activeResult=id;
+    writeLocation(phoneEntry?'push':'replace',phoneEntry?{phoneResult:true}:history.state);
+    document.title=r.problem+' · Distributed approximation atlas';
     const header='<div class="dialog-eyebrow">'+modelBadge(r)+'<span>'+esc(r.randomization)+'</span><span>·</span><span>'+r.year+'</span>'+(r.bound==='lower'?'<span class="lower-badge">Lower bound</span>':'')+resultBadges(r,true)+folkloreBadge(r)+'</div><h2 id="dialog-title">'+parameterText(r,r.problem,false)+'</h2>'+(!hasSetting(r)?'<div class="dialog-subtitle">'+(r.variant?esc(r.variant)+' · ':'')+graphText(r.graphClass,r)+'</div>':'');
     const metrics='<div class="detail-metrics"><div class="metric"><span>'+(r.bound==='upper'?'Approximation guarantee':'Excluded / necessary guarantee')+'</span>'+approxBound(r)+'</div><div class="metric"><span>'+(r.bound==='lower'?'Excluded / necessary round complexity':'Round complexity')+'</span><div class="round-complexity-detail">'+detailedRoundBound(r)+'</div></div></div>';
     const transfers=graphTransferDetails(r)+problemTransferDetails(r);
@@ -713,6 +821,18 @@
   $('#search').addEventListener('input',event=>updateFilter('q',event.target.value));
   $('#search-clear').addEventListener('click',()=>{updateFilter('q','');$('#search').focus();});
   $('#filters-toggle').addEventListener('click',()=>{const expanded=$('#filters-toggle').getAttribute('aria-expanded')!=='true';$('#filters-toggle').setAttribute('aria-expanded',String(expanded));$('.filters').dataset.expanded=String(expanded);$('#filters-toggle-label').textContent=expanded?'Hide filters':'Show filters';});
+  $('#phone-filter-toggle').addEventListener('click',()=>setPhoneFilters($('#phone-filter-panel').hidden));
+  $('#phone-show-results').addEventListener('click',()=>{
+    setPhoneFilters(false);
+    $('#phone-problem').focus({preventScroll:true});
+    $('#phone-nav').scrollIntoView({block:'start',behavior:'instant'});
+  });
+  $('#phone-filter-panel').addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&!event.defaultPrevented){setPhoneFilters(false);$('#phone-filter-toggle').focus();}
+  });
+  $('#phone-next').addEventListener('click',()=>goToPhonePage(phonePage+1));
+  $('#phone-prev').addEventListener('click',()=>goToPhonePage(phonePage-1));
+  $('#phone-page').addEventListener('change',event=>goToPhonePage(Number(event.target.value)));
   $('#reset').addEventListener('click',reset);
   $('#empty-reset').addEventListener('click',reset);
   $('#export').addEventListener('click',()=>download('distributed-approximation-results.csv','\uFEFF'+core.csv(visible.map(exportRecord)),'text/csv;charset=utf-8'));
@@ -729,13 +849,41 @@
   $('#compare-open').addEventListener('click',openComparison);
   $('#compare-clear').addEventListener('click',()=>{selected.clear();$$('[data-select]').forEach(el=>el.checked=false);renderCompareBar();});
   $('#dialog-close').addEventListener('click',()=>$('#detail-dialog').close());
-  $('#detail-dialog').addEventListener('close',()=>{if(activeResult){activeResult='';writeLocation();}if(dialogOpener?.isConnected&&!dialogOpener.closest('[hidden]'))dialogOpener.focus({preventScroll:true});});
+  $('#detail-dialog').addEventListener('close',()=>{
+    if(activeResult){
+      activeResult='';
+      if(history.state?.phoneResult)history.back();
+      else writeLocation();
+      if(phoneLayout&&state.view==='catalog')document.title='Reference · Distributed approximation atlas';
+    }
+    if(dialogOpener?.isConnected&&!dialogOpener.closest('[hidden]'))dialogOpener.focus({preventScroll:true});
+  });
   $('#detail-dialog').addEventListener('click',event=>{if(event.target===$('#detail-dialog')){const box=event.target.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)event.target.close();}});
   document.addEventListener('keydown',event=>{if(event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!event.target.closest('[contenteditable="true"]')&&!/input|textarea|select/i.test(event.target.tagName)&&!$('#detail-dialog').open){event.preventDefault();if(state.view!=='catalog')setView('catalog');$('#search').focus();}});
-  window.addEventListener('hashchange',()=>{if(location.hash==='#main')return;readLocation();writeLocation();render();if(activeResult)openResult(activeResult);else if($('#detail-dialog').open)$('#detail-dialog').close();});
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==='#main')return;
+    const previous=viewUrl();
+    readLocation();
+    if(!phoneLayout||previous!==viewUrl()||(locateLinkedCard&&!history.state?.phoneResult))render();
+    locateLinkedCard=false;
+    writeLocation('replace',history.state);
+    if(activeResult)openResult(activeResult);
+    else if($('#detail-dialog').open){
+      $('#detail-dialog').close();
+      if(phoneLayout&&state.view==='catalog')document.title='Reference · Distributed approximation atlas';
+    }
+  });
   window.addEventListener('resize',queueViewportFit);
   window.addEventListener('afterprint',queueViewportFit);
   if(window.ResizeObserver){const viewportObserver=new ResizeObserver(queueViewportFit);for(const selector of ['.site-header','#reference-controls','.filters'])viewportObserver.observe($(selector));}
   const reductionsView=window.AtlasReductionsView.create({core,data:window.ATLAS_DATA,math,typeset,esc,safeUrl,modelBadge,roundBound,approxBound,settingSummary,resultBadges,paperShort,paperMap,getState:()=>state,updateState:patch=>{state={...state,...patch};activeResult='';writeLocation();render();},openResult,showCatalog:patch=>{state={...defaults,...patch,bibq:state.bibq};setView('catalog');},notify});
-  initFilters();readLocation();writeLocation();render();if(activeResult)openResult(activeResult);
+  function switchLayout(enabled){
+    if(enabled===phoneLayout)return;
+    setPhoneLayout(enabled);
+    if(state.view==='catalog')render();
+  }
+  phoneScreen?.addEventListener('change',event=>switchLayout(event.matches));
+  window.addEventListener('beforeprint',()=>switchLayout(false));
+  window.addEventListener('afterprint',()=>switchLayout(Boolean(phoneScreen?.matches)));
+  initFilters();readLocation();setPhoneLayout(Boolean(phoneScreen?.matches));render();writeLocation();if(activeResult)openResult(activeResult);
 })();

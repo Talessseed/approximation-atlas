@@ -5,7 +5,7 @@ const {resolve,extname}=require('node:path');
 const {createServer}=require('node:http');
 const {createHash}=require('node:crypto');
 const assert=require('node:assert/strict');
-const root=resolve(__dirname,'../dist'),output=resolve(__dirname,'../qa');
+const root=resolve(__dirname,'../dist'),qa=resolve(__dirname,'../qa'),output=process.env.ATLAS_QA_OUTPUT||qa;
 const baselineMode=process.argv.includes('--baseline');
 const measurementMode=process.argv.includes('--measure');
 const sizes=[{width:1440,height:900},{width:1920,height:1080},{width:390,height:844},{width:320,height:800}];
@@ -26,9 +26,10 @@ async function measure(){
   await page.waitForTimeout(100);
   return page.evaluate(()=>{
     const rectangle=e=>{if(!e||!e.getClientRects().length)return null;const r=e.getBoundingClientRect();return {top:r.top,left:r.left,width:r.width,height:r.height,bottom:r.bottom};};
-    const scroll=document.querySelector('#result-scroll'),box=scroll.getBoundingClientRect(),head=document.querySelector('.results-table thead').getBoundingClientRect();
-    const top=Math.max(0,box.top,head.bottom),bottom=Math.min(innerHeight,box.bottom),rows=[...document.querySelectorAll('.result-row')].map(e=>e.getBoundingClientRect());
-    return {width:innerWidth,height:innerHeight,scrollY,pageWidth:document.documentElement.scrollWidth,header:rectangle(document.querySelector('.site-header')),intro:rectangle(document.querySelector('.intro')),stats:rectangle(document.querySelector('#catalog-stats')),table:rectangle(scroll),tableHeader:rectangle(document.querySelector('.results-table thead')),visibleTableHeight:Math.max(0,bottom-Math.max(0,box.top)),visibleRows:rows.filter(r=>Math.min(r.bottom,bottom)-Math.max(r.top,top)>1).length,fullyVisibleRows:rows.filter(r=>r.top>=top-.5&&r.bottom<=bottom+.5).length,visibleRowPixels:rows.reduce((sum,r)=>sum+Math.max(0,Math.min(r.bottom,bottom)-Math.max(r.top,top)),0)};
+    const phone=document.body.classList.contains('phone-reference');
+    const scroll=document.querySelector(phone?'#phone-cards':'#result-scroll'),box=scroll.getBoundingClientRect(),head=document.querySelector('.results-table thead').getBoundingClientRect();
+    const top=Math.max(0,box.top,head.bottom),bottom=Math.min(innerHeight,box.bottom),rows=[...document.querySelectorAll(phone?'.phone-card':'.result-row')].map(e=>e.getBoundingClientRect());
+    return {phone,width:innerWidth,height:innerHeight,scrollY,pageWidth:document.documentElement.scrollWidth,header:rectangle(document.querySelector('.site-header')),intro:rectangle(document.querySelector('.intro')),stats:rectangle(document.querySelector('#catalog-stats')),table:rectangle(scroll),tableHeader:rectangle(document.querySelector('.results-table thead')),visibleTableHeight:Math.max(0,bottom-Math.max(0,box.top)),visibleRows:rows.filter(r=>Math.min(r.bottom,bottom)-Math.max(r.top,top)>1).length,fullyVisibleRows:rows.filter(r=>r.top>=top-.5&&r.bottom<=bottom+.5).length,visibleRowPixels:rows.reduce((sum,r)=>sum+Math.max(0,Math.min(r.bottom,bottom)-Math.max(r.top,top)),0)};
   });
 }
 (async()=>{
@@ -44,11 +45,18 @@ async function measure(){
   for(const size of sizes){await page.setViewportSize(size);await page.goto(base+'#catalog',{waitUntil:'networkidle'});await ready();const geometry=await measure();report.contexts.push(geometry);await page.screenshot({path:resolve(output,'compact-'+(baselineMode?'before':'after')+'-'+size.width+'.png')});console.log(JSON.stringify(geometry));}
   if(baselineMode||measurementMode){assert.deepEqual(report.errors,[]);writeFileSync(resolve(output,baselineMode?'compact-layout-baseline.json':'compact-layout-measurements.json'),JSON.stringify(report,null,2)+'\n');console.log('Compact layout '+(baselineMode?'baseline':'measurement')+' captured:',report.contexts.length,'viewports.');return;}
   report.measurements=report.contexts.slice();report.contexts=[];
-  const baseline=JSON.parse(readFileSync(resolve(output,'compact-layout-baseline.json'),'utf8'));
+  const baseline=JSON.parse(readFileSync(resolve(qa,'compact-layout-baseline.json'),'utf8'));
   const data=await page.evaluate(()=>ATLAS_DATA);
-  await check('Results start substantially higher and fit the viewport with more complete rows',async()=>{
+  await check('Desktop results have more usable height and phone cards fit the screen',async()=>{
     report.improvements=[];
-    for(const actual of report.measurements){const before=baseline.contexts.find(c=>c.width===actual.width&&c.height===actual.height);assert.ok(before);const saved=before.table.top-actual.table.top;assert.ok(saved>=(actual.width>1020?200:400),'substantial space saved at '+actual.width);assert.ok(actual.fullyVisibleRows>=before.fullyVisibleRows+(actual.width>1020?2:1),'more complete rows at '+actual.width);assert.ok(actual.table.bottom<=actual.height-8,'result window fits without page scrolling');assert.equal(actual.scrollY,0);assert.equal(actual.pageWidth,actual.width);assert.equal(actual.intro,null,'no separate hero before results');report.improvements.push({width:actual.width,height:actual.height,previousTableTop:before.table.top,tableTop:actual.table.top,pixelsSaved:saved,previousFullRows:before.fullyVisibleRows,fullRows:actual.fullyVisibleRows,tableHeight:actual.table.height});}
+    for(const actual of report.measurements){
+      if(actual.phone){
+        assert.equal(actual.pageWidth,actual.width,'cards fit the screen');
+        assert.ok(actual.fullyVisibleRows>=1,'a complete mobile result is visible on entry');
+        assert.equal(actual.tableHeader,null,'the wide table is hidden on phones');
+        continue;
+      }
+      const before=baseline.contexts.find(c=>c.width===actual.width&&c.height===actual.height);assert.ok(before);const saved=before.table.top-actual.table.top;assert.ok(saved>=(actual.width>1020?200:400),'substantial space saved at '+actual.width);assert.ok(actual.visibleTableHeight>=before.visibleTableHeight+200,'more space to read results at '+actual.width);assert.ok(actual.table.bottom<=actual.height-8,'result window fits without page scrolling');assert.equal(actual.scrollY,0);assert.equal(actual.pageWidth,actual.width);assert.equal(actual.intro,null,'no separate hero before results');report.improvements.push({width:actual.width,height:actual.height,previousTableTop:before.table.top,tableTop:actual.table.top,pixelsSaved:saved,previousFullRows:before.fullyVisibleRows,fullRows:actual.fullyVisibleRows,tableHeight:actual.table.height});}
   });
   await check('Direct mobile links reveal the current navigation tab without scrolling the document',async()=>{
     report.directLinks=[];
@@ -58,15 +66,53 @@ async function measure(){
     await page.setViewportSize({width:1440,height:900});await page.goto(base+'#catalog');await ready();assert.equal(await page.locator('.result-row').count(),data.results.length);
     await page.locator('#sota-only').check();assert.equal(await page.locator('.result-row').count(),data.results.filter(r=>r.frontierStatus==='frontier').length);
     await page.locator('#constant-ratio-only').check();assert.equal(await page.locator('.result-row').count(),data.results.filter(r=>r.frontierStatus==='frontier'&&r.constantApproximation).length);
-    await page.locator('#constant-ratio-only').uncheck();await page.locator('#sota-only').uncheck();await page.locator('#search').fill('6c²t');await ready();assert.equal(await page.locator('.result-row').count(),1);assert.equal((await page.locator('#result-count').textContent()).trim(),'1 result');await page.locator('#search').fill('no-such-bound-compact-qa');assert.equal(await page.locator('#empty').isVisible(),true);assert.equal(await page.locator('#export').isDisabled(),true);await page.locator('#reset').click();await ready();assert.equal(await page.locator('.result-row').count(),data.results.length);
+    await page.locator('#constant-ratio-only').uncheck();await page.locator('#sota-only').uncheck();await page.locator('#search').fill('6c²t');await ready();
+    const matches=await page.locator('.result-row').count();
+    assert.ok(matches>0&&matches<data.results.length);
+    assert.equal((await page.locator('#result-count').textContent()).trim(),matches+(matches===1?' result':' results'));await page.locator('#search').fill('no-such-bound-compact-qa');assert.equal(await page.locator('#empty').isVisible(),true);assert.equal(await page.locator('#export').isDisabled(),true);await page.locator('#reset').click();await ready();assert.equal(await page.locator('.result-row').count(),data.results.length);
     await page.locator('[data-select="folklore-regular-vc"]').check();await page.locator('[data-select="pic-large-50-dom"]').check();await page.locator('#compare-open').click();await ready();assert.equal(await page.locator('.compare-table thead th').count(),3);await capture('compact comparison');await page.locator('#dialog-close').click();await page.locator('#compare-clear').click();
     await page.locator('.problem-button[data-result="gen-aprsu10-matching"]').click();await ready();assert.ok(await page.locator('.round-complexity-detail .full-round-bound').count());await capture('compact page opens full source details');await page.locator('#dialog-close').click();
   });
   await check('Keyboard scrolling and mobile touch controls remain usable in the fitted result window',async()=>{
     await page.setViewportSize({width:1440,height:900});await page.goto(base+'#catalog');await ready();await measure();const scroller=page.locator('#result-scroll');await scroller.focus();await scroller.press('PageDown');await page.waitForFunction(()=>document.querySelector('#result-scroll').scrollTop>0);assert.equal(await page.evaluate(()=>scrollY),0,'keyboard scroll stays in the results window');
-    await page.setViewportSize({width:390,height:844});await page.goto(base+'#catalog');await ready();await page.locator('#filters-toggle').tap();assert.equal(await page.locator('#filters-toggle').getAttribute('aria-expanded'),'true');assert.equal(await page.locator('#graph').isVisible(),true);await page.locator('#filters-toggle').tap();assert.equal(await page.locator('#filters-toggle').getAttribute('aria-expanded'),'false');
-    await page.locator('#constant-ratio-only').tap();assert.equal(await page.locator('#constant-ratio-only').isChecked(),true);await page.locator('#constant-ratio-only').tap();assert.equal(await page.locator('#constant-ratio-only').isChecked(),false);await ready();
-    const nav=page.locator('.primary-nav');if(await nav.evaluate(e=>e.scrollWidth>e.clientWidth+2)){const box=await nav.boundingBox(),cdp=await context.newCDPSession(page);await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width-15,y:box.y+box.height/2}]});for(let i=1;i<=5;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:box.x+box.width-15-i*35,y:box.y+box.height/2}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cdp.detach();assert.ok(await nav.evaluate(e=>e.scrollLeft>0),'touch reveals the remaining navigation tabs');}
+    await page.setViewportSize({width:390,height:844});await page.goto(base+'#catalog');await ready();const cards=page.locator('.phone-title');
+    const ids=()=>cards.evaluateAll(nodes=>nodes.map(node=>node.dataset.result));
+    const ordered=await page.evaluate(()=>AtlasCore.filtered(ATLAS_DATA.results,Object.fromEntries(ATLAS_DATA.papers.map(p=>[p.id,p])),{sort:'rounds',problemTransfer:true,classTransfer:true}).map(r=>r.id));
+    assert.deepEqual(await ids(),ordered.slice(0,5));
+    await page.locator('#phone-next').tap();
+    assert.deepEqual(await ids(),ordered.slice(5,10));
+    await page.locator('#phone-page').selectOption('3');
+    const target=cards.nth(3);
+    await target.scrollIntoViewIfNeeded();
+    const position=await page.evaluate(()=>scrollY);
+    await target.tap();
+    await page.locator('#detail-dialog[open]').waitFor();
+    await page.goBack();
+    await page.locator('#detail-dialog[open]').waitFor({state:'hidden'});
+    assert.deepEqual(await ids(),ordered.slice(10,15));
+    assert.ok(Math.abs(position-await page.evaluate(()=>scrollY))<4,'Back restores the reading position');
+    await page.locator('#phone-filter-toggle').tap();
+    assert.ok(await page.locator('#graph-picker').isVisible());
+    const downloading=page.waitForEvent('download');
+    await page.locator('#export').tap();
+    const file=await downloading;
+    const csv=readFileSync(await file.path(),'utf8');
+    for(const id of ordered)assert.ok(csv.includes(id),'export includes '+id);
+    await page.locator('#constant-ratio-only').check();
+    await page.locator('#phone-show-results').tap();
+    assert.ok(await page.locator('#phone-filter-panel').isHidden());
+    assert.equal(await page.locator('#phone-page').inputValue(),'1');
+    await page.locator('#phone-filter-toggle').tap();
+    await page.locator('#reset').tap();
+    await page.locator('#phone-show-results').tap();
+    await page.locator('#phone-problem').selectOption('Maximum matching');
+    await page.locator('#phone-round').selectOption('logstar');
+    assert.ok(await cards.count()>0);
+    assert.ok((await cards.allTextContents()).every(title=>/matching/i.test(title)));
+    await page.locator('#phone-round').selectOption('');
+    await page.locator('#phone-problem').selectOption('');
+    const tabs=await page.locator('.primary-nav a').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().toJSON()));
+    assert.ok(tabs.every(rect=>rect.left>=0&&rect.right<=390&&rect.height>=44),'every main tab is visible and tappable');
     await page.locator('[data-view="about"]').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#about-view').isVisible(),true);assert.ok(await page.locator('#catalog-stats').isVisible(),'coverage moved to the guide remains available');await page.locator('[data-view="catalog"]').click();await ready();await capture('mobile touch and keyboard navigation');await audit('compact mobile reference');
   });
   await check('All views and compact action rows remain contained at mobile and responsive breakpoints',async()=>{

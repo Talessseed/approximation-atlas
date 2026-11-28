@@ -9,7 +9,7 @@
   <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=20261128-sleeping">
   <link rel="stylesheet" href="math-select.css?v=20261128-sleeping">
-  <link rel="stylesheet" href="refinement.css?v=20261128-sleeping">
+  <link rel="stylesheet" href="refinement.css?v=20261128-phone">
   <script src="data/catalog.js?v=20261128-literature" defer></script>
   <script src="core.js?v=20261128-sleeping" defer></script>
   <script src="math.js?v=20261128-sleeping" defer></script>
@@ -18,7 +18,7 @@
   <script src="reductions.js?v=20261128-sleeping" defer></script>
   <script src="network-layout.js?v=20261128-sleeping" defer></script>
   <script src="network.js?v=20261128-sleeping" defer></script>
-  <script src="app.js?v=20261128-sleeping" defer></script>
+  <script src="app.js?v=20261128-phone" defer></script>
 </head>
 <body data-current-view="catalog">
   <a class="skip-link" href="#main">Skip to results</a>
@@ -56,16 +56,34 @@
         </aside>
         <section class="results-section" aria-label="Research results">
           <div id="reference-controls">
-          <div class="search-row"><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="search" type="search" placeholder="Search problems, classes, authors…" aria-label="Search results" aria-describedby="search-help" autocomplete="off" spellcheck="false"><button type="button" id="search-clear" class="search-clear" aria-label="Clear search" hidden>×</button><kbd>/</kbd></label><button id="share" class="button subtle" title="Copy a link to these filters">Copy link</button></div>
+          <div class="search-row"><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="search" type="search" placeholder="Search problems, classes, authors…" aria-label="Search results" aria-describedby="search-help" autocomplete="off" spellcheck="false"><button type="button" id="search-clear" class="search-clear" aria-label="Clear search" hidden>×</button><kbd>/</kbd></label><button id="phone-filter-toggle" class="phone-only" type="button" aria-expanded="false" aria-controls="phone-filter-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h8m4 0h6M3 17h3m4 0h11"/><circle cx="13" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Filters<span id="phone-filter-count"></span></button><button id="share" class="button subtle" title="Copy a link to these filters">Copy link</button></div>
           <p id="search-help" class="sr-only">Search authors, problems, graph classes, or formulas. Recognized classes and problem names such as planar MDS use both inclusion networks. You can type epsilon, delta, and log-star. Press slash to focus search.</p>
           <div id="round-filters" class="round-filters" role="group" aria-label="Round complexity"></div>
           <div class="reference-actions">
           <div class="result-toolbar"><p id="result-count" aria-live="polite" aria-atomic="true">Loading the catalog…</p><div class="toolbar-controls"><label for="sort" class="sr-only">Sort results</label><select id="sort" data-filter="sort"><option value="rounds">Rounds</option><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="problem">Problem</option></select><button id="export" class="text-button" aria-label="Export CSV" title="Export filtered results as CSV">CSV ↓</button><button id="export-bibtex" class="text-button" aria-label="Export BibTeX" title="Export citations for the filtered results">BibTeX ↓</button></div></div>
           <div class="sota-legend"><span class="bound-toggles"><label class="sota-toggle" title="Best known for this setting."><input id="sota-only" type="checkbox" data-filter="sota" aria-label="SOTA only" aria-describedby="sota-filter-help"><span class="sota-badge">SOTA</span></label><label class="sota-toggle tight-toggle" title="Matching upper and lower bounds for this setting."><input id="tight-only" type="checkbox" data-filter="tight" aria-label="Tight only" aria-describedby="tight-filter-help"><span class="tight-badge">Tight</span></label><label class="sota-toggle constant-ratio-toggle" title="A fixed factor, independent of all parameters."><input id="constant-ratio-only" type="checkbox" data-filter="constantRatio" aria-label="Constant ratio only" aria-describedby="constant-ratio-help"><span class="sota-badge">Constant ratio</span></label></span><span id="sota-filter-help" class="sr-only">Best known for this setting.</span><span id="tight-filter-help" class="sr-only">Matching upper and lower bounds for this setting.</span><span id="constant-ratio-help" class="sr-only">A fixed factor, independent of all parameters.</span><a href="#about" class="criteria-help" aria-label="Read the SOTA and tightness criteria" title="SOTA and tightness criteria">?</a></div>
           </div>
+          <div id="phone-filter-panel" hidden>
+            <button id="phone-show-results" class="button" type="button">Show results</button>
+          </div>
           <div id="problem-match-note" class="graph-match-note" hidden></div><div id="graph-match-note" class="graph-match-note" hidden></div>
           <div id="active-filters" class="active-filters"></div>
           </div>
+          <div id="phone-nav" class="phone-only" aria-label="Browse results" role="navigation">
+            <div class="phone-pickers">
+              <label><span>Problem</span><select id="phone-problem" data-filter="problem"></select></label>
+              <label><span>Rounds</span><select id="phone-round" data-filter="round"><option value="">All rounds</option></select></label>
+            </div>
+            <div class="phone-pager">
+              <span id="phone-range" role="status"></span>
+              <div id="phone-page-controls">
+                <button id="phone-prev" type="button" aria-label="Previous results page">‹</button>
+                <label class="phone-page-choice"><span id="phone-page-label" aria-hidden="true"></span><select id="phone-page" aria-label="Jump to results page"></select></label>
+                <button id="phone-next" type="button" aria-label="Next results page">›</button>
+              </div>
+            </div>
+          </div>
+          <ul id="phone-cards" class="phone-only" aria-label="Matching results"></ul>
           <div id="result-scroll" class="table-scroll results-scroll" tabindex="0" role="region" aria-label="Results table; scroll for more bounds or columns"><table class="results-table"><caption class="sr-only">Distributed approximation results</caption><thead><tr><th class="problem-region-col" aria-hidden="true"></th><th scope="col" class="selection-col"><span class="sr-only">Compare</span></th><th scope="col">Problem / graph class</th><th scope="col">Approximation</th><th scope="col">Rounds</th><th scope="col">Model / type</th><th scope="col">Reference</th><th scope="col"><span class="sr-only">Citation and details</span></th></tr></thead><tbody id="results-body"></tbody></table></div>
           <div id="empty" class="empty" hidden><span aria-hidden="true">∅</span><h2>No matching results</h2><p>Try a broader graph class, model, or search term.</p><button id="empty-reset" class="button">Clear all filters</button></div>
         </section>
