@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="A source-linked atlas of distributed approximation: LOCAL, CONGEST, anonymous and SUPPORTED models, with constant and log-star rounds first.">
+  <meta name="description" content="A source-linked atlas of distributed approximation: LOCAL, CONGEST, anonymous, SUPPORTED and sleeping models, with constant and log-star rounds first.">
   <meta name="theme-color" content="#141e2d">
   <title>Atlas of Distributed Approximation</title>
   <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261127-covered-problems">
-  <link rel="stylesheet" href="math-select.css?v=20261127-covered-problems">
-  <link rel="stylesheet" href="refinement.css?v=20261127-covered-problems">
-  <script src="data/catalog.js?v=20261127-covered-problems" defer></script>
-  <script src="core.js?v=20261127-covered-problems" defer></script>
-  <script src="math.js?v=20261127-covered-problems" defer></script>
-  <script src="math-select.js?v=20261127-covered-problems" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261128-sleeping">
+  <link rel="stylesheet" href="math-select.css?v=20261128-sleeping">
+  <link rel="stylesheet" href="refinement.css?v=20261128-sleeping">
+  <script src="data/catalog.js?v=20261128-sleeping" defer></script>
+  <script src="core.js?v=20261128-sleeping" defer></script>
+  <script src="math.js?v=20261128-sleeping" defer></script>
+  <script src="math-select.js?v=20261128-sleeping" defer></script>
   <script src="vendor/mathjax/tex-svg.js" defer></script>
-  <script src="reductions.js?v=20261127-covered-problems" defer></script>
-  <script src="network-layout.js?v=20261127-covered-problems" defer></script>
-  <script src="network.js?v=20261127-covered-problems" defer></script>
-  <script src="app.js?v=20261127-covered-problems" defer></script>
+  <script src="reductions.js?v=20261128-sleeping" defer></script>
+  <script src="network-layout.js?v=20261128-sleeping" defer></script>
+  <script src="network.js?v=20261128-sleeping" defer></script>
+  <script src="app.js?v=20261128-sleeping" defer></script>
 </head>
 <body data-current-view="catalog">
   <a class="skip-link" href="#main">Skip to results</a>
@@ -45,7 +45,7 @@
           <div class="filter-block"><h3>Problem · publications</h3><div id="problem-filters" class="problem-filters"></div><label class="checkbox-label"><input id="problem-transfer" type="checkbox" data-filter="problemTransfer" checked> Use problem reductions</label></div>
           <div class="filter-block">
             <label for="model">Distributed model</label>
-            <select id="model" data-filter="model"><option value="">All models</option><option>LOCAL</option><option>CONGEST</option><option>Anonymous</option><option>SUPPORTED</option></select>
+            <select id="model" data-filter="model"><option value="">All models</option><option>LOCAL</option><option>CONGEST</option><option>Anonymous</option><option>SUPPORTED</option><option>Sleeping</option></select>
             <label class="checkbox-label"><input type="checkbox" id="transfer" data-filter="transfer"> Include model implications</label>
           </div>
           <div class="filter-block"><label for="graph">Graph class</label><select id="graph" data-filter="graph" aria-describedby="graph-help"><option value="">All graph classes</option></select><label class="checkbox-label"><input id="class-transfer" type="checkbox" data-filter="classTransfer" checked> Use inclusion network</label></div>
@@ -101,6 +101,8 @@
         <dd>Vertices have no unique identifiers. When port numbering is available, a vertex distinguishes its neighbors by locally numbering its incident edges.</dd>
         <dt><span class="model-badge supported"><img src="assets/model-supported.svg" width="26" height="26" alt="">SUPPORTED</span></dt>
         <dd>Vertices may preprocess a fixed communication graph and store information before the input is known. The round complexity counts only the rounds needed to solve each new input. <a href="https://arxiv.org/html/2212.14542#S1.SS2" target="_blank" rel="noopener">Agrawal et al., §1.2 ↗</a></dd>
+        <dt><span class="model-badge sleeping"><img src="assets/model-sleeping.svg" width="26" height="26" alt="">Sleeping</span></dt>
+        <dd>In each round, a vertex is either asleep or awake. Only awake vertices can compute or exchange messages. Awake complexity counts the maximum number of rounds any vertex is awake. Total round complexity counts all elapsed rounds.</dd>
       </dl>
       <p>Any changes to these models, or specific information given to the vertices initially, are stated in the result details.</p>
 
@@ -149,7 +151,7 @@
       <p>The organization is inspired by Florian Schager’s <a href="https://github.com/florian-schager/atlas" target="_blank" rel="noopener">Atlas of Distributed Algorithms</a>.</p>
     </section>
   </main>
-  <footer class="site-footer"><p><span class="status-dot"></span> Distributed approximation atlas <span class="footer-divider">/</span> Literature checked 15 November 2026 <span class="footer-divider" aria-hidden="true">/</span> <span>made with the help of AI</span></p><a href="data/catalog.json" download>Open data ↓</a><a href="#about">Coverage and conventions</a><a href="https://talessseed.github.io/" target="_blank" rel="noopener">Timothé's homepage ↗</a></footer>
+  <footer class="site-footer"><p><span class="status-dot"></span> Distributed approximation atlas <span class="footer-divider">/</span> Literature checked 15 November 2026 <span class="footer-divider" aria-hidden="true">/</span> <span class="ai-credit">made with the help of AI <a href="https://0rwx.com/" target="_blank" rel="noopener" aria-label="AI:W — 0rwx framework"><img src="assets/ai-w.svg" alt="AI:W" width="32" height="32"></a></span></p><a href="data/catalog.json" download>Open data ↓</a><a href="#about">Coverage and conventions</a><a href="https://talessseed.github.io/" target="_blank" rel="noopener">Timothé's homepage ↗</a></footer>
   <div id="compare-bar" class="compare-bar" hidden><div class="compare-summary"><span id="compare-count"></span><small id="compare-hidden"></small></div><button id="compare-open" class="button">Compare selected →</button><button id="compare-clear" class="text-button" aria-label="Clear comparison selection">Clear</button></div>
   <dialog id="detail-dialog" aria-labelledby="dialog-title"><button id="dialog-close" class="dialog-close" aria-label="Close details">×</button><div id="dialog-content"></div></dialog>
   <div id="toast" role="status" class="toast" hidden></div>

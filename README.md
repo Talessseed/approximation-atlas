@@ -206,7 +206,7 @@ Result fields:
 }
 ```
 
-Allowed models: `LOCAL`, `CONGEST`, `Anonymous`, `SUPPORTED`. Use assumptions for broadcast, port-numbering and message-size refinements. Allowed randomness: `Deterministic`, `Randomized`, `Unspecified`. Allowed regimes: `constant`, `parameter`, `logstar`, `degree`, `logarithmic`, `polylog`, `other`. Lower bounds have `bound: "lower"`. When a later work identifies a proof issue, add `status: "claimed"`, a visible `caveat`, and a `caveatUrl`. These fields are preserved in CSV exports. Secondary-only transcriptions must use `verification: "survey"` and make the verification limit explicit.
+Allowed models: `LOCAL`, `CONGEST`, `Anonymous`, `SUPPORTED`. Set `"sleeping": true` on a sleeping-model bound and keep the underlying communication model in `model` (for example, `CONGEST`). Both filters find the bound. Use assumptions for broadcast, port-numbering and message-size refinements. Allowed randomness: `Deterministic`, `Randomized`, `Unspecified`. Allowed regimes: `constant`, `parameter`, `logstar`, `degree`, `logarithmic`, `polylog`, `other`. Lower bounds have `bound: "lower"`. When a later work identifies a proof issue, add `status: "claimed"`, a visible `caveat`, and a `caveatUrl`. These fields are preserved in CSV exports. Secondary-only transcriptions must use `verification: "survey"` and make the verification limit explicit.
 
 Add a TeX mapping for each new guarantee and round complexity in `dist/data/notation.json`; the build rejects missing mappings. Keep the plain-text fields for search, CSV and accessible fallback. The locally bundled MathJax renderer caches SVG expressions and reuses them after filtering.
 

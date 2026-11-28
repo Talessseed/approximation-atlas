@@ -1440,7 +1440,8 @@
     {
       "id": "gen-jpp26-sleep",
       "problem": "Dominating set",
-      "variant": "Unweighted; sleeping CONGEST",
+      "variant": "Unweighted",
+      "sleeping": true,
       "objective": "min",
       "graphClass": "General",
       "model": "CONGEST",

@@ -10,6 +10,14 @@ test('model transfer follows opposite directions for upper and lower bounds',()=
   assert.equal(core.matches({...upper,bound:'lower'},{model:'LOCAL',transfer:true}),false);
   assert.equal(core.matches({...upper,model:'SUPPORTED'},{model:'LOCAL',transfer:true}),false);
 });
+test('the Sleeping filter retains the underlying communication model and both round measures',()=>{
+  const catalog = require('../dist/data/catalog.json');
+  const paper = catalog.results.find(r => r.id === 'gen-jpp26-sleep');
+  assert.ok(core.filtered(catalog.results, {}, {model:'Sleeping'}).some(r => r.id === paper.id));
+  assert.ok(core.matches(paper, {model:'CONGEST'}));
+  assert.match(paper.rounds, /total; .*awake/);
+  assert.equal(core.matches({...paper, sleeping:false}, {model:'Sleeping', transfer:true}), false);
+});
 test('regimes put universal constants before parameter-dependent and slower bounds, independent of year',()=>{
   const rows=['other','degree','parameter','logstar','polylog','constant','logarithmic'].map((roundClass,i)=>({...upper,id:String(i),roundClass}));
   assert.deepEqual(core.filtered(rows,{},{}).map(r=>r.roundClass),['constant','parameter','logstar','degree','logarithmic','polylog','other']);

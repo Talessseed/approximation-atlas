@@ -261,7 +261,7 @@
     const graph=graphMatch(result,state),problem=problemMatch(result,state);
     const graphId=graph.target?.id||graphScope(result)?.node;
     const problemId=problem.target?.id||problemScope(result)?.node;
-    const model=state.model||result.model;
+    const model=state.model==='Sleeping' ? result.model : state.model||result.model;
     const certificates=sourceCertificates.filter(c=>graph.matches&&problem.matches&&
       c.application.graphs.includes(graphId)&&c.application.problems.includes(problemId)&&c.application.models.includes(model));
     return {status:certificates.length?'tight':'source-only',certificates,sourceCertificates};
@@ -279,7 +279,9 @@
     if (state.sota && !sotaApplies(result,state)) return false;
     if (state.tight && !tightApplies(result,state)) return false;
     if (state.constantRatio && !effectiveApproximation(result,state).constantApproximation) return false;
-    if (state.model && result.model !== state.model) {
+    if (state.model === 'Sleeping') {
+      if (!result.sleeping) return false;
+    } else if (state.model && result.model !== state.model) {
       if (!state.transfer) return false;
       const compatible = result.bound === 'upper'
         ? state.model === 'LOCAL' && ['CONGEST','Anonymous'].includes(result.model)
@@ -289,7 +291,7 @@
     const query=searchContext(state).query;
     if (!query) return true;
     const rounds=effectiveRounds(result,state),approximation=effectiveApproximation(result,state);
-    const text = [result.problem,result.problemSource,result.variant,result.graphClass,result.graphClassSource,result.model,result.approximation,result.sourceMath?.approximation,result.sourceMath?.approximationDisplay,result.rounds,result.roundsDisplay,rounds.roundsDisplay,result.approximationDisplay,approximation.approximationDisplay,approximation.approximationBenchmark==='fractional'?'OPT_f fractional optimum':'',result.roundParameters?.map(p=>p.name+' '+p.symbol).join(' '),result.parameterDefinitions?.map(p=>p.symbol+' '+p.description).join(' '),result.parameters,result.assumptions,result.summary,result.attribution,result.algorithm,result.proofSketch,paper?.title,paper?.authors,paper?.venue,paper?.type,result.year].join(' ');
+    const text = [result.problem,result.problemSource,result.variant,result.graphClass,result.graphClassSource,result.sleeping ? 'Sleeping' : '',result.model,result.approximation,result.sourceMath?.approximation,result.sourceMath?.approximationDisplay,result.rounds,result.roundsDisplay,rounds.roundsDisplay,result.approximationDisplay,approximation.approximationDisplay,approximation.approximationBenchmark==='fractional'?'OPT_f fractional optimum':'',result.roundParameters?.map(p=>p.name+' '+p.symbol).join(' '),result.parameterDefinitions?.map(p=>p.symbol+' '+p.description).join(' '),result.parameters,result.assumptions,result.summary,result.attribution,result.algorithm,result.proofSketch,paper?.title,paper?.authors,paper?.venue,paper?.type,result.year].join(' ');
     return searchMatches(text, query);
   }
   function filtered(results, papers, state) {
@@ -323,6 +325,7 @@
     fields.push('setting','querySetting','inputConditions','weightCondition');
     fields.push('roundClassSource','roundParameters','approximationParameters','parameterDefinitions','roundBudgetExcluded','roundCountEvidence','roundComplexityDetails');
     fields.push('queryRoundsDisplay','queryRoundClass','queryRoundComplexityDetails','roundSpecialization','graphParameterBindings','algorithmFamily','graphParameterRoles');
+    fields.push('sleeping');
     fields.push('tightQueryStatus','tightAppliesToQuery','tightAxes','tightScope','tightCertificates');
     const escape = value => '"' + (typeof value==='object'&&value!==null?JSON.stringify(value):String(value ?? '')).replace(/^[=+@\-\t\r]/, "'$&").replace(/"/g,'""') + '"';
     return [fields.join(','),...rows.map(row => fields.map(key=>escape(row[key])).join(','))].join('\r\n');

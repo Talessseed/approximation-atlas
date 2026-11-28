@@ -217,6 +217,7 @@ def compile_conditions(catalog, registry):
             *variant.get('covered', []), *profile.get('covered', []),
             *intern('output', row['problem']),
             *intern('model', row['model']),
+            *(intern('model', 'Sleeping ' + row['model']) if row.get('sleeping') else []),
             *intern('model', row['randomization']),
             *benchmark_coverage,
         ]))

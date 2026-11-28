@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sleeping model icons · Atlas of Distributed Approximation</title>
+  <style>
+    @font-face {font-family:Manrope;src:url(../../assets/fonts/manrope-variable.woff2)}
+    @font-face {font-family:Newsreader;src:url(../../assets/fonts/newsreader-variable.woff2)}
+    :root {color-scheme:dark;font:16px/1.55 Manrope, sans-serif;background:#252729;color:#e9edf0}
+    * {box-sizing:border-box}
+    main {width:min(72rem,94%);margin:2.8rem auto}
+    h1 {font:normal clamp(2rem,4vw,3.4rem) Newsreader,serif;margin:0}
+    fieldset {border:0;padding:0;margin:1.3rem 0}
+    legend,p {color:#bec6cb}
+    .choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:.8rem 0}
+    label {cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.65rem;flex-wrap:wrap;background:#2d3033;border:1px solid #4d5257;border-radius:.45rem;padding:1rem}
+    input {accent-color:#b9acf5}
+    label:focus-within,label:has(input:checked) {border-color:#b9acf5}
+    img {width:4rem;height:4rem}
+    iframe {width:100%;height:35rem;border:1px solid #4d5257;border-radius:.45rem}
+    a {color:#85d8c5}
+    @media(max-width:680px) {.choices{gap:.45rem} label{flex-direction:column;gap:.2rem;padding:.7rem .15rem;text-align:center;font-size:.8rem} img{width:3rem;height:3rem}}
+  </style>
+</head>
+<body><main>
+  <h1>Sleeping model icons</h1>
+  <fieldset><legend>Select an icon to preview it on the result below.</legend>
+    <div class="choices">
+      <label><input type="radio" name="icon" value="crescent"><img src="crescent.svg" alt=""><strong>A · Crescent</strong></label>
+      <label><input type="radio" name="icon" value="closed-eye"><img src="closed-eye.svg" alt=""><strong>B · Closed eye</strong></label>
+      <label><input type="radio" name="icon" value="sleep-letters" checked><img src="sleep-letters.svg" alt=""><strong>C · Zz</strong></label>
+    </div>
+  </fieldset>
+  <p><a href="../../#catalog?model=Sleeping">Open the full Atlas with the Sleeping filter →</a></p>
+  <iframe title="Atlas reference with the Sleeping filter" src="../../#catalog?model=Sleeping"></iframe>
+</main>
+<script>
+  const frame = document.querySelector('iframe');
+  function preview() {
+    const choice = document.querySelector('input:checked').value;
+    const doc = frame.contentDocument;
+    let style = doc.getElementById('sleeping-icon-preview');
+    if (!style) {
+      style = doc.createElement('style');
+      style.id = 'sleeping-icon-preview';
+      doc.head.append(style);
+    }
+    const url = new URL(choice + '.svg', location.href);
+    style.textContent = '.model-badge.sleeping img {content:url("' + url.href + '")}';
+  }
+  frame.addEventListener('load', preview);
+  document.querySelector('fieldset').addEventListener('change', preview);
+</script>
+</body>
+</html>

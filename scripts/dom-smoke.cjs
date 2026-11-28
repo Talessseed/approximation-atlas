@@ -82,6 +82,11 @@ function assertProblemRegions(state={},label='problem regions'){
 
 (async()=>{
   assert.equal(rows().length,data.results.length,'all bounds render');
+  for (const result of data.results.filter(r => r.approximationDisplay.includes('in expectation'))) {
+    const cell = $('.problem-button[data-result="' + result.id + '"]').closest('tr').querySelector('.approx-cell');
+    assert.ok([...cell.querySelectorAll('.benchmark-marker')].some(el => el.textContent === 'in expectation'));
+    assert.ok(!cell.querySelector('[data-tex]').dataset.tex.includes('expectation'), 'qualification stays outside the formula, including on derived results');
+  }
   const coveredProblems=Array.from(w.AtlasCore.catalogProblemNodes);
   assert.equal(coveredProblems.length,25);
   assert.equal($$('#problem-filters [data-problem]').length,coveredProblems.length+1,'sidebar lists covered problems and All');

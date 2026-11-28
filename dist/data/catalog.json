@@ -13048,7 +13048,8 @@
     {
       "id": "gen-jpp26-sleep",
       "problem": "Dominating set",
-      "variant": "Unweighted; sleeping CONGEST",
+      "variant": "Unweighted",
+      "sleeping": true,
       "objective": "min",
       "graphClass": "General",
       "model": "CONGEST",
@@ -13103,8 +13104,7 @@
       "setting": {
         "summary": [
           "auto-graph-a3136e606c6eb1327041",
-          "weights-unweighted",
-          "model-sleeping-congest"
+          "weights-unweighted"
         ],
         "parameters": [
           "auto-parameter-086b33ba1d8d93f63191"
@@ -30853,7 +30853,8 @@
     {
       "id": "gen-jpp26-sleep",
       "problem": "Dominating set",
-      "variant": "Unweighted; sleeping CONGEST",
+      "variant": "Unweighted",
+      "sleeping": true,
       "objective": "min",
       "graphClass": "General",
       "model": "CONGEST",
@@ -30908,8 +30909,7 @@
       "setting": {
         "summary": [
           "auto-graph-a3136e606c6eb1327041",
-          "weights-unweighted",
-          "model-sleeping-congest"
+          "weights-unweighted"
         ],
         "parameters": [
           "auto-parameter-086b33ba1d8d93f63191"

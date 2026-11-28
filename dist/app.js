@@ -42,9 +42,15 @@
 
   function fitResultsViewport() {
     const frame=$('#result-scroll');
-    if(state.view!=='catalog'||frame.hidden)return;
-    const available=window.innerHeight-Math.max(0,frame.getBoundingClientRect().top)-12;
-    frame.style.setProperty('--results-viewport-height',Math.max(240,available)+'px');
+    if (state.view !== 'catalog') return;
+    const bottom = window.innerHeight - 12;
+    const sidebar = $('.filters');
+    // Measure the top of the grid in the document, even when the sidebar is sticky.
+    const gridTop = sidebar.parentElement.getBoundingClientRect().top + window.scrollY;
+    sidebar.style.setProperty('--filters-viewport-height', Math.max(0, bottom - gridTop) + 'px');
+    if (frame.hidden) return;
+    const available = bottom - Math.max(0, frame.getBoundingClientRect().top);
+    frame.style.setProperty('--results-viewport-height', Math.max(240, available) + 'px');
   }
   function queueViewportFit() {
     if(viewportFitQueued)return;
@@ -64,7 +70,7 @@
     for(const key of ['graph','classFocus'])if(core.resolveClass(state[key]))state[key]=core.resolveClass(state[key]).label;
     for(const key of ['problem','problemFocus'])if(core.resolveProblem(state[key]))state[key]=core.resolveProblem(state[key]).label;
     if(core.resolveProblem(state.reductionProblem))state.reductionProblem=core.resolveProblem(state.reductionProblem).id;
-    const options={problem:core.problemNodes.map(n=>n.label),problemFocus:core.problemNodes.map(n=>n.label),paper:Object.keys(paperMap),model:['LOCAL','CONGEST','Anonymous','SUPPORTED'],graph:core.graphNodes.map(n=>n.label),classFocus:core.graphNodes.map(n=>n.label),randomization:['Deterministic','Randomized','Unspecified'],bound:['upper','lower'],explorerBound:['upper','lower'],reductionBound:['upper','lower'],reductionModel:['LOCAL','CONGEST','Anonymous','SUPPORTED'],reductionKind:['automatic','conditional','relaxation'],reductionProblem:core.problemNodes.map(n=>n.id)};
+    const options={problem:core.problemNodes.map(n=>n.label),problemFocus:core.problemNodes.map(n=>n.label),paper:Object.keys(paperMap),model:['LOCAL','CONGEST','Anonymous','SUPPORTED','Sleeping'],graph:core.graphNodes.map(n=>n.label),classFocus:core.graphNodes.map(n=>n.label),randomization:['Deterministic','Randomized','Unspecified'],bound:['upper','lower'],explorerBound:['upper','lower'],reductionBound:['upper','lower'],reductionModel:['LOCAL','CONGEST','Anonymous','SUPPORTED'],reductionKind:['automatic','conditional','relaxation'],reductionProblem:core.problemNodes.map(n=>n.id)};
     for(const [key,values] of Object.entries(options)) if(state[key] && !values.includes(state[key])) state[key]=defaults[key];
     if(state.reduction&&!core.reductions.some(r=>r.id===state.reduction))state.reduction='';
     activeResult = resultMap[params.get('result')] ? params.get('result') : '';
@@ -153,7 +159,13 @@
     const names=parameters.map(p=>'<span class="function-argument">'+parameterToken(r,p)+'</span>').join(',<wbr> ');
     return '<span class="'+esc(className)+'" role="group" aria-label="'+esc(label)+'" data-math-ready="true">'+parameterToken({parameterDefinitions:[fn]},fn)+math('(','function-mark','(')+names+math(')','function-mark',')')+(className.includes('round-bound')?roundDisplayParts(r,label).caption:'')+'</span>';
   }
-  function modelBadge(r) {const icon=['LOCAL','CONGEST','Anonymous','SUPPORTED'].includes(r.model)?'<img src="assets/model-'+r.model.toLowerCase()+'.svg" width="26" height="26" alt="">':'';return '<span class="model-badge '+r.model.toLowerCase()+'">'+icon+esc(r.model)+'</span>';}
+  function modelBadge(r) {
+    const symbol = r.sleeping ? 'Sleeping' : r.model;
+    const label = r.sleeping ? 'Sleeping ' + r.model : r.model;
+    const name = symbol.toLowerCase();
+    const icon = '<img src="assets/model-' + esc(name) + '.svg" width="26" height="26" alt="">';
+    return '<span class="model-badge ' + esc(name) + '">' + icon + '<span>' + esc(label) + '</span></span>';
+  }
   function folkloreBadge(r){return r.attribution==='folklore'?'<span class="folklore-badge" title="Folklore / elementary baseline; the citation documents the result and does not claim discovery credit.">Folklore</span>':'';}
   function folkloreDetails(r){return r.attribution==='folklore'?'<section class="detail-section folklore-note"><h3>Folklore / elementary baseline</h3><p>'+esc(r.provenanceNote)+'</p>'+(r.derivationNote?'<p class="derivation-note">'+esc(r.derivationNote)+'</p>':'')+'<h4>Construction</h4><p>'+esc(r.algorithm)+'</p><h4>Why the guarantee holds</h4><p>'+esc(r.proofSketch)+'</p>'+resultMath(r,r.proofFormula)+'</section>':'';}
   const resultContext=()=>state.view==='reductions'?{}:state;
@@ -263,9 +275,18 @@
   }
   function approxBound(r) {
     const a=core.effectiveApproximation(r,resultContext());
-    const label=a.approximationDisplay||r.approximation;
-    const bound=r.approximationParameters?.length&&/^[fF]\(/.test(label)?functionBound(r,r.approximationParameters,label,'math named-bound parameterized-bound'):resultMath(r,label);
-    return bound+(a.approximationBenchmark==='fractional'?'<span class="benchmark-marker" title="Compared with the fractional optimum">vs '+math('OPT_f')+'</span>':'');
+    const fullLabel = a.approximationDisplay || r.approximation;
+    // A reduction can wrap the source guarantee in parentheses.
+    const label = fullLabel.replace(/ in expectation(?=\)*$)/, '');
+    const expected = label !== fullLabel;
+    const tex = expected ? window.ATLAS_DATA.notation[fullLabel]?.replace(/(?:\\;)?\\text\{in expectation\}/, '') : undefined;
+    const bound = r.approximationParameters?.length && /^[fF]\(/.test(label)
+      ? functionBound(r, r.approximationParameters, label, 'math named-bound parameterized-bound')
+      : resultMath(r, label, 'math', tex);
+    const qualifier = expected ? ' <span class="benchmark-marker">in expectation</span>' : '';
+    const benchmark = a.approximationBenchmark === 'fractional'
+      ? '<span class="benchmark-marker" title="Compared with the fractional optimum">vs ' + math('OPT_f') + '</span>' : '';
+    return bound + qualifier + benchmark;
   }
 
   function initFilters() {

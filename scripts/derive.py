@@ -411,6 +411,9 @@ def _transfer(current, base, recipe, engine, notation, problems, graphs, graph_e
             return None
     if engine.get('mode') not in {'identity', 'simulation', 'rounding', 'parameters'}:
         return None
+    # A bound on elapsed simulation time alone does not preserve wake schedules.
+    if current.get('sleeping') and (engine['cost'] != 'T' or engine['graphMap'] != 'same' or conversion):
+        return None
     substitutions = {} if reverse else engine.get('substitutions', {})
     round_tex = _math(current, notation, 'rounds')
     approx_tex = _math(current, notation, 'approximation')

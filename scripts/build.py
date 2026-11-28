@@ -387,6 +387,8 @@ def build():
         assert urlparse(r['sourceUrl']).scheme == 'https', r['id']
         for key in required - {'year'}:
             assert isinstance(r[key], str), f"{r['id']}: {key} must be text"
+        if 'sleeping' in r:
+            assert isinstance(r['sleeping'], bool), f"{r['id']}: sleeping must be a boolean"
         if 'attribution' in r:
             assert r['attribution'] == 'folklore', r['id']
             assert all(isinstance(r.get(key),str) and r[key] for key in ('algorithm','proofSketch','proofFormula','provenanceNote')), r['id']
